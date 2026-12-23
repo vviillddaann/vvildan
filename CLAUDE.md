@@ -14,6 +14,7 @@ Defined in `compose.yaml`:
 | Service | Code | Role |
 | --- | --- | --- |
 | `db` | — | PostgreSQL 17 |
+| `backup` | `scripts/backup.sh` | Daily `pg_dump` to `backups/daily/`, keeping 5 copies |
 | `migrate` | `alembic/` | Runs `alembic upgrade head` once, before `api` and `bot` start |
 | `api` | `src/` | FastAPI: auth, requests, matches, messages, city search, admin at `/admin` |
 | `bot` | `bot/` | aiogram polling bot: registration and support chat with OpenAI translation |

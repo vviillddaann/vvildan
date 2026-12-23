@@ -9,8 +9,9 @@ data/geonames/
 # Environment files and secrets
 .env.*
 # Local database backups
-backups/*.dump
-backups/*.sql
+backups/**/*.dump
+backups/**/*.dump.tmp
+backups/**/*.sql
 
 # Local-only notes
 .local/

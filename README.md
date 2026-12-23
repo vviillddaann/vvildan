@@ -19,6 +19,17 @@ docker compose down
 docker compose down --volumes  # also deletes the local PostgreSQL data
 ```
 
+## Database backups
+
+The `backup` service dumps the database once per UTC day to
+`backups/daily/YYYY-MM-DD.dump` and keeps the 5 newest copies. Deploys and restarts
+don't add extra copies. To see what it did:
+
+```sh
+docker compose logs backup
+ls -l backups/daily
+```
+
 ## Database restore
 
 Start PostgreSQL, then run the restore helper. It asks for confirmation before
@@ -34,6 +45,9 @@ You can also provide a different custom-format dump:
 ```sh
 ./scripts/restore_backup.sh backups/another.dump
 ```
+
+A daily backup is restored the same way, for example
+`./scripts/restore_backup.sh backups/daily/2026-12-24.dump`.
 
 
 ## Migrations
