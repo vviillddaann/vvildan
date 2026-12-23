@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "courier": {
+      "command": "sh",
+      "args": ["${CLAUDE_PROJECT_DIR:-.}/.claude/courier-mcp.sh"]
+    }
+  }
+}

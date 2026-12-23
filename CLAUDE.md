@@ -1,9 +1,71 @@
 # CLAUDE.md
 
+## About this project
+
+A service that matches people who need something delivered (**senders**) with travellers
+who can carry it (**couriers**) between cities. Users register through a Telegram bot and
+use a web app, both as a Telegram Mini App and in the browser. Production:
+<https://labhealth.pro/webapp/>.
+
+## Services
+
+Defined in `compose.yaml`:
+
+| Service | Code | Role |
+| --- | --- | --- |
+| `db` | — | PostgreSQL 17 |
+| `migrate` | `alembic/` | Runs `alembic upgrade head` once, before `api` and `bot` start |
+| `api` | `src/` | FastAPI: auth, requests, matches, messages, city search, admin at `/admin` |
+| `bot` | `bot/` | aiogram polling bot: registration and support chat with OpenAI translation |
+| `frontend` | `frontend/` | React + Vite, served by Nginx, which proxies `/api` and `/admin` to `api` |
+
+`api` and `bot` share one image, one database and the models in `src/database.py`.
+`api` also imports from `bot/` to send match notifications.
+
+## Key directories
+
+- `src/<feature>/` — `routers.py` (HTTP), `service.py` (logic), `schemas.py` (Pydantic).
+  `auth/` uses `services.py`.
+- `src/database.py` — all SQLAlchemy models. `src/config.py` — all settings.
+- `tests/` — pytest; fixtures in `conftest.py`, model factories in `factories.py`.
+- `scripts/` — one-off data import and admin scripts.
+- `legacy/` — the old bot, kept for reference. New code goes in `bot/` and `src/`.
+
+## Common commands
+
+```sh
+uv run --env-file .env.test pytest           # backend tests (in-memory SQLite)
+uv run pre-commit run --files <changed files>  # black, ruff, whitespace
+docker compose up -d --build                 # full stack at http://localhost:8080
+uv run alembic revision --autogenerate -m "message"  # new migration (needs running DB)
+cd frontend && npm run lint && npm run build
+cd frontend && npm run i18n:extract          # after adding UI strings
+```
+
+## Notes and gotchas
+
+- Telegram is blocked for some users, so API requests send Telegram calls through
+  `run_in_background` (`src/background.py`) and respond without waiting.
+- Tests run on SQLite and production on PostgreSQL. Verify PostgreSQL-specific queries
+  against the compose database.
+- UI strings are declared in `frontend/src/i18n.js` and translated in
+  `frontend/src/locales/<lang>/messages.po`.
+- Bot and notification texts are separate, in `bot/translations.py` and
+  `bot/notifications.py`.
+- The GitHub repository is public. Secrets live only in `.env` files.
+
+## Tasks and docs
+
+- The task board is the notes folder `Projects/courier` (`todo`, `doing`, `done`, `blocked`), reached
+  through the `courier` MCP server (`.mcp.json`). It needs `../obsidian-vps` with its `.env`.
+- Move a card to `doing` in Obsidian, then run `/task` to create its branch and start.
+- Project docs are in `Projects/courier/docs`. Read them with `list_docs` and `read_doc`.
+
 ## VPS
 
 - Connect to the VPS with: `ssh hostkey`
-- The sudo password is in the local `.env` file (variable `SUDO_PASSWORD`). Never print it or commit it.
+- The sudo password is in the local `.env` file (variable `SUDO_PASSWORD`). Use it
+  directly from the file, keeping it out of output and commits.
 - The project on the VPS is located at `/home/bikmetle/vvildan`
 
 ## Deploy to VPS
@@ -14,5 +76,5 @@ When asked to "deploy" (to the VPS), do this in order:
 2. Merge `dev` into `main`, and push `main`.
 3. Deploy with the fabfile (from the repo root, locally): `uv run fab deploy-front --branch=main`
    - It SSHes to the VPS, runs `git fetch && git reset --hard origin/main` in `/home/bikmetle/vvildan`, then `docker compose down` and `docker compose up -d --build`, and prunes images.
-   - Do not deploy by hand on the VPS unless the fabfile fails.
+   - Deploy through the fabfile; work by hand on the VPS only if the fabfile fails.
 4. Check on the VPS (`ssh hostkey`): `docker compose ps` / `docker compose logs --tail=50`, and report the result.
