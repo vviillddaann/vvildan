@@ -11,3 +11,6 @@ data/geonames/
 # Local database backups
 backups/*.dump
 backups/*.sql
+
+# Local-only notes
+.local/
