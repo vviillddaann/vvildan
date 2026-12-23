@@ -9,11 +9,13 @@ function loadLoginSdk() {
       const script = document.createElement('script')
       script.src = 'https://oauth.telegram.org/js/telegram-login.js?6'
       script.async = true
+      const timer = setTimeout(() => { script.remove(); reject(new Error('Telegram login timed out')) }, 8000)
       script.onload = () => {
+        clearTimeout(timer)
         if (window.Telegram?.Login) resolve(window.Telegram.Login)
         else { script.remove(); reject(new Error('Telegram login did not load')) }
       }
-      script.onerror = () => { script.remove(); reject(new Error('Unable to load Telegram login')) }
+      script.onerror = () => { clearTimeout(timer); script.remove(); reject(new Error('Unable to load Telegram login')) }
       document.head.appendChild(script)
     }).catch((error) => { sdkPromise = undefined; throw error })
   }

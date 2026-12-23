@@ -8,6 +8,7 @@ from fastapi import HTTPException, status
 from sqlalchemy import or_, select, update
 from sqlalchemy.orm import selectinload
 
+from src.background import run_in_background
 from src.config import Settings, get_settings
 from src.database import (
     Conversation,
@@ -171,7 +172,7 @@ async def send_dialog_message(user_id: int, dialog_id: int, body: str) -> Dialog
             conversation.user_one if conversation.user_one_id == user_id else conversation.user_two
         )
         result = _dialog_messages_schema(conversation, user_id)
-    await notify_message_recipient(other, sender, dialog_id, body)
+    run_in_background(notify_message_recipient(other, sender, dialog_id, body))
     return result
 
 
@@ -267,7 +268,7 @@ async def create_match_message(
             conversation.user_one if conversation.user_one_id == user_id else conversation.user_two
         )
         result = _dialog_messages_schema(conversation, user_id)
-    await notify_message_recipient(matching.user, sender, dialog_id, body)
+    run_in_background(notify_message_recipient(matching.user, sender, dialog_id, body))
     return result
 
 

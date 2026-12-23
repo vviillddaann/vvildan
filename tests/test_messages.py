@@ -1,3 +1,4 @@
+import asyncio
 from datetime import date
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -62,6 +63,7 @@ async def test_match_message_creates_dialog_and_unread_message(
     assert dialog["other_user"] == {"name": "Courier", "username": "courier"}
     assert dialog["messages"][0]["body"] == "Can you carry documents?"
     assert dialog["messages"][0]["is_mine"] is True
+    await asyncio.sleep(0)
     notify.assert_awaited_once()
 
     async with async_session_maker() as session:

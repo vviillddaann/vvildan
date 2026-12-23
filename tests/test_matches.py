@@ -1,3 +1,4 @@
+import asyncio
 from datetime import date
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -318,4 +319,5 @@ async def test_creating_request_triggers_candidate_notifications(
     )
 
     assert response.status_code == 201
+    await asyncio.sleep(0)
     notify.assert_awaited_once_with(response.json()["id"])

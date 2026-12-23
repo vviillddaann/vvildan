@@ -1,4 +1,3 @@
-import logging
 from datetime import datetime, timezone
 
 from fastapi import HTTPException, status
@@ -7,6 +6,7 @@ from fastapi_pagination.ext.sqlalchemy import apaginate
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import selectinload
 
+from src.background import run_in_background
 from src.config import Settings, get_settings
 from src.database import (
     City,
@@ -199,16 +199,9 @@ async def create_user_request(
             )
         ).one()
 
-    try:
-        from src.matches.service import notify_request_candidates
+    from src.matches.service import notify_request_candidates
 
-        await notify_request_candidates(created_request.id)
-
-    except Exception:
-        logging.exception(
-            "Could not notify matching candidates about request %s",
-            created_request.id,
-        )
+    run_in_background(notify_request_candidates(created_request.id))
 
     return created_request
 
@@ -281,14 +274,8 @@ async def update_user_request_status(
         await session.commit()
 
     if new_status == RequestStatus.active:
-        try:
-            from src.matches.service import notify_request_candidates
+        from src.matches.service import notify_request_candidates
 
-            await notify_request_candidates(request.id)
-        except Exception:
-            logging.exception(
-                "Could not notify matching candidates about reactivated request %s",
-                request.id,
-            )
+        run_in_background(notify_request_candidates(request.id))
 
     return request

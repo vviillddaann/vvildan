@@ -1,3 +1,4 @@
+import asyncio
 import secrets
 import time
 from typing import Annotated
@@ -78,17 +79,32 @@ async def logout(
     return {"msg": "Successfully logout"}
 
 
+_bot_username: str | None = None
+
+
+async def _get_bot_username() -> str | None:
+    """Bot username for the "open the bot" link; never block login on Telegram."""
+    global _bot_username
+    if _bot_username is None:
+        try:
+            async with Bot(token=cfg.BOT_TOKEN.get_secret_value()) as bot:
+                user = await asyncio.wait_for(bot.get_me(), 3)
+            _bot_username = user.username
+        except Exception:
+            return None
+    return _bot_username
+
+
 @auth_router.get("/telegram/config")
 async def telegram_login_config(request: Request, response: Response):
     if cfg.TELEGRAM_LOGIN_CLIENT_ID is None:
         raise HTTPException(503, "Telegram browser login is not configured")
-    async with Bot(token=cfg.BOT_TOKEN.get_secret_value()) as bot:
-        user = await bot.get_me()
+    bot_username = await _get_bot_username()
     nonce = secrets.token_urlsafe(32)
     request.session["telegram_login"] = {"nonce": nonce, "created_at": time.time()}
     response.headers["Cache-Control"] = "no-store"
     return {
-        "bot_username": user.username,
+        "bot_username": bot_username,
         "client_id": cfg.TELEGRAM_LOGIN_CLIENT_ID,
         "nonce": nonce,
     }
