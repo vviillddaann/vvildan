@@ -1,6 +1,6 @@
 from fabric import task
 
-my_hosts = ["bikmetle@151.245.139.36:22"]
+my_hosts = ["hostkey"]  # alias from ~/.ssh/config
 
 
 @task(hosts=my_hosts)
