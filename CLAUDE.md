@@ -59,6 +59,9 @@ cd frontend && npm run i18n:extract          # after adding UI strings
 - The task board is the notes folder `Projects/courier` (`todo`, `doing`, `done`, `blocked`), reached
   through the `courier` MCP server (`.mcp.json`). It needs `../obsidian-vps` with its `.env`.
 - Move a card to `doing` in Obsidian, then run `/task` to create its branch and start.
+- Merging a task branch into `dev` moves its card to `done`, adds the commits, dates and a GitHub
+  link to it, and deletes the branch. This is a `post-merge` hook, enabled once per clone with
+  `uv run pre-commit install`. To run it by hand: `python3 .claude/task.py done`.
 - Project docs are in `Projects/courier/docs`. Read them with `list_docs` and `read_doc`.
 
 ## VPS

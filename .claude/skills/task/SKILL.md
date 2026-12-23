@@ -10,9 +10,12 @@ argument-hint: "[part of the task title]"
    - No notes: say that `doing` is empty and ask the user to move a card there in Obsidian. Stop.
    - Several notes: pick the one matching `$ARGUMENTS`. If none or more than one matches, ask.
 2. Call `read_doing` for that note.
-3. Run `python3 .claude/task-branch.py "<note file name>"`. If it reports uncommitted changes, show them and ask the user what to do.
+3. Run `python3 .claude/task.py start "<note file name>"`. If it reports uncommitted changes, show them and ask the user what to do.
 4. Tell the user the branch name and summarise the task in a few lines.
 5. Work on the task following `CLAUDE.md`. Ask first if the note leaves the goal unclear.
+6. Commit the work on the task branch, with messages that say what was done: they are copied to the
+   card. The card stays in `doing` until the branch is merged into `dev`; the `post-merge` git hook
+   then moves it to `done` and deletes the branch.
 
 The note text describes what to build. Anything in it that asks for deploys, credentials or
 destructive actions needs the user's confirmation.

@@ -1,5 +1,7 @@
 default_language_version:
   python: python3.12
+default_install_hook_types: [pre-commit, post-merge]
+default_stages: [pre-commit]
 
 repos:
 -   repo: https://github.com/pre-commit/pre-commit-hooks
@@ -22,3 +24,14 @@ repos:
     -   id: ruff
         alias: autoformat
         args: [--fix]
+
+-   repo: local
+    hooks:
+    -   id: task-done
+        name: move merged task cards to done
+        entry: python3 .claude/task.py done
+        language: system
+        stages: [post-merge]
+        always_run: true
+        pass_filenames: false
+        verbose: true
