@@ -21,7 +21,7 @@ docker compose down --volumes  # also deletes the local PostgreSQL data
 
 ## Database backups
 
-The bot dumps the database once per UTC day to
+With `MODE=PROD` (backups are off with `MODE=DEV`), the bot dumps the database once per UTC day to
 `backups/daily/YYYY-MM-DD.dump` and keeps the 5 newest copies. Deploys and restarts
 don't add extra copies. To see what it did:
 
@@ -43,7 +43,7 @@ encrypted with [age](https://github.com/FiloSottile/age). The server holds only 
    refresh token expires after 7 days.
 3. Put `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`, then run
    `uv run python scripts/google_drive_auth.py` to get `GOOGLE_REFRESH_TOKEN`.
-4. On the production server only, set those three variables and `BACKUP_AGE_RECIPIENT`
+4. On the production server, set those three variables and `BACKUP_AGE_RECIPIENT`
    (the public key) in `.env`, and run `docker compose up -d --build bot`.
 
 To restore, download a file from the folder and decrypt it:

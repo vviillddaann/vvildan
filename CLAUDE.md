@@ -15,7 +15,7 @@ Defined in `compose.yaml`:
 | --- | --- | --- |
 | `db` | — | PostgreSQL 17 |
 | `api` | `src/`, `alembic/` | Runs `alembic upgrade head`, then FastAPI: auth, requests, matches, messages, city search, admin at `/admin`. `bot` starts once it is healthy |
-| `bot` | `bot/` | aiogram polling bot: registration, support chat with OpenAI translation, daily `pg_dump` to `backups/daily/` (5 copies), copied encrypted to Google Drive (`bot/drive.py`) |
+| `bot` | `bot/` | aiogram polling bot: registration, support chat with OpenAI translation, daily `pg_dump` to `backups/daily/` (5 copies, off when `MODE=DEV`), copied encrypted to Google Drive (`bot/drive.py`) |
 | `frontend` | `frontend/` | React + Vite, served by Nginx, which proxies `/api` and `/admin` to `api` |
 
 `api` and `bot` share one image, one database and the models in `src/database.py`.
