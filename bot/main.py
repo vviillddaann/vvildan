@@ -2,6 +2,7 @@ import asyncio
 import logging
 import re
 import sys
+from contextlib import suppress
 
 from aiogram import Bot, Dispatcher, F, Router
 from aiogram.client.default import DefaultBotProperties
@@ -10,6 +11,7 @@ from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import Message
 from aiogram.utils.markdown import hbold
 
+from bot.backup import run_daily_backups
 from bot.media import (
     get_transcribable_media,
     media_is_within_duration_limit,
@@ -311,9 +313,13 @@ async def main() -> None:
     )
     dp = Dispatcher()
     dp.include_router(form_router)
+    backups = asyncio.create_task(run_daily_backups(cfg.DATABASE_URL))
     try:
         await dp.start_polling(bot)
     finally:
+        backups.cancel()
+        with suppress(asyncio.CancelledError):
+            await backups
         await bot.session.close()
 
 
