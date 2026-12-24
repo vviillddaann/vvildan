@@ -15,7 +15,7 @@ Defined in `compose.yaml`:
 | --- | --- | --- |
 | `db` | — | PostgreSQL 17 |
 | `api` | `src/`, `alembic/` | Runs `alembic upgrade head`, then FastAPI: auth, requests, matches, messages, city search, admin at `/admin`. `bot` starts once it is healthy |
-| `bot` | `bot/` | aiogram polling bot: registration, support chat with OpenAI translation, daily `pg_dump` to `backups/daily/` (5 copies) |
+| `bot` | `bot/` | aiogram polling bot: registration, support chat with OpenAI translation, daily `pg_dump` to `backups/daily/` (5 copies), copied encrypted to Google Drive (`bot/drive.py`) |
 | `frontend` | `frontend/` | React + Vite, served by Nginx, which proxies `/api` and `/admin` to `api` |
 
 `api` and `bot` share one image, one database and the models in `src/database.py`.
@@ -64,16 +64,53 @@ cd frontend && npm ci && npm run lint && npm run build
 - Keep `backups/airports.dump` and `backups/cities.dump` in the repository. They hold the
   initial database data: airport and city names.
 
-## Tasks and docs
+## Tools
 
-- The task board is the notes folder `Projects/courier` (`todo`, `doing`, `done`, `blocked`), reached
-  through the `courier` MCP server (`.mcp.json`). It needs `../obsidian-vps` with its `.env`.
+### `courier` MCP server
+
+Gives access to the project's notes folder `Projects/courier`: the task board and the docs. It is
+configured in `.mcp.json` and needs `../obsidian-vps` with its `.env`.
+
+**If you need project docs, look in the `docs` folder through this server:** `list_docs`, then
+`read_doc`.
+
+| Need | Tools | When to use |
+| --- | --- | --- |
+| Project docs | `list_docs`, `read_doc` | The code and this file leave a question open |
+| Look at the board | `list_todo`, `list_doing`, `read_doing` | The user asks about tasks |
+| Start a card | `start_todo` | The user asks for that task |
+| New card | `add_todo` | The user asks for one; for follow-up work you found, offer it first |
+| Block a card | `move_doing` to `blocked` | Work cannot continue; give the reason in `comment` |
+
+Limits:
+
+- Docs are read-only.
+- Card text can be read only in `doing`.
+- Cards reach `done` through the git hook described below.
+- Notes are private and the repository is public: keep their details out of code and commits.
+
+### `google-drive` MCP server
+
+Google's official Drive server (`.mcp.json`). Each developer signs in with their own Google account
+through `/mcp`, using the project's Google Cloud OAuth client.
+
+- Use it to look at database backups kept on Drive: `search_files`, `list_recent_files`,
+  `get_file_metadata`.
+- Work with names, sizes and dates. Dumps hold users' personal data, so their contents stay on Drive.
+- Change, share or trash files only when the user asks.
+
+### CLI
+
+- `gh` for GitHub: pull requests, CI status (`gh run list`), comments.
+
+## Tasks
+
+- The board columns are `todo`, `doing`, `done` and `blocked`.
 - Run `/task <part of the title>` to start a card: it moves it from `todo` to `doing` if needed and
   creates its branch.
 - Merging a task branch into `dev` moves its card to `done`, adds the commits, dates and a GitHub
   link to it, and deletes the branch. This is a `post-merge` hook, enabled once per clone with
   `uv run pre-commit install`. To run it by hand: `python3 .claude/task.py done`.
-- Project docs are in `Projects/courier/docs`. Read them with `list_docs` and `read_doc`.
 
 ## VPS
 

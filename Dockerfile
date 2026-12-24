@@ -8,9 +8,10 @@ WORKDIR /app
 
 RUN pip install --no-cache-dir uv
 
-# The bot's daily backup needs a pg_dump at least as new as the `db` service.
+# The bot's daily backup needs a pg_dump at least as new as the `db` service,
+# and age to encrypt the copy it uploads to Google Drive.
 RUN apt-get update \
-    && apt-get install --no-install-recommends --yes ffmpeg postgresql-client-17 \
+    && apt-get install --no-install-recommends --yes age ffmpeg postgresql-client-17 \
     && rm -rf /var/lib/apt/lists/*
 
 COPY pyproject.toml uv.lock ./

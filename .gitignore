@@ -11,6 +11,7 @@ data/geonames/
 # Local database backups
 backups/**/*.dump
 backups/**/*.dump.tmp
+backups/**/*.age
 backups/**/*.sql
 # Initial database data: airport and city names
 !backups/airports.dump

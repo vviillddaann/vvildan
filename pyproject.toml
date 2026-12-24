@@ -21,6 +21,7 @@ dependencies = [
     "sqladmin>=0.31.1",
     "itsdangerous>=2.2.0",
     "openai>=1.66.0",
+    "httpx>=0.28.1,<0.29.0",
 ]
 
 [build-system]
