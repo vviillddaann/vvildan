@@ -12,6 +12,7 @@ from aiogram.types import Message
 from aiogram.utils.markdown import hbold
 
 from bot.backup import run_daily_backups
+from bot.drive import DriveConfig
 from bot.media import (
     get_transcribable_media,
     media_is_within_duration_limit,
@@ -313,7 +314,8 @@ async def main() -> None:
     )
     dp = Dispatcher()
     dp.include_router(form_router)
-    backups = asyncio.create_task(run_daily_backups(cfg.DATABASE_URL))
+    drive = DriveConfig.from_settings(cfg)
+    backups = asyncio.create_task(run_daily_backups(cfg.DATABASE_URL, drive))
     try:
         await dp.start_polling(bot)
     finally:

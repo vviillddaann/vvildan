@@ -52,6 +52,12 @@ class Settings(BaseSettings):
     TELEGRAM_AUTH_MAX_AGE_SECONDS: int = 300
     MAX_ACTIVE_REQUESTS_PER_USER: int = 5
 
+    # Daily dumps are also copied to Google Drive, encrypted, when all four are set.
+    GOOGLE_CLIENT_ID: str | None = None
+    GOOGLE_CLIENT_SECRET: SecretStr | None = None
+    GOOGLE_REFRESH_TOKEN: SecretStr | None = None
+    BACKUP_AGE_RECIPIENT: str | None = None
+
     @model_validator(mode="after")
     def use_test_database(self) -> "Settings":
         if self.MODE == "TEST":

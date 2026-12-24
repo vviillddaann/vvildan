@@ -30,6 +30,29 @@ docker compose logs bot | grep -i backup
 ls -l backups/daily
 ```
 
+### Copies on Google Drive
+
+The bot can also keep the 5 newest dumps in the `vvildan-backups` folder on Google Drive,
+encrypted with [age](https://github.com/FiloSottile/age). The server holds only the public key.
+
+1. Create a key pair on your own computer, outside the repository:
+   `age-keygen -o ~/vvildan-backup.key`. It prints the public key. Keep a copy of the file
+   somewhere safe: the backups can't be decrypted without it.
+2. In Google Cloud, enable the Drive API and create a Web application OAuth client with the
+   redirect URI `http://localhost:8765/callback`. Publish the app: in "Testing" status the
+   refresh token expires after 7 days.
+3. Put `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`, then run
+   `uv run python scripts/google_drive_auth.py` to get `GOOGLE_REFRESH_TOKEN`.
+4. On the production server only, set those three variables and `BACKUP_AGE_RECIPIENT`
+   (the public key) in `.env`, and run `docker compose up -d --build bot`.
+
+To restore, download a file from the folder and decrypt it:
+
+```sh
+age --decrypt -i ~/vvildan-backup.key -o backups/drive.dump 2026-12-24.dump.age
+./scripts/restore_backup.sh backups/drive.dump
+```
+
 ## Database restore
 
 Start PostgreSQL, then run the restore helper. It asks for confirmation before

@@ -2,7 +2,18 @@
   "mcpServers": {
     "courier": {
       "command": "sh",
-      "args": ["${CLAUDE_PROJECT_DIR:-.}/.claude/courier-mcp.sh"]
+      "args": [
+        "${CLAUDE_PROJECT_DIR:-.}/.claude/courier-mcp.sh"
+      ]
+    },
+    "google-drive": {
+      "type": "http",
+      "url": "https://drivemcp.googleapis.com/mcp/v1",
+      "oauth": {
+        "clientId": "273523398123-1t89vir0van4f42a8r7g49lcjtg6vj79.apps.googleusercontent.com",
+        "callbackPort": 8765,
+        "scopes": "https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file"
+      }
     }
   }
 }
