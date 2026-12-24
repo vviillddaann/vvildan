@@ -179,6 +179,9 @@
 .status-accepted { background: #e8f7ee; color: #18794e; }
 .status-rejected { background: #fff0ef; color: #b42318; }
 
+/* In My requests the status is plain coloured text. */
+.requests-sidebar .status-badge { padding-inline: 0; background: none; }
+
 .details-backdrop {
   position: fixed;
   inset: 0;
