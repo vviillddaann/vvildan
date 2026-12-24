@@ -8,6 +8,8 @@ from pathlib import Path
 
 from sqlalchemy.engine import make_url
 
+from bot.drive import DriveConfig, sync_to_drive
+
 BACKUP_DIR = Path(__file__).resolve().parent.parent / "backups" / "daily"
 KEEP = 5
 CHECK_INTERVAL_SECONDS = 60 * 60
@@ -63,7 +65,7 @@ async def create_backup(database_url: str, backup_dir: Path = BACKUP_DIR) -> Pat
     return file
 
 
-async def run_daily_backups(database_url: str) -> None:
+async def run_daily_backups(database_url: str, drive: DriveConfig | None = None) -> None:
     # Checking hourly, not every 24 hours, retries a failed backup the same day.
     while True:
         try:
@@ -72,4 +74,10 @@ async def run_daily_backups(database_url: str) -> None:
                 logging.info("Backup saved: %s", file)
         except Exception:
             logging.exception("Backup failed, retrying later")
+        if drive:
+            try:
+                for name in await sync_to_drive(drive, BACKUP_DIR, keep=KEEP):
+                    logging.info("Backup copied to Google Drive: %s", name)
+            except Exception:
+                logging.exception("Google Drive upload failed, retrying later")
         await asyncio.sleep(CHECK_INTERVAL_SECONDS)
