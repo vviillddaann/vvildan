@@ -68,7 +68,8 @@ cd frontend && npm ci && npm run lint && npm run build
 
 - The task board is the notes folder `Projects/courier` (`todo`, `doing`, `done`, `blocked`), reached
   through the `courier` MCP server (`.mcp.json`). It needs `../obsidian-vps` with its `.env`.
-- Move a card to `doing` in Obsidian, then run `/task` to create its branch and start.
+- Run `/task <part of the title>` to start a card: it moves it from `todo` to `doing` if needed and
+  creates its branch.
 - Merging a task branch into `dev` moves its card to `done`, adds the commits, dates and a GitHub
   link to it, and deletes the branch. This is a `post-merge` hook, enabled once per clone with
   `uv run pre-commit install`. To run it by hand: `python3 .claude/task.py done`.

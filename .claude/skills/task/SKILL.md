@@ -7,8 +7,9 @@ argument-hint: "[part of the task title]"
 # Take a task
 
 1. Call `list_doing` on the `courier` MCP server.
-   - No notes: say that `doing` is empty and ask the user to move a card there in Obsidian. Stop.
-   - Several notes: pick the one matching `$ARGUMENTS`. If none or more than one matches, ask.
+   - One note, or one matching `$ARGUMENTS`: take it.
+   - Nothing matching: look in `list_todo`. If exactly one card matches what the user asked for, move
+     it with `start_todo`. Otherwise show the cards and ask which one. Stop until the user picks.
 2. Call `read_doing` for that note.
 3. Run `python3 .claude/task.py start "<note file name>"`. If it reports uncommitted changes, show them and ask the user what to do.
 4. Tell the user the branch name and summarise the task in a few lines.
