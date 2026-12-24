@@ -1,6 +1,6 @@
 ---
 name: task
-description: Take a task from the courier board (the `doing` column), create its git branch and start on it. Use when asked to take, start or continue a task or ticket.
+description: Take a task from the courier board (the `doing` column), create its git branch and start on it. Use when asked to take, start or continue a task or ticket; the fix and feature skills build on it.
 argument-hint: "[part of the task title]"
 ---
 
@@ -13,7 +13,16 @@ argument-hint: "[part of the task title]"
 2. Call `read_doing` for that note.
 3. Run `python3 .claude/task.py start "<note file name>"`. If it reports uncommitted changes, show them and ask the user what to do.
 4. Tell the user the branch name and summarise the task in a few lines.
-5. Work on the task following `CLAUDE.md`. Ask first if the note leaves the goal unclear.
+5. Choose how to work from the `type` property at the top of the note. Ask if the note leaves the goal
+   unclear.
+   - `fix`: continue with the `fix` skill.
+   - `feature`: continue with the `feature` skill.
+   - `other` (docs, tooling, CI, infrastructure, chores): do the work following `CLAUDE.md`, then
+     follow [ship.md](ship.md).
+   - No `type`: pick one from the text and tell the user which.
+
+   If you came here from the `fix` or `feature` skill and the `type` says otherwise, ask the user
+   which to follow.
 6. Commit the work on the task branch, with messages that say what was done: they are copied to the
    card. The card stays in `doing` until the branch is merged into `dev`; the `post-merge` git hook
    then moves it to `done` and deletes the branch.

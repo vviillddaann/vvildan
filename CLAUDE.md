@@ -106,6 +106,11 @@ through `/mcp`, using the project's Google Cloud OAuth client.
 ## Tasks
 
 - The board columns are `todo`, `doing`, `done` and `blocked`.
+- Each card has a `type` property in its frontmatter: `fix`, `feature` or `other`. `/task` picks the
+  workflow from it. Set it in the body of every new card. All three end with a pull request into
+  `dev` (`.claude/skills/task/ship.md`).
+- Run `/feature <card or description>` for new behaviour and `/fix <card or symptom>` for bugs. Both
+  go through to a pull request and, once you approve, a deploy.
 - Run `/task <part of the title>` to start a card: it moves it from `todo` to `doing` if needed and
   creates its branch.
 - Merging a task branch into `dev` moves its card to `done`, adds the commits, dates and a GitHub

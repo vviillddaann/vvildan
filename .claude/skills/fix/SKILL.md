@@ -1,0 +1,47 @@
+---
+name: fix
+description: Fix a bug or production incident, from diagnosis to a verified deploy. Use when something that should already work is broken, such as an error, a crash, wrong behaviour or an outage, whether it comes as a card or as a description. For new behaviour use the feature skill.
+argument-hint: "[card title or what is broken]"
+---
+
+# Fix
+
+The input is `$ARGUMENTS`: a card title or a description of what is broken.
+
+## 1. Understand the report
+
+- If it names a card, take it with the `task` skill (steps 1–4).
+- Write down the symptom: what happens, what should happen, who is affected and since when.
+  Ask only for what you cannot find yourself.
+
+## 2. Collect evidence
+
+- Production logs: `sh .claude/skills/fix/logs.sh [since] [regex]` shows the VPS Nginx logs and the
+  Docker logs of every service. Read logs through this script, which masks secrets and contacts.
+  Docker logs start at the last deploy, so read them before deploying; Nginx logs go back further.
+- Recent changes: `git log origin/main`, especially around when the symptom started.
+- Known failure cases: `list_docs`, then `read_doc`, and `git log --grep` for similar fixes.
+
+## 3. Find the cause
+
+- Reproduce the bug with a failing test in `tests/`. For a bug that tests cannot reach, such as in
+  the frontend or in PostgreSQL-specific code, reproduce it on the compose stack.
+- State the cause and the evidence for it: a log line, a failing test or the code path. If you
+  only have a hypothesis, say so and ask the user before changing code.
+
+## 4. Card and branch
+
+If there is no card yet, offer one titled `Fix - <symptom>` with the cause in the body, which starts
+with the frontmatter `type: fix`. On yes, add it with `add_todo` and take it with the `task` skill. On no, create `fix/<short-name>` from
+`origin/dev`.
+
+## 5. Fix
+
+- Make the smallest change that removes the cause. List other problems you notice for the user
+  instead of fixing them here.
+- The test from step 3 now passes.
+
+## 6. Ship
+
+Follow [ship.md](../task/ship.md). After the deploy, also confirm that the original symptom is gone:
+repeat the reproducing action or run the log script for the time since the deploy.
