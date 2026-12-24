@@ -79,7 +79,7 @@ configured in `.mcp.json` and needs `../obsidian-vps` with its `.env`.
 | Project docs | `list_docs`, `read_doc` | The code and this file leave a question open |
 | Look at the board | `list_todo`, `list_doing`, `read_doing` | The user asks about tasks |
 | Start a card | `start_todo` | The user asks for that task |
-| New card | `add_todo` | The user asks for one; for follow-up work you found, offer it first |
+| New card | `add_todo` | The user asks for one, or a task turns up something that needs their action (see the `task` skill). For other ideas, offer it first |
 | Block a card | `move_doing` to `blocked` | Work cannot continue; give the reason in `comment` |
 
 Limits:

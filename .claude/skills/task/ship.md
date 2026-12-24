@@ -17,4 +17,5 @@ Shared by the `fix` and `feature` skills and by `other` tasks.
 6. Verify: `docker compose ps` on the VPS shows every service up and `api` healthy,
    <https://labhealth.pro/webapp/> answers 200, and the logs since the deploy show no new errors
    (`sh .claude/skills/fix/logs.sh 10m`).
-7. Report what was done, what you verified and what you could not.
+7. Report what was done, what you verified and what you could not. What is left for the user to do
+   gets a card, as in "When something needs the user" in [SKILL.md](SKILL.md).

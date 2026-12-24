@@ -36,6 +36,9 @@ Show a short plan and wait for the user's approval before changing code:
 - After adding UI strings, run `npm run i18n:extract` and translate every locale.
 - For UI changes, check the screen in the running app, or tell the user that you could not.
 
+Anything you find that needs the user's action goes on the board, as in "When something needs the
+user" in the [task skill](../task/SKILL.md).
+
 ## 5. Ship
 
 Follow [ship.md](../task/ship.md).
