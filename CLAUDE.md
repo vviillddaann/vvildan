@@ -14,8 +14,7 @@ Defined in `compose.yaml`:
 | Service | Code | Role |
 | --- | --- | --- |
 | `db` | — | PostgreSQL 17 |
-| `migrate` | `alembic/` | Runs `alembic upgrade head` once, before `api` and `bot` start |
-| `api` | `src/` | FastAPI: auth, requests, matches, messages, city search, admin at `/admin` |
+| `api` | `src/`, `alembic/` | Runs `alembic upgrade head`, then FastAPI: auth, requests, matches, messages, city search, admin at `/admin`. `bot` starts once it is healthy |
 | `bot` | `bot/` | aiogram polling bot: registration, support chat with OpenAI translation, daily `pg_dump` to `backups/daily/` (5 copies) |
 | `frontend` | `frontend/` | React + Vite, served by Nginx, which proxies `/api` and `/admin` to `api` |
 
