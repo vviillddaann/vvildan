@@ -57,7 +57,9 @@ services:
 
   api:
     <<: *backend
-    command: ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips=172.20.0.5"]
+    # The port is not published, so every request comes from this network. Container
+    # addresses change between deploys, so no single proxy address can be trusted.
+    command: ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips=*"]
     depends_on:
       migrate:
         condition: service_completed_successfully
