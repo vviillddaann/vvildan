@@ -97,9 +97,7 @@ async def city_keyboard(callback_data):
     for city in cities:
         builder.button(
             text=city.name,
-            callback_data=CityCallback(
-                direction=callback_data.direction, id=city.id
-            ).pack(),
+            callback_data=CityCallback(direction=callback_data.direction, id=city.id).pack(),
         )
     builder.button(
         text="Нет в списке",
@@ -113,9 +111,7 @@ async def baggage_type_keyboard():
     builder = InlineKeyboardBuilder()
 
     for kind in BaggageKinds:
-        builder.button(
-            text=kind.value, callback_data=BaggageKindCallback(kind=kind.value).pack()
-        )
+        builder.button(text=kind.value, callback_data=BaggageKindCallback(kind=kind.value).pack())
 
     builder.adjust(3, 4)
 
@@ -125,12 +121,8 @@ async def baggage_type_keyboard():
 async def final_keyboard():
     builder = InlineKeyboardBuilder()
 
-    builder.button(
-        text="Изменить", callback_data=GeneralCallback(text="start_button").pack()
-    )
-    builder.button(
-        text="Подтвердить", callback_data=GeneralCallback(text="finish_button").pack()
-    )
+    builder.button(text="Изменить", callback_data=GeneralCallback(text="start_button").pack())
+    builder.button(text="Подтвердить", callback_data=GeneralCallback(text="finish_button").pack())
     builder.adjust(3, 4)
     return builder.as_markup()
 

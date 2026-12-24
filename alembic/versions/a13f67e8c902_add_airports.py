@@ -22,9 +22,7 @@ def upgrade() -> None:
     op.create_unique_constraint("uq_countries_iso_code", "countries", ["iso_code"])
 
     op.drop_constraint("cities_name_key", "cities", type_="unique")
-    op.create_unique_constraint(
-        "uq_cities_country_id_name", "cities", ["country_id", "name"]
-    )
+    op.create_unique_constraint("uq_cities_country_id_name", "cities", ["country_id", "name"])
 
     op.create_table(
         "airports",

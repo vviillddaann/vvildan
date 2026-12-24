@@ -54,9 +54,7 @@ def fetch_population_statements(qids: set[str]) -> dict[str, int]:
     statements = defaultdict(list)
     ordered_qids = sorted(qids, key=lambda value: int(value[1:]))
     total_batches = (len(ordered_qids) + QUERY_BATCH_SIZE - 1) // QUERY_BATCH_SIZE
-    for number, qid_batch in enumerate(
-        batches(ordered_qids, QUERY_BATCH_SIZE), start=1
-    ):
+    for number, qid_batch in enumerate(batches(ordered_qids, QUERY_BATCH_SIZE), start=1):
         values = " ".join(f"wd:{qid}" for qid in qid_batch)
         query = f"""
             SELECT ?item ?population ?date ?rank WHERE {{
@@ -160,9 +158,7 @@ async def populate(dry_run: bool, refresh: bool) -> None:
         }
         cache = None if refresh else load_cache(required_qids)
         if cache is None:
-            populations = await asyncio.to_thread(
-                fetch_population_statements, required_qids
-            )
+            populations = await asyncio.to_thread(fetch_population_statements, required_qids)
             cache = {
                 "created_at": datetime.now(timezone.utc).isoformat(),
                 "processed_qids": sorted(required_qids),

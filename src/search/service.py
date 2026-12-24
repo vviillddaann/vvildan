@@ -45,9 +45,7 @@ async def find_cities(term: str, language: str):
     query = (
         select(
             City.id,
-            func.coalesce(localized_city_name, english_city_name, City.name).label(
-                "name"
-            ),
+            func.coalesce(localized_city_name, english_city_name, City.name).label("name"),
             Country.id.label("country_id"),
             func.coalesce(
                 localized_country_name,

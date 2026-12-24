@@ -75,9 +75,7 @@ def select_airports(
         is_international = (
             airport["type"] == "medium_airport"
             and airport["scheduled_service"] == "yes"
-            and (
-                bool(airport["iata_code"]) or "international" in airport["name"].lower()
-            )
+            and (bool(airport["iata_code"]) or "international" in airport["name"].lower())
         )
         if not (is_large or is_international):
             continue
@@ -112,16 +110,12 @@ async def import_rows(rows: list[dict[str, str]]) -> tuple[int, int, int]:
 
     async with async_session_maker() as session:
         countries = (await session.scalars(select(Country))).all()
-        countries_by_code = {
-            country.iso_code: country for country in countries if country.iso_code
-        }
+        countries_by_code = {country.iso_code: country for country in countries if country.iso_code}
         countries_by_name = {country.name: country for country in countries}
 
         for row in rows:
             code = row["iso_country"]
-            country = countries_by_code.get(code) or countries_by_name.get(
-                row["country_name"]
-            )
+            country = countries_by_code.get(code) or countries_by_name.get(row["country_name"])
             if country is None:
                 country = Country(name=row["country_name"], iso_code=code)
                 session.add(country)

@@ -104,9 +104,7 @@ def upgrade() -> None:
         sa.Column("comment", sa.String(), nullable=False),
         sa.Column(
             "status",
-            sa.Enum(
-                "new", "pending", "accepted", "rejected", "fulfilled", name="status"
-            ),
+            sa.Enum("new", "pending", "accepted", "rejected", "fulfilled", name="status"),
             nullable=False,
         ),
         sa.Column("id", sa.Integer(), nullable=False),

@@ -53,17 +53,11 @@ async def populate(dry_run: bool, refresh: bool) -> None:
     async with async_session_maker() as session:
         countries = (await session.scalars(select(Country).order_by(Country.id))).all()
         existing = set(
-            (
-                await session.execute(
-                    select(CountryName.country_id, CountryName.language_code)
-                )
-            ).all()
+            (await session.execute(select(CountryName.country_id, CountryName.language_code))).all()
         )
         missing_languages_by_country = {
             country.id: {
-                language
-                for language in languages
-                if (country.id, language) not in existing
+                language for language in languages if (country.id, language) not in existing
             }
             for country in countries
         }
@@ -85,9 +79,7 @@ async def populate(dry_run: bool, refresh: bool) -> None:
 
         cache = None if refresh else load_cache(languages, required_codes)
         if cache is None:
-            entities_by_code = await asyncio.to_thread(
-                sparql_entities, "P297", required_codes
-            )
+            entities_by_code = await asyncio.to_thread(sparql_entities, "P297", required_codes)
             qid_by_country_code: dict[str, str] = {}
             ambiguous = 0
             for code in required_codes:
@@ -148,10 +140,7 @@ async def populate(dry_run: bool, refresh: bool) -> None:
     print(f"Matched to Wikidata: {matched_countries}")
     print(f"Countries with new names: {len(countries_with_new_names)}")
     print(f"Localized names added: {added}")
-    print(
-        "Ambiguous Wikidata matches skipped: "
-        f"{cache.get('ambiguous_wikidata_matches', 0)}"
-    )
+    print("Ambiguous Wikidata matches skipped: " f"{cache.get('ambiguous_wikidata_matches', 0)}")
     if dry_run:
         print("Dry run: database changes were rolled back")
     await engine.dispose()

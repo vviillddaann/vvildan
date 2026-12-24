@@ -65,28 +65,17 @@ async def populate(dry_run: bool, refresh: bool) -> None:
             )
         ).all()
         cities = [row.City for row in rows]
-        country_code_by_city_id = {
-            row.City.id: (row.iso_code or "").upper() for row in rows
-        }
+        country_code_by_city_id = {row.City.id: (row.iso_code or "").upper() for row in rows}
         existing = set(
-            (
-                await session.execute(select(CityName.city_id, CityName.language_code))
-            ).all()
+            (await session.execute(select(CityName.city_id, CityName.language_code))).all()
         )
         missing_languages_by_city = {
-            city.id: {
-                language
-                for language in languages
-                if (city.id, language) not in existing
-            }
+            city.id: {language for language in languages if (city.id, language) not in existing}
             for city in cities
         }
-        cities_to_lookup = [
-            city for city in cities if missing_languages_by_city[city.id]
-        ]
+        cities_to_lookup = [city for city in cities if missing_languages_by_city[city.id]]
         required_keys = {
-            city_key(country_code_by_city_id[city.id], city.name)
-            for city in cities_to_lookup
+            city_key(country_code_by_city_id[city.id], city.name) for city in cities_to_lookup
         }
 
         if not cities_to_lookup:
@@ -108,9 +97,7 @@ async def populate(dry_run: bool, refresh: bool) -> None:
             unmatched_geonames = 0
             for code, country_cities in sorted(cities_by_country.items()):
                 print(f"Matching cities in {code}", file=sys.stderr)
-                geonames_cities, _ = await asyncio.to_thread(
-                    load_country_features, code
-                )
+                geonames_cities, _ = await asyncio.to_thread(load_country_features, code)
                 for city in country_cities:
                     candidates = geonames_cities.get(normalize(city.name), [])
                     if not candidates:
@@ -180,10 +167,7 @@ async def populate(dry_run: bool, refresh: bool) -> None:
     print(f"Cities with new names: {len(cities_with_new_names)}")
     print(f"Localized names added: {added}")
     print(f"GeoNames matches not found: {cache.get('unmatched_geonames', 0)}")
-    print(
-        "Ambiguous Wikidata matches skipped: "
-        f"{cache.get('ambiguous_wikidata_matches', 0)}"
-    )
+    print("Ambiguous Wikidata matches skipped: " f"{cache.get('ambiguous_wikidata_matches', 0)}")
     if dry_run:
         print("Dry run: database changes were rolled back")
     await engine.dispose()

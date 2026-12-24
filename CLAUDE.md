@@ -43,6 +43,15 @@ cd frontend && npm run lint && npm run build
 cd frontend && npm run i18n:extract          # after adding UI strings
 ```
 
+CI (`.github/workflows/ci.yml`) runs on pushes to `dev` and `main` and on pull requests. To run the
+same checks locally:
+
+```sh
+uv run pre-commit run black --all-files && uv run pre-commit run ruff --all-files
+uv run --env-file .env.test pytest
+cd frontend && npm ci && npm run lint && npm run build
+```
+
 ## Notes and gotchas
 
 - Telegram is blocked for some users, so API requests send Telegram calls through

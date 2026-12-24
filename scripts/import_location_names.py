@@ -45,14 +45,10 @@ async def import_rows(rows: list[dict[str, str]]) -> tuple[int, int]:
         airports = (await session.scalars(select(Airport))).all()
 
         countries_by_code = {
-            country.iso_code.upper(): country
-            for country in countries
-            if country.iso_code
+            country.iso_code.upper(): country for country in countries if country.iso_code
         }
         country_codes_by_id = {
-            country.id: country.iso_code.upper()
-            for country in countries
-            if country.iso_code
+            country.id: country.iso_code.upper() for country in countries if country.iso_code
         }
         city_by_key = {
             f"{country_codes_by_id[city.country_id]}|{city.name}": city
@@ -86,25 +82,17 @@ async def import_rows(rows: list[dict[str, str]]) -> tuple[int, int]:
             entity_type = row["entity_type"].strip().lower()
             config = model_and_entities.get(entity_type)
             if config is None:
-                raise ValueError(
-                    f"Row {row_number}: unknown entity_type {entity_type!r}"
-                )
+                raise ValueError(f"Row {row_number}: unknown entity_type {entity_type!r}")
             model, entities, relationship_name = config
             raw_key = row["entity_key"].strip()
             key = raw_key.upper() if entity_type != "city" else raw_key
             entity = entities.get(key)
             if entity is None:
-                raise ValueError(
-                    f"Row {row_number}: unknown {entity_type} key {raw_key!r}"
-                )
-            language_code = (
-                row["language_code"].strip().lower().replace("_", "-").split("-", 1)[0]
-            )
+                raise ValueError(f"Row {row_number}: unknown {entity_type} key {raw_key!r}")
+            language_code = row["language_code"].strip().lower().replace("_", "-").split("-", 1)[0]
             name = row["name"].strip()
             if not language_code or not name:
-                raise ValueError(
-                    f"Row {row_number}: language_code and name are required"
-                )
+                raise ValueError(f"Row {row_number}: language_code and name are required")
             identity = (model.__tablename__, entity.id, language_code, name)
             if identity in existing:
                 skipped += 1
