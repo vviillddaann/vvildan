@@ -9,6 +9,7 @@ from pathlib import Path
 from sqlalchemy.engine import make_url
 
 from bot.drive import DriveConfig, sync_to_drive
+from src.config import Settings
 
 BACKUP_DIR = Path(__file__).resolve().parent.parent / "backups" / "daily"
 KEEP = 5
@@ -65,11 +66,16 @@ async def create_backup(database_url: str, backup_dir: Path = BACKUP_DIR) -> Pat
     return file
 
 
-async def run_daily_backups(database_url: str, drive: DriveConfig | None = None) -> None:
+async def run_daily_backups(settings: Settings) -> None:
+    if settings.MODE == "DEV":
+        logging.info("Backups are off in DEV mode")
+        return
+
+    drive = DriveConfig.from_settings(settings)
     # Checking hourly, not every 24 hours, retries a failed backup the same day.
     while True:
         try:
-            file = await create_backup(database_url)
+            file = await create_backup(settings.DATABASE_URL)
             if file:
                 logging.info("Backup saved: %s", file)
         except Exception:
