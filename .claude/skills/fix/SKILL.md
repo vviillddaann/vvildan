@@ -32,7 +32,7 @@ The input is `$ARGUMENTS`: a card title or a description of what is broken.
 ## 4. Card and branch
 
 If there is no card yet, offer one titled `Fix - <symptom>` with the cause in the body, which starts
-with the frontmatter `type: fix`. On yes, add it with `add_todo` and take it with the `task` skill. On no, create `fix/<short-name>` from
+with the frontmatter `type: fix` and an empty `risk:`. On yes, add it with `add_todo` and take it with the `task` skill. On no, create `fix/<short-name>` from
 `origin/dev`.
 
 ## 5. Fix
