@@ -1,9 +1,11 @@
+import asyncio
 import os
 from datetime import datetime, timezone
 
 import pytest
 
-from bot.backup import create_backup, pg_environment
+from bot.backup import create_backup, pg_environment, run_daily_backups
+from src.config import get_settings
 
 DATABASE_URL = "postgresql+asyncpg://user:secret@db:5432/courier"
 
@@ -69,3 +71,16 @@ async def test_create_backup_leaves_no_file_when_pg_dump_fails(tmp_path, fake_pg
         await create_backup(DATABASE_URL, backup_dir)
 
     assert list(backup_dir.iterdir()) == []
+
+
+@pytest.mark.asyncio
+async def test_no_backups_in_dev_mode(monkeypatch) -> None:
+    async def fail(*args, **kwargs):
+        raise AssertionError("A backup was started")
+
+    monkeypatch.setattr("bot.backup.create_backup", fail)
+    monkeypatch.setattr("bot.backup.sync_to_drive", fail)
+    settings = get_settings().model_copy(update={"MODE": "DEV"})
+
+    # In other modes this loops forever.
+    await asyncio.wait_for(run_daily_backups(settings), timeout=1)
