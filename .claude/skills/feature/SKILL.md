@@ -12,7 +12,7 @@ The input is `$ARGUMENTS`: a card title or a description of the feature.
 
 Take the card with the `task` skill (steps 1–4). If there is no card, offer one titled
 `<Area> - <what>`; on yes, add it with `add_todo`, starting the body with the frontmatter
-`type: feature`, and take it. On no, create `feature/<short-name>`
+`type: feature` and an empty `risk:`, and take it. On no, create `feature/<short-name>`
 from `origin/dev`.
 
 ## 2. Explore
