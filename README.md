@@ -21,12 +21,12 @@ docker compose down --volumes  # also deletes the local PostgreSQL data
 
 ## Database backups
 
-The `backup` service dumps the database once per UTC day to
+The bot dumps the database once per UTC day to
 `backups/daily/YYYY-MM-DD.dump` and keeps the 5 newest copies. Deploys and restarts
 don't add extra copies. To see what it did:
 
 ```sh
-docker compose logs backup
+docker compose logs bot | grep -i backup
 ls -l backups/daily
 ```
 
