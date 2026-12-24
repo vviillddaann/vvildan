@@ -14,10 +14,9 @@ Defined in `compose.yaml`:
 | Service | Code | Role |
 | --- | --- | --- |
 | `db` | — | PostgreSQL 17 |
-| `backup` | `scripts/backup.sh` | Daily `pg_dump` to `backups/daily/`, keeping 5 copies |
 | `migrate` | `alembic/` | Runs `alembic upgrade head` once, before `api` and `bot` start |
 | `api` | `src/` | FastAPI: auth, requests, matches, messages, city search, admin at `/admin` |
-| `bot` | `bot/` | aiogram polling bot: registration and support chat with OpenAI translation |
+| `bot` | `bot/` | aiogram polling bot: registration, support chat with OpenAI translation, daily `pg_dump` to `backups/daily/` (5 copies) |
 | `frontend` | `frontend/` | React + Vite, served by Nginx, which proxies `/api` and `/admin` to `api` |
 
 `api` and `bot` share one image, one database and the models in `src/database.py`.

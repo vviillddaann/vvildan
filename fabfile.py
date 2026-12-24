@@ -11,7 +11,7 @@ def deploy_front(c, branch="frontend"):
     app_path = "/home/bikmetle/vvildan"
     commands = [
         f"git fetch origin && git reset --hard origin/{branch}",
-        "docker compose down",
+        "docker compose down --remove-orphans",
         "docker compose up -d --build",
         "docker image prune -f",
         "docker builder prune -f",

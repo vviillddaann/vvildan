@@ -1,0 +1,1 @@
+# The bot runs as the owner of this folder, so it must exist before `docker compose up`.

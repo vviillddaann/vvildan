@@ -25,28 +25,6 @@ services:
       retries: 10
     restart: unless-stopped
 
-  backup:
-    image: postgres:17-alpine
-    command: ["sh", "/usr/local/bin/backup.sh"]
-    init: true
-    # The image sets SIGINT, which the sleeping shell would ignore.
-    stop_signal: SIGTERM
-    environment:
-      PGHOST: db
-      PGDATABASE: ${POSTGRES_DB:-courier}
-      PGUSER: ${POSTGRES_USER:-postgres}
-      PGPASSWORD: ${POSTGRES_PASSWORD:-postgres}
-    volumes:
-      - ./scripts/backup.sh:/usr/local/bin/backup.sh:ro
-      - ./backups:/backups
-    # The image declares a data volume; this container has no data of its own.
-    tmpfs:
-      - /var/lib/postgresql/data
-    depends_on:
-      db:
-        condition: service_healthy
-    restart: unless-stopped
-
   migrate:
     <<: *backend
     command: ["alembic", "upgrade", "head"]
@@ -71,7 +49,18 @@ services:
 
   bot:
     <<: *backend
-    command: ["python", "-m", "bot.main"]
+    # Start as root only to switch to the owner of ./backups, so the host user can read
+    # and restore the daily dumps.
+    user: root
+    command:
+      - sh
+      - -c
+      - >-
+        HOME=/tmp exec setpriv --clear-groups
+        --reuid="$$(stat -c %u /app/backups)" --regid="$$(stat -c %g /app/backups)"
+        python -m bot.main
+    volumes:
+      - ./backups:/app/backups
     depends_on:
       migrate:
         condition: service_completed_successfully
