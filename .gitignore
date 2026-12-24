@@ -12,6 +12,9 @@ data/geonames/
 backups/**/*.dump
 backups/**/*.dump.tmp
 backups/**/*.sql
+# Initial database data: airport and city names
+!backups/airports.dump
+!backups/cities.dump
 
 # Local-only notes
 .local/

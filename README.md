@@ -92,7 +92,7 @@ PGPASSWORD='postgres' psql -U postgres -d courier -h localhost
 
 
 restore db
-./scripts/restore_backup.sh backups/vvildan_20260902_cities.dump
+./scripts/restore_backup.sh backups/cities.dump
 
 
 ### Telegram authentication

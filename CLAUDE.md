@@ -62,6 +62,8 @@ cd frontend && npm ci && npm run lint && npm run build
 - Bot and notification texts are separate, in `bot/translations.py` and
   `bot/notifications.py`.
 - The GitHub repository is public. Secrets live only in `.env` files.
+- Keep `backups/airports.dump` and `backups/cities.dump` in the repository. They hold the
+  initial database data: airport and city names.
 
 ## Tasks and docs
 
