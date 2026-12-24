@@ -54,9 +54,7 @@ def upgrade() -> None:
 def downgrade() -> None:
     op.add_column("requests", sa.Column("origin_id", sa.Integer(), nullable=True))
     op.add_column("requests", sa.Column("destination_id", sa.Integer(), nullable=True))
-    op.create_foreign_key(
-        "requests_origin_id_fkey", "requests", "airports", ["origin_id"], ["id"]
-    )
+    op.create_foreign_key("requests_origin_id_fkey", "requests", "airports", ["origin_id"], ["id"])
     op.create_foreign_key(
         "requests_destination_id_fkey",
         "requests",

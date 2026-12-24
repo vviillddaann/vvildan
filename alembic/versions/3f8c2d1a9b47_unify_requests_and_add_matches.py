@@ -18,9 +18,7 @@ branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
 
-request_role = postgresql.ENUM(
-    "sender", "courier", name="requestrole", create_type=False
-)
+request_role = postgresql.ENUM("sender", "courier", name="requestrole", create_type=False)
 request_status = postgresql.ENUM(
     "active",
     "cancelled",
@@ -137,9 +135,7 @@ def upgrade() -> None:
     op.create_index("ix_requests_user_id", "requests", ["user_id"])
     op.create_index("ix_requests_role", "requests", ["role"])
     op.create_index("ix_requests_status", "requests", ["status"])
-    op.create_check_constraint(
-        "ck_requests_date_range", "requests", "date_from <= date_to"
-    )
+    op.create_check_constraint("ck_requests_date_range", "requests", "date_from <= date_to")
 
     op.create_table(
         "matches",
@@ -152,12 +148,8 @@ def upgrade() -> None:
             "sender_request_id <> courier_request_id",
             name="ck_matches_different_requests",
         ),
-        sa.ForeignKeyConstraint(
-            ["sender_request_id"], ["requests.id"], ondelete="CASCADE"
-        ),
-        sa.ForeignKeyConstraint(
-            ["courier_request_id"], ["requests.id"], ondelete="CASCADE"
-        ),
+        sa.ForeignKeyConstraint(["sender_request_id"], ["requests.id"], ondelete="CASCADE"),
+        sa.ForeignKeyConstraint(["courier_request_id"], ["requests.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("sender_request_id", "courier_request_id"),
     )
@@ -251,9 +243,7 @@ def downgrade() -> None:
     op.alter_column("requests", "status_old", new_column_name="status")
     op.drop_column("requests", "role")
     op.drop_column("requests", "user_id")
-    op.create_foreign_key(
-        "requests_sender_id_fkey", "requests", "senders", ["sender_id"], ["id"]
-    )
+    op.create_foreign_key("requests_sender_id_fkey", "requests", "senders", ["sender_id"], ["id"])
     op.create_foreign_key(
         "requests_courier_id_fkey",
         "requests",

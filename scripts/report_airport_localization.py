@@ -87,10 +87,7 @@ async def report(language_code: str, summary_only: bool = False) -> None:
         print("Airports without localization:")
         for row in missing_rows:
             codes = "/".join(code for code in (row.iata_code, row.icao_code) if code)
-            print(
-                f"- {codes or row.ident}: {row.name} — "
-                f"{row.city_name}, {row.country_name}"
-            )
+            print(f"- {codes or row.ident}: {row.name} — " f"{row.city_name}, {row.country_name}")
 
     await engine.dispose()
 

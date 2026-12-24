@@ -98,13 +98,9 @@ async def populate(country_code: str | None, dry_run: bool) -> None:
         for code, cities in sorted(cities_by_country.items()):
             print(f"Processing {code}")
             wanted_names = {
-                normalize(name)
-                for city in cities
-                for name in candidate_names(city.name)
+                normalize(name) for city in cities for name in candidate_names(city.name)
             }
-            populations_by_name = await asyncio.to_thread(
-                load_population_index, code, wanted_names
-            )
+            populations_by_name = await asyncio.to_thread(load_population_index, code, wanted_names)
             for city in cities:
                 population = resolve_population(city.name, populations_by_name)
                 if population is not None:

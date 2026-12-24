@@ -111,26 +111,16 @@ def downgrade() -> None:
             autoincrement=False,
             nullable=False,
         ),
-        sa.Column(
-            "scheduled_service", sa.BOOLEAN(), autoincrement=False, nullable=False
-        ),
+        sa.Column("scheduled_service", sa.BOOLEAN(), autoincrement=False, nullable=False),
         sa.Column("city_id", sa.INTEGER(), autoincrement=False, nullable=False),
         sa.Column("id", sa.INTEGER(), autoincrement=True, nullable=False),
-        sa.Column(
-            "created_at", postgresql.TIMESTAMP(), autoincrement=False, nullable=False
-        ),
-        sa.ForeignKeyConstraint(
-            ["city_id"], ["cities.id"], name=op.f("airports_city_id_fkey")
-        ),
+        sa.Column("created_at", postgresql.TIMESTAMP(), autoincrement=False, nullable=False),
+        sa.ForeignKeyConstraint(["city_id"], ["cities.id"], name=op.f("airports_city_id_fkey")),
         sa.PrimaryKeyConstraint("id", name=op.f("airports_pkey")),
     )
     op.create_index(op.f("ix_airports_ident"), "airports", ["ident"], unique=True)
-    op.create_index(
-        op.f("ix_airports_icao_code"), "airports", ["icao_code"], unique=False
-    )
-    op.create_index(
-        op.f("ix_airports_iata_code"), "airports", ["iata_code"], unique=False
-    )
+    op.create_index(op.f("ix_airports_icao_code"), "airports", ["icao_code"], unique=False)
+    op.create_index(op.f("ix_airports_iata_code"), "airports", ["iata_code"], unique=False)
     op.create_index(op.f("ix_airports_city_id"), "airports", ["city_id"], unique=False)
     op.create_table(
         "airport_names",
@@ -138,9 +128,7 @@ def downgrade() -> None:
         sa.Column("language_code", sa.VARCHAR(), autoincrement=False, nullable=False),
         sa.Column("name", sa.VARCHAR(), autoincrement=False, nullable=False),
         sa.Column("id", sa.INTEGER(), autoincrement=True, nullable=False),
-        sa.Column(
-            "created_at", postgresql.TIMESTAMP(), autoincrement=False, nullable=False
-        ),
+        sa.Column("created_at", postgresql.TIMESTAMP(), autoincrement=False, nullable=False),
         sa.ForeignKeyConstraint(
             ["airport_id"],
             ["airports.id"],
@@ -181,12 +169,8 @@ def downgrade() -> None:
         sa.Column("created_by_id", sa.INTEGER(), autoincrement=False, nullable=False),
         sa.Column("city_id", sa.INTEGER(), autoincrement=False, nullable=True),
         sa.Column("id", sa.INTEGER(), autoincrement=True, nullable=False),
-        sa.Column(
-            "created_at", postgresql.TIMESTAMP(), autoincrement=False, nullable=False
-        ),
-        sa.ForeignKeyConstraint(
-            ["city_id"], ["cities.id"], name=op.f("user_cities_city_id_fkey")
-        ),
+        sa.Column("created_at", postgresql.TIMESTAMP(), autoincrement=False, nullable=False),
+        sa.ForeignKeyConstraint(["city_id"], ["cities.id"], name=op.f("user_cities_city_id_fkey")),
         sa.ForeignKeyConstraint(
             ["created_by_id"], ["users.id"], name=op.f("user_cities_created_by_id_fkey")
         ),
@@ -198,11 +182,7 @@ def downgrade() -> None:
             postgresql_nulls_not_distinct=False,
         ),
     )
-    op.drop_index(
-        op.f("ix_customer_tg_topics_topic_id"), table_name="customer_tg_topics"
-    )
-    op.drop_index(
-        op.f("ix_customer_tg_topics_customer_chat_id"), table_name="customer_tg_topics"
-    )
+    op.drop_index(op.f("ix_customer_tg_topics_topic_id"), table_name="customer_tg_topics")
+    op.drop_index(op.f("ix_customer_tg_topics_customer_chat_id"), table_name="customer_tg_topics")
     op.drop_table("customer_tg_topics")
     # ### end Alembic commands ###

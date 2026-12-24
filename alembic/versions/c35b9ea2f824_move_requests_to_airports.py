@@ -29,9 +29,7 @@ def upgrade() -> None:
     )
     op.drop_constraint("requests_origin_id_fkey", "requests", type_="foreignkey")
     op.drop_constraint("requests_destination_id_fkey", "requests", type_="foreignkey")
-    op.create_foreign_key(
-        "requests_origin_id_fkey", "requests", "airports", ["origin_id"], ["id"]
-    )
+    op.create_foreign_key("requests_origin_id_fkey", "requests", "airports", ["origin_id"], ["id"])
     op.create_foreign_key(
         "requests_destination_id_fkey",
         "requests",
@@ -55,9 +53,7 @@ def downgrade() -> None:
     )
     op.drop_constraint("requests_origin_id_fkey", "requests", type_="foreignkey")
     op.drop_constraint("requests_destination_id_fkey", "requests", type_="foreignkey")
-    op.create_foreign_key(
-        "requests_origin_id_fkey", "requests", "cities", ["origin_id"], ["id"]
-    )
+    op.create_foreign_key("requests_origin_id_fkey", "requests", "cities", ["origin_id"], ["id"])
     op.create_foreign_key(
         "requests_destination_id_fkey",
         "requests",

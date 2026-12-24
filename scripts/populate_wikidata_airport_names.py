@@ -61,11 +61,7 @@ def fetch_json(url: str, params: dict[str, str]) -> dict:
                 raise
             caught_error = error
             retry_after = error.headers.get("Retry-After")
-            delay = (
-                float(retry_after)
-                if retry_after and retry_after.isdigit()
-                else 2**attempt
-            )
+            delay = float(retry_after) if retry_after and retry_after.isdigit() else 2**attempt
         except (URLError, TimeoutError, ConnectionError) as error:
             caught_error = error
             delay = 2**attempt
@@ -85,9 +81,7 @@ def sparql_entities(property_id: str, codes: set[str]) -> dict[str, set[str]]:
     result: dict[str, set[str]] = {}
     ordered_codes = sorted(codes)
     total_batches = (len(ordered_codes) + SPARQL_BATCH_SIZE - 1) // SPARQL_BATCH_SIZE
-    for batch_number, code_batch in enumerate(
-        batches(ordered_codes, SPARQL_BATCH_SIZE), start=1
-    ):
+    for batch_number, code_batch in enumerate(batches(ordered_codes, SPARQL_BATCH_SIZE), start=1):
         values = " ".join(json.dumps(code) for code in code_batch)
         query = f"""
             SELECT DISTINCT ?item ?code WHERE {{
@@ -112,9 +106,7 @@ def entity_labels(qids: set[str], languages: set[str]) -> dict[str, dict[str, st
     result: dict[str, dict[str, str]] = {}
     ordered_qids = sorted(qids, key=lambda value: int(value[1:]))
     total_batches = (len(ordered_qids) + ENTITY_BATCH_SIZE - 1) // ENTITY_BATCH_SIZE
-    for batch_number, qid_batch in enumerate(
-        batches(ordered_qids, ENTITY_BATCH_SIZE), start=1
-    ):
+    for batch_number, qid_batch in enumerate(batches(ordered_qids, ENTITY_BATCH_SIZE), start=1):
         payload = fetch_json(
             API_URL,
             {
@@ -171,17 +163,11 @@ async def populate(dry_run: bool, refresh: bool) -> None:
     async with async_session_maker() as session:
         airports = (await session.scalars(select(Airport).order_by(Airport.id))).all()
         existing = set(
-            (
-                await session.execute(
-                    select(AirportName.airport_id, AirportName.language_code)
-                )
-            ).all()
+            (await session.execute(select(AirportName.airport_id, AirportName.language_code))).all()
         )
         missing_languages_by_airport = {
             airport.id: {
-                language
-                for language in languages
-                if (airport.id, language) not in existing
+                language for language in languages if (airport.id, language) not in existing
             }
             for airport in airports
         }
@@ -202,32 +188,20 @@ async def populate(dry_run: bool, refresh: bool) -> None:
             iata_entities = await asyncio.to_thread(
                 sparql_entities,
                 "P238",
-                {
-                    airport.iata_code.upper()
-                    for airport in airports_to_lookup
-                    if airport.iata_code
-                },
+                {airport.iata_code.upper() for airport in airports_to_lookup if airport.iata_code},
             )
             icao_entities = await asyncio.to_thread(
                 sparql_entities,
                 "P239",
-                {
-                    airport.icao_code.upper()
-                    for airport in airports_to_lookup
-                    if airport.icao_code
-                },
+                {airport.icao_code.upper() for airport in airports_to_lookup if airport.icao_code},
             )
 
             qid_by_ident: dict[str, str] = {}
             ambiguous = 0
             conflicts = 0
             for airport in airports_to_lookup:
-                icao_matches = icao_entities.get(
-                    (airport.icao_code or "").upper(), set()
-                )
-                iata_matches = iata_entities.get(
-                    (airport.iata_code or "").upper(), set()
-                )
+                icao_matches = icao_entities.get((airport.icao_code or "").upper(), set())
+                iata_matches = iata_entities.get((airport.iata_code or "").upper(), set())
                 qid = None
                 if len(icao_matches) == 1:
                     qid = next(iter(icao_matches))
@@ -240,9 +214,7 @@ async def populate(dry_run: bool, refresh: bool) -> None:
                 if qid:
                     qid_by_ident[airport.ident] = qid
 
-            labels = await asyncio.to_thread(
-                entity_labels, set(qid_by_ident.values()), languages
-            )
+            labels = await asyncio.to_thread(entity_labels, set(qid_by_ident.values()), languages)
             cache = {
                 "created_at": datetime.now(timezone.utc).isoformat(),
                 "languages": sorted(languages),
@@ -270,9 +242,7 @@ async def populate(dry_run: bool, refresh: bool) -> None:
             for language, name in labels_by_qid.get(qid, {}).items():
                 if language not in missing_languages_by_airport[airport.id]:
                     continue
-                session.add(
-                    AirportName(airport=airport, language_code=language, name=name)
-                )
+                session.add(AirportName(airport=airport, language_code=language, name=name))
                 existing.add((airport.id, language))
                 airports_with_new_names.add(airport.id)
                 added += 1
