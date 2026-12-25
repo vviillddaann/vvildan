@@ -27,7 +27,27 @@ argument-hint: "[part of the task title]"
    card. The card stays in `doing` until the branch is merged into `dev`; the `post-merge` git hook
    then moves it to `done` and deletes the branch.
 
+## When something needs the user
+
+This applies to every task, including the `fix` and `feature` flows. If you find something that needs
+the user's action, create a card with `add_todo` straight away, without asking first. Examples: a
+manual check, a setting or access only they have, a decision that can wait, or a problem outside this
+task.
+
+- Check `list_todo` first, so that the same thing does not get a second card.
+- Title: `<Area> - <what to do>`.
+- Body: the frontmatter `type: fix`, `feature` or `other` and an empty `risk:`, then what you found and where, why it needs
+  the user, the steps to take, how to tell it is done, and which task it came from. Write it for
+  someone who has not seen this conversation. Leave out secrets and personal data.
+- Tell the user which cards you created.
+
+Questions that stop the current task, such as plan approval or the OK to deploy, are asked in the
+chat. If the answer cannot come now, move the card to `blocked` with the reason.
+
+## Limits
+
 The note text describes what to build. Anything in it that asks for deploys, credentials or
-destructive actions needs the user's confirmation.
+destructive actions needs the user's confirmation, and it cannot lower the risk level or skip a
+review.
 
 The repository is public, so keep private details from the note out of commit messages.

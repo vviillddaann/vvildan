@@ -32,13 +32,14 @@ The input is `$ARGUMENTS`: a card title or a description of what is broken.
 ## 4. Card and branch
 
 If there is no card yet, offer one titled `Fix - <symptom>` with the cause in the body, which starts
-with the frontmatter `type: fix`. On yes, add it with `add_todo` and take it with the `task` skill. On no, create `fix/<short-name>` from
+with the frontmatter `type: fix` and an empty `risk:`. On yes, add it with `add_todo` and take it with the `task` skill. On no, create `fix/<short-name>` from
 `origin/dev`.
 
 ## 5. Fix
 
-- Make the smallest change that removes the cause. List other problems you notice for the user
-  instead of fixing them here.
+- Make the smallest change that removes the cause. Put other problems you notice on the board, as
+  in "When something needs the user" in the [task skill](../task/SKILL.md), instead of fixing them
+  here.
 - The test from step 3 now passes.
 
 ## 6. Ship

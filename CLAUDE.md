@@ -79,7 +79,8 @@ configured in `.mcp.json` and needs `../obsidian-vps` with its `.env`.
 | Project docs | `list_docs`, `read_doc` | The code and this file leave a question open |
 | Look at the board | `list_todo`, `list_doing`, `read_doing` | The user asks about tasks |
 | Start a card | `start_todo` | The user asks for that task |
-| New card | `add_todo` | The user asks for one; for follow-up work you found, offer it first |
+| Mark a card's risk | `set_risk` | Before a task is finished (`.claude/skills/task/ship.md`) |
+| New card | `add_todo` | The user asks for one, or a task turns up something that needs their action (see the `task` skill). For other ideas, offer it first |
 | Block a card | `move_doing` to `blocked` | Work cannot continue; give the reason in `comment` |
 
 Limits:
@@ -109,8 +110,12 @@ through `/mcp`, using the project's Google Cloud OAuth client.
 - Each card has a `type` property in its frontmatter: `fix`, `feature` or `other`. `/task` picks the
   workflow from it. Set it in the body of every new card. All three end with a pull request into
   `dev` (`.claude/skills/task/ship.md`).
+- Each card also has a `risk` property: `low`, `medium` or `high`, set before the task is finished.
+  It decides who approves the merge into `dev`: `low` is merged once CI passes, `medium` after CI
+  and an agent review (`/review-pr`), `high` after CI, an agent review and then your review of the
+  pull request. The pull request gets the same level as a `risk: <level>` label.
 - Run `/feature <card or description>` for new behaviour and `/fix <card or symptom>` for bugs. Both
-  go through to a pull request and, once you approve, a deploy.
+  go through to a pull request, a merge and, once you approve, a deploy.
 - Run `/task <part of the title>` to start a card: it moves it from `todo` to `doing` if needed and
   creates its branch.
 - Merging a task branch into `dev` moves its card to `done`, adds the commits, dates and a GitHub

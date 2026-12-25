@@ -12,7 +12,7 @@ The input is `$ARGUMENTS`: a card title or a description of the feature.
 
 Take the card with the `task` skill (steps 1–4). If there is no card, offer one titled
 `<Area> - <what>`; on yes, add it with `add_todo`, starting the body with the frontmatter
-`type: feature`, and take it. On no, create `feature/<short-name>`
+`type: feature` and an empty `risk:`, and take it. On no, create `feature/<short-name>`
 from `origin/dev`.
 
 ## 2. Explore
@@ -35,6 +35,9 @@ Show a short plan and wait for the user's approval before changing code:
 - After model changes, add an Alembic migration and check it against the compose database.
 - After adding UI strings, run `npm run i18n:extract` and translate every locale.
 - For UI changes, check the screen in the running app, or tell the user that you could not.
+
+Anything you find that needs the user's action goes on the board, as in "When something needs the
+user" in the [task skill](../task/SKILL.md).
 
 ## 5. Ship
 
