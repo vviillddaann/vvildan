@@ -30,21 +30,25 @@ main() {
     # In a linked worktree .git is a file. The main checkout is left to its owner.
     [ -f .git ] || { echo "Run install.sh first: this is not the check's own worktree." >&2; exit 1; }
 
-    # A missed run starts as soon as the machine is on, often before the network is.
-    tries=0
-    until git fetch --quiet --prune origin; do
-        tries=$((tries + 1))
-        [ "$tries" -lt 30 ] || return 1
-        sleep 20
-    done
-    # What an interrupted run left goes on a branch of its own: a stash would be shared with
-    # the main checkout.
-    if [ -n "$(git status --porcelain)" ]; then
-        git switch --quiet -c "security-leftovers/$(date +%Y%m%d-%H%M%S)"
-        git add --all
-        git commit --quiet --no-verify -m "Leftovers of an interrupted security check"
+    if [ -z "${SECURITY_UPDATED:-}" ]; then
+        # A missed run starts as soon as the machine is on, often before the network is.
+        tries=0
+        until git fetch --quiet --prune origin; do
+            tries=$((tries + 1))
+            [ "$tries" -lt 30 ] || return 1
+            sleep 20
+        done
+        # What an interrupted run left goes on a branch of its own: a stash would be shared with
+        # the main checkout.
+        if [ -n "$(git status --porcelain)" ]; then
+            git switch --quiet -c "security-leftovers/$(date +%Y%m%d-%H%M%S)"
+            git add --all
+            git commit --quiet --no-verify -m "Leftovers of an interrupted security check"
+        fi
+        git switch --quiet --detach "${SECURITY_REF:-origin/dev}"
+        # Start over, so that the run uses this script as it is in that commit.
+        SECURITY_UPDATED=1 exec /bin/sh .claude/skills/security/run.sh "$@"
     fi
-    git switch --quiet --detach "${SECURITY_REF:-origin/dev}"
 
     if [ -z "$dry_run" ]; then
         open=$(gh pr list --state open --label security --json url --jq '.[].url')
