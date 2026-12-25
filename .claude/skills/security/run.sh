@@ -30,9 +30,20 @@ main() {
     # In a linked worktree .git is a file. The main checkout is left to its owner.
     [ -f .git ] || { echo "Run install.sh first: this is not the check's own worktree." >&2; exit 1; }
 
-    git fetch --quiet --prune origin
-    # Keep what an interrupted run left behind, out of the way.
-    [ -z "$(git status --porcelain)" ] || git stash push --include-untracked --quiet
+    # A missed run starts as soon as the machine is on, often before the network is.
+    tries=0
+    until git fetch --quiet --prune origin; do
+        tries=$((tries + 1))
+        [ "$tries" -lt 30 ] || return 1
+        sleep 20
+    done
+    # What an interrupted run left goes on a branch of its own: a stash would be shared with
+    # the main checkout.
+    if [ -n "$(git status --porcelain)" ]; then
+        git switch --quiet -c "security-leftovers/$(date +%Y%m%d-%H%M%S)"
+        git add --all
+        git commit --quiet --no-verify -m "Leftovers of an interrupted security check"
+    fi
     git switch --quiet --detach "${SECURITY_REF:-origin/dev}"
 
     if [ -z "$dry_run" ]; then
@@ -61,12 +72,11 @@ main() {
         set -- "$@" Agent mcp__courier "Edit(./**)" \
             "Bash(python3 .claude/task.py start *)" \
             "Bash(git diff *)" "Bash(git show *)" "Bash(git add *)" "Bash(git commit *)" \
-            "Bash(git fetch *)" "Bash(git switch *)" "Bash(git branch *)" \
-            "Bash(git push)" "Bash(git push -u origin task/*)" \
+            "Bash(git fetch *)" "Bash(git merge origin/dev)" "Bash(git push -u origin HEAD)" \
             "Bash(gh pr create *)" "Bash(gh pr list *)" "Bash(gh pr view *)" \
             "Bash(gh pr diff *)" "Bash(gh pr comment *)" "Bash(gh pr checks *)" \
             "Bash(gh pr edit *)" "Bash(gh run view *)" \
-            "Bash(uv lock *)" "Bash(uv sync *)" "Bash(uv export *)" "Bash(uvx pip-audit *)" \
+            "Bash(uv lock *)" "Bash(uv sync *)" "Bash(uv export *)" \
             "Bash(uv run --env-file .env.test pytest *)" "Bash(uv run pre-commit run *)" \
             "Bash(npm ci *)" "Bash(npm install *)" "Bash(npm update *)" "Bash(npm audit *)" \
             "Bash(npm ls *)" "Bash(npm view *)" "Bash(npm run lint)" "Bash(npm run build)"
@@ -81,8 +91,7 @@ main() {
         --mcp-config '{"mcpServers":{"courier":{"command":"sh","args":[".claude/courier-mcp.sh"]}}}' \
         --allowedTools "$@" \
         --disallowedTools "Bash(ssh *)" "Bash(scp *)" "Bash(sudo *)" "Bash(fab *)" \
-        "Bash(uv run fab *)" "Bash(gh pr merge *)" "Bash(git push *main*)" \
-        "Bash(git push *--force*)" \
+        "Bash(uv run fab *)" "Bash(gh pr merge *)" \
         </dev/null >"$out" || status=$?
 
     cat "$out"
@@ -92,6 +101,7 @@ main() {
     git switch --quiet --detach
     if [ "$status" -ne 0 ]; then
         say "Failed (exit $status). See: journalctl --user -u vvildan-security"
+        trap - EXIT
         exit "$status"
     fi
     notify "${summary:-Done}"

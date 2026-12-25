@@ -41,6 +41,17 @@ def test_npm_findings_skip_packages_that_only_depend_on_a_vulnerable_one():
     findings = scan.npm_findings(audit, shipped={"http"})
 
     assert [(f["package"], f["id"]) for f in findings] == [("http", "GHSA-aaaa-bbbb-cccc")]
+    assert not findings[0]["major_upgrade"]
+
+
+def test_npm_findings_tell_when_the_fix_is_a_major_upgrade():
+    advisory = {"url": "https://x/GHSA-1", "title": "t", "range": "<2", "severity": "high"}
+    fix = {"name": "cli", "version": "6.0.0", "isSemVerMajor": True}
+    audit = {"vulnerabilities": {"glob": {"via": [advisory], "fixAvailable": fix}}}
+
+    packages = scan.by_package(scan.npm_findings(audit, shipped=set()))
+
+    assert [(p["no_fix"], p["major_upgrade"]) for p in packages] == [([], ["GHSA-1"])]
 
 
 def test_accepted_findings_are_left_out_by_id_or_alias():

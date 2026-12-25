@@ -17,6 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 ACCEPTED = ROOT / "scripts" / "security_accepted.txt"
+# Pinned: a timer runs it with a developer's access.
+PIP_AUDIT = "pip-audit@2.10.1"
 SECRET_ALERTS = "repos/{owner}/{repo}/secret-scanning/alerts?state=open&per_page=100"
 
 
@@ -59,6 +61,9 @@ def npm_findings(audit: dict, shipped: set[str]) -> list[dict]:
             "id": advisory["url"].rstrip("/").rsplit("/", 1)[-1],
             "aliases": [],
             "fix_available": bool(package["fixAvailable"]),
+            # npm gives an object instead of `true` when the fix is in another package.
+            "major_upgrade": isinstance(package["fixAvailable"], dict)
+            and package["fixAvailable"].get("isSemVerMajor", False),
             "severity": advisory["severity"],
             "shipped": name in shipped,
             "about": advisory["title"],
@@ -95,7 +100,10 @@ def not_accepted(findings: list[dict], accepted: set[tuple[str, str]]) -> list[d
 
 
 def by_package(findings: list[dict]) -> list[dict]:
-    """One entry per package, shipped ones first. `no_fix`: ids that no newer version solves."""
+    """One entry per package, shipped ones first.
+
+    `no_fix`: ids that no newer version solves. `major_upgrade`: ids solved only by one.
+    """
     packages: dict[tuple[str, str], dict] = {}
     for finding in findings:
         entry = packages.setdefault(
@@ -106,12 +114,15 @@ def by_package(findings: list[dict]) -> list[dict]:
                 "shipped": finding.get("shipped", True),
                 "ids": [],
                 "no_fix": [],
+                "major_upgrade": [],
             },
         )
         if finding["id"] not in entry["ids"]:
             entry["ids"].append(finding["id"])
             if not (finding.get("fixed_in") or finding.get("fix_available")):
                 entry["no_fix"].append(finding["id"])
+            if finding.get("major_upgrade"):
+                entry["major_upgrade"].append(finding["id"])
     return sorted(packages.values(), key=lambda p: (not p["shipped"], p["source"], p["package"]))
 
 
@@ -123,7 +134,7 @@ def scan_python() -> list[dict]:
         requirements = Path(folder) / "requirements.txt"
         requirements.write_text(run(export))
         output = run(
-            ["uvx", "pip-audit", "-r", str(requirements), "--no-deps", "--disable-pip"]
+            ["uvx", PIP_AUDIT, "-r", str(requirements), "--no-deps", "--disable-pip"]
             + ["-f", "json"],
             ok=(0, 1),  # 1: something was found
         )
