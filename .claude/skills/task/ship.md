@@ -22,9 +22,9 @@ Shared by the `fix` and `feature` skills and by `other` tasks.
    `gh run watch <id> --exit-status`. If it fails, tell the user and stop.
 7. If the change touches only `.claude/`, `.github/`, `tests/` or documentation, the running app
    stays the same: skip to step 9. Otherwise deploy once the user agrees (ask now for `low` and
-   `medium`), as in `CLAUDE.md` ("Deploy to VPS"), starting from step 2, as the pull request has
-   done step 1. First check `git log origin/main..origin/dev`, and tell the user if it holds other
-   work that would ship too.
+   `medium`, giving the agent review's findings if there was a review), as in `CLAUDE.md` ("Deploy
+   to VPS"), starting from step 2, as the pull request has done step 1. First check
+   `git log origin/main..origin/dev`, and tell the user if it holds other work that would ship too.
 8. Verify: `docker compose ps` on the VPS shows every service up and `api` healthy,
    <https://labhealth.pro/webapp/> answers 200, and the logs since the deploy show no new errors
    (`sh .claude/skills/fix/logs.sh 10m`).
