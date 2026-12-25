@@ -22,6 +22,8 @@ jobs:
         run: uv run pre-commit run ruff --all-files --show-diff-on-failure
       - name: Tests
         run: uv run --env-file .env.test pytest
+      - name: Library skills
+        run: uv run pre-commit run library-skills --all-files
 
   frontend:
     runs-on: ubuntu-latest

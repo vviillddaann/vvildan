@@ -100,6 +100,16 @@ through `/mcp`, using the project's Google Cloud OAuth client.
 - Work with names, sizes and dates. Dumps hold users' personal data, so their contents stay on Drive.
 - Change, share or trash files only when the user asks.
 
+### Library skills
+
+[library-skills](https://library-skills.io/) links the skills that dependencies ship into
+`.claude/skills/` and `.agents/skills/`. They are symlinks into `.venv`, so they follow the
+installed version and need `uv sync` first.
+
+- Look for new ones after adding or upgrading a dependency: `uvx library-skills@0.0.23 scan`.
+- Install one, after reading it: `uvx library-skills@0.0.23 install --claude --skill <name>`.
+- Where a skill recommends other libraries or tools than this project uses, follow the project.
+
 ### CLI
 
 - `gh` for GitHub: pull requests, CI status (`gh run list`), comments.
