@@ -134,7 +134,8 @@ through `/mcp`, using the project's Google Cloud OAuth client.
 
 When asked to "deploy" (to the VPS), do this in order:
 
-1. Merge the feature branch into `dev`, and push `dev`.
+1. Merge the feature branch into `dev` through a pull request (`.claude/skills/task/ship.md`);
+   `dev` accepts only commits that have passed CI.
 2. Merge `dev` into `main`, and push `main`.
 3. Deploy with the fabfile (from the repo root, locally): `uv run fab deploy-front --branch=main`
    - It SSHes to the VPS, runs `git fetch && git reset --hard origin/main` in `/home/bikmetle/vvildan`, then `docker compose down` and `docker compose up -d --build`, and prunes images.
