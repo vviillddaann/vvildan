@@ -111,7 +111,7 @@ through `/mcp`, using the project's Google Cloud OAuth client.
   workflow from it. Set it in the body of every new card. All three end with a pull request into
   `dev` (`.claude/skills/task/ship.md`).
 - Each card also has a `risk` property: `low`, `medium` or `high`, set before the task is finished.
-  It decides who approves the merge into `dev`: `low` is merged once CI passes, `medium` after CI
+  It decides who approves the merge into `dev`: `low` is merged once CI passes, without asking you, `medium` after CI
   and an agent review (`/review-pr`), `high` after CI, an agent review and then your review of the
   pull request. The pull request gets the same level as a `risk: <level>` label.
 - Run `/feature <card or description>` for new behaviour and `/fix <card or symptom>` for bugs. Both
@@ -121,6 +121,7 @@ through `/mcp`, using the project's Google Cloud OAuth client.
 - Merging a task branch into `dev` moves its card to `done`, adds the commits, dates and a GitHub
   link to it, and deletes the branch. This is a `post-merge` hook, enabled once per clone with
   `uv run pre-commit install`. To run it by hand: `python3 .claude/task.py done`.
+- After merging any other branch into `dev`, delete it, here and on GitHub. `dev` and `main` stay.
 
 ## VPS
 

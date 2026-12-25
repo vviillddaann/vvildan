@@ -10,27 +10,33 @@ Shared by the `fix` and `feature` skills and by `other` tasks.
    contents.
 4. Watch CI with `gh pr checks --watch`. Fix failures before going on.
 5. Get the approvals that the risk calls for, on top of passing CI:
-   - `low`: none. Go on to the merge.
+   - `low`: none. Merge once CI passes, without asking the user.
    - `medium`: agent review (below). Go on to the merge when it passes.
    - `high`: agent review (below), then the user's review. Give the user the link to the pull request
      and the agent's verdict and findings, ask them to review it, and whether to merge and, if step 7
      applies, deploy. Stop until they answer: they approve even a change that the agent passed. If
      they ask for changes, make them, push and repeat from step 4.
-6. Merge with `gh pr merge --merge`, then `git switch dev && git pull --ff-only`. The `post-merge`
-   hook moves the card to `done` and deletes the branch. The merge starts the CI pipeline on `dev`:
-   find the run with `gh run list --branch dev` and watch it with
-   `gh run watch <id> --exit-status`. If it fails, tell the user and stop.
+6. Merge with `gh pr merge --merge`, then `git switch dev && git pull --ff-only`. Then delete the
+   merged branch:
+   - `task/...`: the `post-merge` hook moves the card to `done` and deletes the branch. If it keeps
+     the branch, fix the reason it gives and run `python3 .claude/task.py done`.
+   - Any other, but never `dev` or `main`:
+     `git fetch origin && git merge-base --is-ancestor origin/<branch> origin/dev && git branch -d <branch> && git push origin --delete <branch>`.
+     If it stops because the branch has commits that are not in `dev`, tell the user.
+
+   The merge starts the CI pipeline on `dev`: find the run with `gh run list --branch dev` and watch
+   it with `gh run watch <id> --exit-status`. If it fails, tell the user and stop.
 7. If the change touches only `.claude/`, `.github/`, `tests/` or documentation, the running app
    stays the same: skip to step 9. Otherwise deploy once the user agrees (ask now for `low` and
-   `medium`), as in `CLAUDE.md` ("Deploy to VPS"), starting from step 2, as the pull request has
-   done step 1. First check `git log origin/main..origin/dev`, and tell the user if it holds other
-   work that would ship too.
+   `medium`, giving the agent review's findings if there was a review), as in `CLAUDE.md` ("Deploy
+   to VPS"), starting from step 2, as the pull request has done step 1. First check
+   `git log origin/main..origin/dev`, and tell the user if it holds other work that would ship too.
 8. Verify: `docker compose ps` on the VPS shows every service up and `api` healthy,
    <https://labhealth.pro/webapp/> answers 200, and the logs since the deploy show no new errors
    (`sh .claude/skills/fix/logs.sh 10m`).
-9. Report the pull request link, the risk, what was done, what you verified and what you could not.
-   What is left for the user to do gets a card, as in "When something needs the user" in
-   [SKILL.md](SKILL.md).
+9. Report the pull request link, the risk, the agent review's findings if there was a review, what
+   was done, what you verified and what you could not. What is left for the user to do gets a card,
+   as in "When something needs the user" in [SKILL.md](SKILL.md).
 
 ## Rate the risk
 
