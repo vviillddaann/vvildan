@@ -61,8 +61,9 @@ A task without a card has only the pull request label.
 For `high`, GitHub Actions runs it (`.github/workflows/agent-review.yml`): the `risk: high` label
 starts the `review` check, each push repeats it, and the verdict is a comment on the pull request.
 The check fails on any verdict but `pass`. It always reviews on Opus. It leaves the details of a
-security problem out: look into the file it names and tell the user in the chat. If it did not run, or failed without a verdict (no token,
-for example), say so and run the review yourself, as for `medium`.
+security problem out: look into the file it names and tell the user in the chat. If it did not run,
+or failed without a verdict (no token, for example), say so and run the review yourself, as for
+`medium`.
 
 For `medium`, start a `general-purpose` agent with the `Agent` tool, on a different model from
 yours (`opus`, or `sonnet` if you are Opus), with this prompt: "Follow
