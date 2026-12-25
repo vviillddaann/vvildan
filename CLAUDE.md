@@ -111,9 +111,9 @@ through `/mcp`, using the project's Google Cloud OAuth client.
   workflow from it. Set it in the body of every new card. All three end with a pull request into
   `dev` (`.claude/skills/task/ship.md`).
 - Each card also has a `risk` property: `low`, `medium` or `high`, set before the task is finished.
-  It decides who approves the merge into `dev`: `low` is merged once CI passes, `medium` after an
-  agent review (`/review-pr`), `high` after your review of the pull request. The pull request gets
-  the same level as a `risk: <level>` label.
+  It decides who approves the merge into `dev`: `low` is merged once CI passes, `medium` after CI
+  and an agent review (`/review-pr`), `high` after CI, an agent review and then your review of the
+  pull request. The pull request gets the same level as a `risk: <level>` label.
 - Run `/feature <card or description>` for new behaviour and `/fix <card or symptom>` for bugs. Both
   go through to a pull request, a merge and, once you approve, a deploy.
 - Run `/task <part of the title>` to start a card: it moves it from `todo` to `doing` if needed and
