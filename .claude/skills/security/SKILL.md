@@ -7,7 +7,8 @@ argument-hint: "[dry-run]"
 # Security check
 
 With the argument `dry-run`, do steps 1 and 2, report the judgement on each finding and stop,
-changing nothing.
+changing nothing. End every run with one line that says what was done or found, with the pull
+request link if there is one: a run started by the timer shows it as a desktop notification.
 
 ## 1. Find
 
@@ -54,7 +55,6 @@ attacked.
 ## 6. Stop
 
 A run started by the timer has no one to answer: stop here, and leave the merge and the deploy to
-the user. End with one line that says what was done and gives the pull request link: it is shown as
-a desktop notification.
+the user.
 
 When the user asked for the check in the chat, continue with ship.md from step 5.

@@ -5,9 +5,13 @@
 # SECURITY_REF picks the commit to check (default origin/dev), CLAUDE_BIN the Claude Code binary.
 set -eu
 
+notify() {
+    notify-send "vvildan security check" "$1" 2>/dev/null || true
+}
+
 say() {
     echo "$1"
-    notify-send "vvildan security check" "$1" 2>/dev/null || true
+    notify "$1"
 }
 
 find_claude() {
@@ -90,7 +94,7 @@ main() {
         say "Failed (exit $status). See: journalctl --user -u vvildan-security"
         exit "$status"
     fi
-    say "${summary:-Done}"
+    notify "${summary:-Done}"
 }
 
 trap 'code=$?; [ "$code" -eq 0 ] || say "Stopped with an error (exit $code)"' EXIT
