@@ -13,9 +13,9 @@ Shared by the `fix` and `feature` skills and by `other` tasks.
    - `low`: none. Go on to the merge.
    - `medium`: agent review (below). Go on to the merge when it passes.
    - `high`: agent review (below), then the user's review. Give the user the link to the pull request
-     and the agent's verdict, ask them to review it, and whether to merge and, if step 7 applies,
-     deploy. Stop until they answer: they approve even a change that the agent passed. If they ask
-     for changes, make them, push and repeat from step 4.
+     and the agent's verdict and findings, ask them to review it, and whether to merge and, if step 7
+     applies, deploy. Stop until they answer: they approve even a change that the agent passed. If
+     they ask for changes, make them, push and repeat from step 4.
 6. Merge with `gh pr merge --merge`, then `git switch dev && git pull --ff-only`. The `post-merge`
    hook moves the card to `done` and deletes the branch. The merge starts the CI pipeline on `dev`:
    find the run with `gh run list --branch dev` and watch it with
