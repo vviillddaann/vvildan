@@ -20,6 +20,8 @@ jobs:
         run: uv run pre-commit run black --all-files --show-diff-on-failure
       - name: Ruff
         run: uv run pre-commit run ruff --all-files --show-diff-on-failure
+      - name: wemake-python-styleguide
+        run: uv run pre-commit run flake8 --all-files
       - name: Tests
         run: uv run --env-file .env.test pytest
 
