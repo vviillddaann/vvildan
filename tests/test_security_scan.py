@@ -24,6 +24,13 @@ def test_python_findings_mark_dev_only_packages():
     assert [(f["package"], f["shipped"]) for f in findings] == [("web", True), ("linter", False)]
 
 
+def test_a_package_that_pip_audit_skips_is_an_error():
+    audit = {"dependencies": [{"name": "private", "skip_reason": "not on PyPI"}]}
+
+    with pytest.raises(SystemExit, match="private"):
+        scan.python_findings(audit, shipped=set())
+
+
 def test_npm_findings_skip_packages_that_only_depend_on_a_vulnerable_one():
     advisory = {
         "url": "https://github.com/advisories/GHSA-aaaa-bbbb-cccc",

@@ -38,6 +38,8 @@ main() {
             [ "$tries" -lt 30 ] || return 1
             sleep 20
         done
+        # A half-done merge would block the switch below, and every run after this one.
+        git merge --abort 2>/dev/null || true
         # What an interrupted run left goes on a branch of its own: a stash would be shared with
         # the main checkout.
         if [ -n "$(git status --porcelain)" ]; then
@@ -102,6 +104,7 @@ main() {
     summary=$(grep . "$out" | tail -n 1)
     rm -f "$out"
     # So that the task branch can be deleted once it is merged.
+    git merge --abort 2>/dev/null || true
     git switch --quiet --detach
     if [ "$status" -ne 0 ]; then
         say "Failed (exit $status). See: journalctl --user -u vvildan-security"

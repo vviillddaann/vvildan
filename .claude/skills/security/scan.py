@@ -31,6 +31,9 @@ def run(command: list[str], cwd: Path = ROOT, ok: tuple[int, ...] = (0,)) -> str
 
 def python_findings(audit: dict, shipped: set[str]) -> list[dict]:
     """Findings in `pip-audit -f json` output. `shipped`: names installed without dev tools."""
+    skipped = [p["name"] for p in audit["dependencies"] if "skip_reason" in p]
+    if skipped:
+        sys.exit(f"pip-audit could not check: {', '.join(skipped)}")
     return [
         {
             "source": "python",
