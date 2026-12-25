@@ -1,2 +1,4 @@
 # Security findings that do not apply to this project. The `security` skill leaves them out.
 # One per line: <advisory id> <package> <why it does not apply here>
+PYSEC-2026-1325 ecdsa Never used: only python-jose needs it, as a fallback for the cryptography package, which is installed. Tokens use HS256 and RS256, not ECDSA.
+PYSEC-2026-4298 python-jose Needs decoding without a list of algorithms: every jwt.decode in src/auth passes exactly one, and jose rejects any other before it reads the key.
