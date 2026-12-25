@@ -54,7 +54,7 @@ Start a `general-purpose` agent with the `Agent` tool, on a different model from
 `sonnet` if you are Opus), with this prompt: "Follow .claude/skills/review-pr/SKILL.md for pull
 request <number>." Add nothing about the change, so that it judges with fresh eyes.
 
-- `pass`: comment the verdict on the pull request and go on with step 5.
+- `pass`: comment the verdict and findings on the pull request and go on with step 5.
 - `changes needed`: fix the findings, push, watch CI and run one more review. If that one does not
   pass, treat the change as `high` and take the open findings to the user.
 - `human review`: treat the change as `high` and take the reason and any open findings to the user.
