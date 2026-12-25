@@ -2,7 +2,8 @@
 
 Shared by the `fix` and `feature` skills and by `other` tasks.
 
-1. Run the CI checks from `CLAUDE.md` ("Common commands"). Fix failures before going on.
+1. Run the CI checks from `CLAUDE.md` ("Common commands"). Fix failures before going on. A test
+   that passes only on a rerun has failed, here and in CI: find and fix the cause.
 2. Rate the risk (below) and mark the card with `set_risk` on the `courier` MCP server.
 3. Commit, push the branch and open a pull request into `dev` with
    `gh pr create --base dev --label "risk: <low|medium|high>"`. Say what changed, why, how it was
