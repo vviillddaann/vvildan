@@ -57,7 +57,7 @@ request <number>." Add nothing about the change, so that it judges with fresh ey
 - `pass`: comment the verdict on the pull request and go on with step 5.
 - `changes needed`: fix the findings, push, watch CI and run one more review. If that one does not
   pass, treat the change as `high` and take the open findings to the user.
-- `human review`: treat the change as `high` and take the reason to the user.
+- `human review`: treat the change as `high` and take the reason and any open findings to the user.
 
 When the risk goes up to `high`, update the card and the label (`gh pr edit`), and go on to the
 user's review: the agent review has been done. The repository is public, so keep details of security
