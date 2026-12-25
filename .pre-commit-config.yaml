@@ -25,6 +25,13 @@ repos:
         alias: autoformat
         args: [--fix]
 
+-   repo: https://github.com/PyCQA/flake8
+    rev: 7.5.0
+    hooks:
+    -   id: flake8
+        name: wemake-python-styleguide
+        additional_dependencies: [wemake-python-styleguide==1.9.1]
+
 -   repo: local
     hooks:
     -   id: task-done
