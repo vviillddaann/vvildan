@@ -53,6 +53,9 @@ services:
     # Start as root only to switch to the owner of ./backups, so the host user can read
     # and restore the daily dumps.
     user: root
+    # Lets OPENAI_BASE_URL point at a proxy on the host, as host.docker.internal.
+    extra_hosts:
+      - host.docker.internal:host-gateway
     command:
       - sh
       - -c

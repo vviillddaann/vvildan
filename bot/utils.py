@@ -67,22 +67,5 @@ async def update_customer_topic_language(
             return False
 
         topic.language_code = language_code
-        topic.last_openai_response_id = None
-        await session.commit()
-        return True
-
-
-async def update_customer_topic_response_id(
-    topic_id: int,
-    response_id: str,
-) -> bool:
-    async with async_session_maker() as session:
-        topic = await session.scalar(
-            select(CustomerTgTopic).where(CustomerTgTopic.topic_id == topic_id)
-        )
-        if topic is None:
-            return False
-
-        topic.last_openai_response_id = response_id
         await session.commit()
         return True
