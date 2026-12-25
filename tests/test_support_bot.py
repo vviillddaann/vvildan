@@ -1,7 +1,8 @@
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, Mock, call
+from unittest.mock import AsyncMock
 
 import pytest
+from pydantic import SecretStr
 from sqlalchemy import select
 
 import bot.main as bot_main
@@ -22,17 +23,11 @@ async def test_create_customer_tg_topic_saves_language_code(database) -> None:
     assert topic.topic_id == 456
     assert topic.language_code == "id"
 
-    topic.last_openai_response_id = "response-before-language-change"
-    async with async_session_maker() as session:
-        session.add(topic)
-        await session.commit()
-
     assert await update_customer_topic_language(456, "pt-br") is True
     async with async_session_maker() as session:
         updated_topic = await session.scalar(select(CustomerTgTopic))
     assert updated_topic is not None
     assert updated_topic.language_code == "pt-br"
-    assert updated_topic.last_openai_response_id is None
 
     assert await update_customer_topic_language(999, "en") is False
 
@@ -199,52 +194,127 @@ async def test_admin_reply_is_translated_to_customer_language(monkeypatch) -> No
 
 
 @pytest.mark.asyncio
-async def test_translation_calls_continue_from_saved_response_id(database, monkeypatch) -> None:
+async def test_translation_sends_earlier_turns_of_the_same_language(database, monkeypatch) -> None:
+    translation._history.clear()
     await create_customer_tg_topic(123, 456, "id")
-    translate = Mock(side_effect=[("Первое", "response-1"), ("Kedua", "response-2")])
-    monkeypatch.setattr(translation, "translate_text", translate)
+    replies = iter(["Первое", "Kedua", "Third"])
+    requests = []
 
-    assert (
-        await translation.translate_topic_text(
+    def create(*, model, messages):
+        requests.append(messages)
+        reply = SimpleNamespace(content=next(replies))
+        return SimpleNamespace(choices=[SimpleNamespace(message=reply)])
+
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    monkeypatch.setattr(translation, "get_translation_client", lambda: client)
+
+    async def translate(text: str, target_language: str) -> str:
+        return await translation.translate_topic_text(
             456,
-            "Pertama",
-            source_language="id",
-            target_language="ru",
-            direction="customer to support",
-        )
-        == "Первое"
-    )
-    assert (
-        await translation.translate_topic_text(
-            456,
-            "Второе",
+            text,
             source_language="ru",
-            target_language="id",
+            target_language=target_language,
             direction="support to customer",
         )
-        == "Kedua"
-    )
 
-    assert translate.call_args_list == [
-        call(
-            "Pertama",
-            source_language="id",
-            target_language="ru",
-            direction="customer to support",
-            previous_response_id=None,
-        ),
-        call(
-            "Второе",
-            source_language="ru",
-            target_language="id",
-            direction="support to customer",
-            previous_response_id="response-1",
-        ),
-    ]
-    async with async_session_maker() as session:
-        topic = await session.scalar(select(CustomerTgTopic))
-    assert topic is not None
-    assert topic.last_openai_response_id == "response-2"
+    assert await translate("Pertama", "id") == "Первое"
+    assert await translate("Второе", "id") == "Kedua"
+    await update_customer_topic_language(456, "en")
+    assert await translate("Третье", "en") == "Third"
+
+    assert [message["role"] for message in requests[0]] == ["system", "user"]
+    assert [message["role"] for message in requests[1]] == ["system", "user", "assistant", "user"]
+    assert requests[1][1]["content"].endswith("Pertama")
+    assert requests[1][2]["content"] == "Первое"
+    assert [message["role"] for message in requests[2]] == ["system", "user"]
+
+
+def test_translation_needs_an_address(monkeypatch) -> None:
+    settings = SimpleNamespace(OPENAI_BASE_URL="", OPENAI_KEY=SecretStr("translation-key"))
+    monkeypatch.setattr(translation, "get_settings", lambda: settings)
+    translation.get_translation_client.cache_clear()
+
+    with pytest.raises(RuntimeError, match="OPENAI_BASE_URL"):
+        translation.get_translation_client()
+
+
+@pytest.mark.asyncio
+async def test_customer_text_is_resent_when_translation_fails(monkeypatch) -> None:
+    monkeypatch.setattr(bot_main, "get_or_create_customer_topic", AsyncMock(return_value=456))
+    monkeypatch.setattr(
+        bot_main,
+        "get_customer_topic_by_customer_chat_id",
+        AsyncMock(return_value=SimpleNamespace(language_code="id")),
+    )
+    monkeypatch.setattr(
+        bot_main, "translate_topic_text", AsyncMock(side_effect=RuntimeError("no model"))
+    )
+    message = SimpleNamespace(
+        chat=SimpleNamespace(id=123),
+        from_user=SimpleNamespace(id=123),
+        text="Halo",
+        caption=None,
+        send_copy=AsyncMock(),
+    )
+    bot = SimpleNamespace(send_message=AsyncMock())
+
+    await bot_main.customer_message(message, bot)
+
+    message.send_copy.assert_awaited_once_with(
+        chat_id=bot_main.cfg.SUPPORT_GROUP_ID,
+        message_thread_id=456,
+    )
+    bot.send_message.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_admin_text_is_resent_when_translation_fails(monkeypatch) -> None:
+    monkeypatch.setattr(
+        bot_main,
+        "get_customer_topic_by_topic_id",
+        AsyncMock(return_value=SimpleNamespace(customer_chat_id=123, language_code="id")),
+    )
+    monkeypatch.setattr(
+        bot_main, "translate_topic_text", AsyncMock(side_effect=RuntimeError("no model"))
+    )
+    message = SimpleNamespace(
+        from_user=SimpleNamespace(id=bot_main.cfg.SUPPORT_GROUP_ADMIN_IDS[0]),
+        message_thread_id=456,
+        forum_topic_created=None,
+        forum_topic_closed=None,
+        text="Добро пожаловать",
+        caption=None,
+        send_copy=AsyncMock(),
+    )
+    bot = SimpleNamespace(send_message=AsyncMock())
+
+    await bot_main.admin_reply(message, bot)
+
+    message.send_copy.assert_awaited_once_with(chat_id=123)
+    bot.send_message.assert_not_awaited()
+
+
+def test_transcription_ignores_the_translation_address(monkeypatch) -> None:
+    monkeypatch.setenv("OPENAI_BASE_URL", "http://proxy.test/v1")
+    settings = SimpleNamespace(
+        OPENAI_BASE_URL="http://proxy.test/v1",
+        OPENAI_KEY=SecretStr("translation-key"),
+        OPENAI_TRANSCRIPTION_KEY=SecretStr("transcription-key"),
+    )
+    monkeypatch.setattr(translation, "get_settings", lambda: settings)
+    translation.get_translation_client.cache_clear()
+    translation.get_transcription_client.cache_clear()
+    try:
+        translating = translation.get_translation_client()
+        transcribing = translation.get_transcription_client()
+    finally:
+        translation.get_translation_client.cache_clear()
+        translation.get_transcription_client.cache_clear()
+
+    assert str(translating.base_url) == "http://proxy.test/v1/"
+    assert translating.api_key == "translation-key"
+    assert str(transcribing.base_url) == "https://api.openai.com/v1/"
+    assert transcribing.api_key == "transcription-key"
 
 
 @pytest.mark.asyncio

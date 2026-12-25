@@ -15,7 +15,7 @@ Defined in `compose.yaml`:
 | --- | --- | --- |
 | `db` | — | PostgreSQL 17 |
 | `api` | `src/`, `alembic/` | Runs `alembic upgrade head`, then FastAPI: auth, requests, matches, messages, city search, admin at `/admin`. `bot` starts once it is healthy |
-| `bot` | `bot/` | aiogram polling bot: registration, support chat with OpenAI translation, daily `pg_dump` to `backups/daily/` (5 copies, off when `MODE=DEV`), copied encrypted to Google Drive (`bot/drive.py`) |
+| `bot` | `bot/` | aiogram polling bot: registration, support chat translation (OpenAI-compatible API; OpenAI transcribes voice), daily `pg_dump` to `backups/daily/` (5 copies, off when `MODE=DEV`), copied encrypted to Google Drive (`bot/drive.py`) |
 | `frontend` | `frontend/` | React + Vite, served by Nginx, which proxies `/api` and `/admin` to `api` |
 
 `api` and `bot` share one image, one database and the models in `src/database.py`.
@@ -134,7 +134,8 @@ through `/mcp`, using the project's Google Cloud OAuth client.
 
 When asked to "deploy" (to the VPS), do this in order:
 
-1. Merge the feature branch into `dev`, and push `dev`.
+1. Merge the feature branch into `dev` through a pull request (`.claude/skills/task/ship.md`);
+   `dev` accepts a pull request only once its CI checks pass.
 2. Merge `dev` into `main`, and push `main`.
 3. Deploy with the fabfile (from the repo root, locally): `uv run fab deploy-front --branch=main`
    - It SSHes to the VPS, runs `git fetch && git reset --hard origin/main` in `/home/bikmetle/vvildan`, then `docker compose down` and `docker compose up -d --build`, and prunes images.

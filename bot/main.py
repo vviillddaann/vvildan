@@ -32,7 +32,7 @@ from src.database import User, async_session_maker, get_or_create
 cfg: Settings = get_settings()
 form_router = Router()
 TELEGRAM_TEXT_LIMIT = 4096
-# Keep download, synchronous OpenAI work, response chaining, and delivery ordered.
+# Keep download, synchronous model calls, translation history, and delivery ordered.
 _message_translation_lock = asyncio.Lock()
 
 
@@ -172,21 +172,24 @@ async def customer_message(message: Message, bot: Bot) -> None:
     original_text = message.text
     if needs_translation(language_code) and original_text:
         async with _message_translation_lock:
-            translated = await translate_topic_text(
-                topic_id,
-                original_text,
-                source_language=language_code,
-                target_language="ru",
-                direction="customer to support",
-            )
-            admin_text = f"{original_text}\n\n{translated}"
-            await send_plain_text(
-                bot,
-                cfg.SUPPORT_GROUP_ID,
-                admin_text,
-                message_thread_id=topic_id,
-            )
-        return
+            try:
+                translated = await translate_topic_text(
+                    topic_id,
+                    original_text,
+                    source_language=language_code,
+                    target_language="ru",
+                    direction="customer to support",
+                )
+            except Exception:
+                logging.exception("Could not translate customer text in topic %s", topic_id)
+            else:
+                await send_plain_text(
+                    bot,
+                    cfg.SUPPORT_GROUP_ID,
+                    f"{original_text}\n\n{translated}",
+                    message_thread_id=topic_id,
+                )
+                return
 
     try:
         await message.send_copy(
@@ -287,15 +290,19 @@ async def admin_reply(message: Message, bot: Bot) -> None:
     original_text = message.text
     if needs_translation(topic.language_code) and original_text:
         async with _message_translation_lock:
-            translated = await translate_topic_text(
-                topic_id,
-                original_text,
-                source_language="ru",
-                target_language=topic.language_code,
-                direction="support to customer",
-            )
-            await send_plain_text(bot, customer_id, translated)
-        return
+            try:
+                translated = await translate_topic_text(
+                    topic_id,
+                    original_text,
+                    source_language="ru",
+                    target_language=topic.language_code,
+                    direction="support to customer",
+                )
+            except Exception:
+                logging.exception("Could not translate admin text in topic %s", topic_id)
+            else:
+                await send_plain_text(bot, customer_id, translated)
+                return
 
     try:
         await message.send_copy(chat_id=customer_id)

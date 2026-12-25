@@ -41,8 +41,12 @@ class Settings(BaseSettings):
     SUPPORT_GROUP_ADMIN_IDS: Annotated[tuple[int, ...], NoDecode]
     TELEGRAM_SECRET_TOKEN: str = "abcdefghijklmnopqrstuvwxyz"
 
-    OPENAI_API_KEY: SecretStr | None = None
-    OPENAI_TRANSLATION_MODEL: str = "gpt-4.1-mini"
+    # Support chat translation, through any OpenAI-compatible API. Needs both the URL and the key.
+    OPENAI_BASE_URL: str | None = None
+    OPENAI_KEY: SecretStr | None = None
+    OPENAI_MODEL: str = "deepseek-v4.1-flash"
+    # Voice and video messages are transcribed by OpenAI itself.
+    OPENAI_TRANSCRIPTION_KEY: SecretStr | None = None
     OPENAI_TRANSCRIPTION_MODEL: str = "gpt-4o-mini-transcribe"
 
     TELEGRAM_LOGIN_CLIENT_ID: int | None = None
