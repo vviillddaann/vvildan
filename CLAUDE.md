@@ -48,6 +48,7 @@ same checks locally:
 uv run pre-commit run black --all-files && uv run pre-commit run ruff --all-files
 uv run pre-commit run flake8 --all-files
 uv run --env-file .env.test pytest
+uv run pre-commit run library-skills --all-files
 cd frontend && npm ci && npm run lint && npm run build
 ```
 
@@ -102,6 +103,17 @@ through `/mcp`, using the project's Google Cloud OAuth client.
   `get_file_metadata`.
 - Work with names, sizes and dates. Dumps hold users' personal data, so their contents stay on Drive.
 - Change, share or trash files only when the user asks.
+
+### Library skills
+
+[library-skills](https://library-skills.io/) links the skills that dependencies ship into
+`.claude/skills/` and `.agents/skills/`. They are symlinks into `.venv`, so they follow the
+installed version and need `uv sync` first.
+
+- Look for new ones after adding or upgrading a dependency: `uv run library-skills scan`.
+- Install one, after reading it: `uv run library-skills install --claude --skill <name>`.
+- Where a skill's advice differs from how this project does things (libraries, tools or
+  patterns), follow the project.
 
 ### CLI
 

@@ -24,6 +24,8 @@ jobs:
         run: uv run pre-commit run flake8 --all-files
       - name: Tests
         run: uv run --env-file .env.test pytest
+      - name: Library skills
+        run: uv run pre-commit run library-skills --all-files
 
   frontend:
     runs-on: ubuntu-latest

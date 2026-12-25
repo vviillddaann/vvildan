@@ -49,4 +49,5 @@ dev = [
     "factory-boy (>=3.3.3,<4.0.0)",
     "pre-commit>=4.6.2",
     "fabric>=3.2.3",
+    "library-skills==0.0.23 ; python_full_version >= '3.11'",
 ]
