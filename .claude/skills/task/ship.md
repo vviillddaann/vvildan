@@ -16,10 +16,14 @@ Shared by the `fix` and `feature` skills and by `other` tasks.
      and the agent's verdict and findings, ask them to review it, and whether to merge and, if step 7
      applies, deploy. Stop until they answer: they approve even a change that the agent passed. If
      they ask for changes, make them, push and repeat from step 4.
-6. Merge with `gh pr merge --merge`, then `git switch dev && git pull --ff-only`. The `post-merge`
-   hook moves the card to `done` and deletes the branch. The merge starts the CI pipeline on `dev`:
-   find the run with `gh run list --branch dev` and watch it with
-   `gh run watch <id> --exit-status`. If it fails, tell the user and stop.
+6. Merge with `gh pr merge --merge`, then `git switch dev && git pull --ff-only`. Then delete the
+   merged branch:
+   - `task/...`: the `post-merge` hook moves the card to `done` and deletes the branch. If it keeps
+     the branch, fix the reason it gives and run `python3 .claude/task.py done`.
+   - Any other: `git branch -d <branch> && git push origin --delete <branch>`.
+
+   The merge starts the CI pipeline on `dev`: find the run with `gh run list --branch dev` and watch
+   it with `gh run watch <id> --exit-status`. If it fails, tell the user and stop.
 7. If the change touches only `.claude/`, `.github/`, `tests/` or documentation, the running app
    stays the same: skip to step 9. Otherwise deploy once the user agrees (ask now for `low` and
    `medium`, giving the agent review's findings if there was a review), as in `CLAUDE.md` ("Deploy

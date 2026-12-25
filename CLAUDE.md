@@ -121,6 +121,7 @@ through `/mcp`, using the project's Google Cloud OAuth client.
 - Merging a task branch into `dev` moves its card to `done`, adds the commits, dates and a GitHub
   link to it, and deletes the branch. This is a `post-merge` hook, enabled once per clone with
   `uv run pre-commit install`. To run it by hand: `python3 .claude/task.py done`.
+- After merging any other branch into `dev`, delete it, here and on GitHub.
 
 ## VPS
 
