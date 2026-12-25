@@ -46,7 +46,7 @@ level.
 
 | Risk | The diff |
 | --- | --- |
-| `high` | Touches sign-in, admin or who may see or change data; personal data or logging of it; database models, migrations, deleting or rewriting data, backups; settings and secrets; deploy (`compose.yaml`, Dockerfiles, Nginx, `fabfile.py`); how changes get checked and approved (`.github/`, `.claude/`, `CLAUDE.md`, pre-commit config); or removes or weakens tests |
+| `high` | Touches sign-in, admin or who may see or change data; personal data or logging of it; database models, migrations, deleting or rewriting data, backups; settings and secrets; deploy (`compose.yaml`, Dockerfiles, Nginx, `fabfile.py`); how changes get checked and approved (`.github/`, `.claude/`, `CLAUDE.md`, pre-commit config, `scripts/security_accepted.txt`); or removes or weakens tests |
 | `medium` | Changes how the app behaves in any other way, or its dependencies |
 | `low` | Leaves behaviour as it is: documentation, added tests, translations and UI wording, styling |
 

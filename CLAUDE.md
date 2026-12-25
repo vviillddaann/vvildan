@@ -116,6 +116,9 @@ through `/mcp`, using the project's Google Cloud OAuth client.
   pull request. The pull request gets the same level as a `risk: <level>` label.
 - Run `/feature <card or description>` for new behaviour and `/fix <card or symptom>` for bugs. Both
   go through to a pull request, a merge and, once you approve, a deploy.
+- The `security` skill checks dependencies and leaked secrets, weekly on a developer's machine
+  (`sh .claude/skills/security/install.sh` sets the timer up). It opens a pull request labelled
+  `security` and leaves the merge and deploy to you.
 - Run `/task <part of the title>` to start a card: it moves it from `todo` to `doing` if needed and
   creates its branch.
 - Merging a task branch into `dev` moves its card to `done`, adds the commits, dates and a GitHub

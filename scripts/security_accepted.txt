@@ -1,0 +1,2 @@
+# Security findings that do not apply to this project. The `security` skill leaves them out.
+# One per line: <advisory id> <package> <why it does not apply here>
