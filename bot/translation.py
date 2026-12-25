@@ -18,12 +18,15 @@ Return only the translated message."""
 
 # Transcription stays on OpenAI: compatible providers often serve chat only.
 TRANSCRIPTION_BASE_URL = "https://api.openai.com/v1"
+# The calls block the whole bot, so give up well before the client's ten minute default.
+TRANSLATION_TIMEOUT_SECONDS = 30
+TRANSCRIPTION_TIMEOUT_SECONDS = 60
 
 # This lock protects direct API calls and history updates in both directions.
 _translation_lock = asyncio.Lock()
 
 # Chat completions keeps no state, so the latest turns go with each request as context.
-# Held in memory only: a restart or a language change starts the context afresh.
+# Held in memory only, separately for each topic and language; a restart clears it.
 HISTORY_TURNS = 10
 _history: defaultdict[tuple[int, str | None], deque[tuple[str, str]]] = defaultdict(
     lambda: deque(maxlen=HISTORY_TURNS)
@@ -33,11 +36,13 @@ _history: defaultdict[tuple[int, str | None], deque[tuple[str, str]]] = defaultd
 @lru_cache(maxsize=1)
 def get_translation_client() -> OpenAI:
     settings = get_settings()
-    if not settings.OPENAI_KEY:
-        raise RuntimeError("OPENAI_KEY is required to translate support messages")
+    if not settings.OPENAI_KEY or not settings.OPENAI_BASE_URL:
+        raise RuntimeError("OPENAI_BASE_URL and OPENAI_KEY are required to translate messages")
     return OpenAI(
         api_key=settings.OPENAI_KEY.get_secret_value(),
-        base_url=settings.OPENAI_BASE_URL or None,
+        base_url=settings.OPENAI_BASE_URL,
+        timeout=TRANSLATION_TIMEOUT_SECONDS,
+        max_retries=1,
     )
 
 
@@ -47,7 +52,12 @@ def get_transcription_client() -> OpenAI:
     if not api_key:
         raise RuntimeError("OPENAI_TRANSCRIPTION_KEY is required to transcribe support messages")
     # Without an explicit address the client would follow OPENAI_BASE_URL.
-    return OpenAI(api_key=api_key.get_secret_value(), base_url=TRANSCRIPTION_BASE_URL)
+    return OpenAI(
+        api_key=api_key.get_secret_value(),
+        base_url=TRANSCRIPTION_BASE_URL,
+        timeout=TRANSCRIPTION_TIMEOUT_SECONDS,
+        max_retries=1,
+    )
 
 
 def translate_text(

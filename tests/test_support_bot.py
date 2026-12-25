@@ -229,6 +229,71 @@ async def test_translation_sends_earlier_turns_of_the_same_language(database, mo
     assert [message["role"] for message in requests[2]] == ["system", "user"]
 
 
+def test_translation_needs_an_address(monkeypatch) -> None:
+    settings = SimpleNamespace(OPENAI_BASE_URL="", OPENAI_KEY=SecretStr("translation-key"))
+    monkeypatch.setattr(translation, "get_settings", lambda: settings)
+    translation.get_translation_client.cache_clear()
+
+    with pytest.raises(RuntimeError, match="OPENAI_BASE_URL"):
+        translation.get_translation_client()
+
+
+@pytest.mark.asyncio
+async def test_customer_text_is_resent_when_translation_fails(monkeypatch) -> None:
+    monkeypatch.setattr(bot_main, "get_or_create_customer_topic", AsyncMock(return_value=456))
+    monkeypatch.setattr(
+        bot_main,
+        "get_customer_topic_by_customer_chat_id",
+        AsyncMock(return_value=SimpleNamespace(language_code="id")),
+    )
+    monkeypatch.setattr(
+        bot_main, "translate_topic_text", AsyncMock(side_effect=RuntimeError("no model"))
+    )
+    message = SimpleNamespace(
+        chat=SimpleNamespace(id=123),
+        from_user=SimpleNamespace(id=123),
+        text="Halo",
+        caption=None,
+        send_copy=AsyncMock(),
+    )
+    bot = SimpleNamespace(send_message=AsyncMock())
+
+    await bot_main.customer_message(message, bot)
+
+    message.send_copy.assert_awaited_once_with(
+        chat_id=bot_main.cfg.SUPPORT_GROUP_ID,
+        message_thread_id=456,
+    )
+    bot.send_message.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_admin_text_is_resent_when_translation_fails(monkeypatch) -> None:
+    monkeypatch.setattr(
+        bot_main,
+        "get_customer_topic_by_topic_id",
+        AsyncMock(return_value=SimpleNamespace(customer_chat_id=123, language_code="id")),
+    )
+    monkeypatch.setattr(
+        bot_main, "translate_topic_text", AsyncMock(side_effect=RuntimeError("no model"))
+    )
+    message = SimpleNamespace(
+        from_user=SimpleNamespace(id=bot_main.cfg.SUPPORT_GROUP_ADMIN_IDS[0]),
+        message_thread_id=456,
+        forum_topic_created=None,
+        forum_topic_closed=None,
+        text="Добро пожаловать",
+        caption=None,
+        send_copy=AsyncMock(),
+    )
+    bot = SimpleNamespace(send_message=AsyncMock())
+
+    await bot_main.admin_reply(message, bot)
+
+    message.send_copy.assert_awaited_once_with(chat_id=123)
+    bot.send_message.assert_not_awaited()
+
+
 def test_transcription_ignores_the_translation_address(monkeypatch) -> None:
     monkeypatch.setenv("OPENAI_BASE_URL", "http://proxy.test/v1")
     settings = SimpleNamespace(

@@ -41,7 +41,7 @@ class Settings(BaseSettings):
     SUPPORT_GROUP_ADMIN_IDS: Annotated[tuple[int, ...], NoDecode]
     TELEGRAM_SECRET_TOKEN: str = "abcdefghijklmnopqrstuvwxyz"
 
-    # Support chat translation, through any OpenAI-compatible API.
+    # Support chat translation, through any OpenAI-compatible API. Needs both the URL and the key.
     OPENAI_BASE_URL: str | None = None
     OPENAI_KEY: SecretStr | None = None
     OPENAI_MODEL: str = "deepseek-v4.1-flash"
