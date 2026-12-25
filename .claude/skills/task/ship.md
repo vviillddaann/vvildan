@@ -10,7 +10,7 @@ Shared by the `fix` and `feature` skills and by `other` tasks.
    contents.
 4. Watch CI with `gh pr checks --watch`. Fix failures before going on.
 5. Get the approvals that the risk calls for, on top of passing CI:
-   - `low`: none. Go on to the merge.
+   - `low`: none. Merge once CI passes, without asking the user.
    - `medium`: agent review (below). Go on to the merge when it passes.
    - `high`: agent review (below), then the user's review. Give the user the link to the pull request
      and the agent's verdict and findings, ask them to review it, and whether to merge and, if step 7
@@ -20,7 +20,9 @@ Shared by the `fix` and `feature` skills and by `other` tasks.
    merged branch:
    - `task/...`: the `post-merge` hook moves the card to `done` and deletes the branch. If it keeps
      the branch, fix the reason it gives and run `python3 .claude/task.py done`.
-   - Any other: `git branch -d <branch> && git push origin --delete <branch>`.
+   - Any other, but never `dev` or `main`:
+     `git fetch origin && git merge-base --is-ancestor origin/<branch> origin/dev && git branch -d <branch> && git push origin --delete <branch>`.
+     If it stops because the branch has commits that are not in `dev`, tell the user.
 
    The merge starts the CI pipeline on `dev`: find the run with `gh run list --branch dev` and watch
    it with `gh run watch <id> --exit-status`. If it fails, tell the user and stop.
