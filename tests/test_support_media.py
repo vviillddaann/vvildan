@@ -3,12 +3,10 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
 
 import pytest
-from sqlalchemy import select
 
 import bot.media as media
 import bot.translation as translation
 from bot.utils import create_customer_tg_topic
-from src.database import CustomerTgTopic, async_session_maker
 
 
 def test_extract_audio_from_video_uses_ffmpeg(monkeypatch, tmp_path: Path) -> None:
@@ -63,12 +61,11 @@ async def test_video_is_downloaded_extracted_and_translated(monkeypatch) -> None
 
 
 @pytest.mark.asyncio
-async def test_audio_translation_continues_and_saves_response_id(
-    database, monkeypatch, tmp_path: Path
-) -> None:
+async def test_audio_is_transcribed_then_translated(database, monkeypatch, tmp_path: Path) -> None:
+    translation._history.clear()
     await create_customer_tg_topic(123, 456, "id")
     transcribe = Mock(return_value="Pesan suara")
-    translate = Mock(return_value=("Голосовое сообщение", "response-audio"))
+    translate = Mock(return_value=("request", "Голосовое сообщение"))
     monkeypatch.setattr(translation, "transcribe_audio", transcribe)
     monkeypatch.setattr(translation, "translate_text", translate)
     audio_path = tmp_path / "voice.ogg"
@@ -88,9 +85,6 @@ async def test_audio_translation_continues_and_saves_response_id(
         source_language="id",
         target_language="ru",
         direction="customer to support",
-        previous_response_id=None,
+        history=translation._history[456, "id"],
     )
-    async with async_session_maker() as session:
-        topic = await session.scalar(select(CustomerTgTopic))
-    assert topic is not None
-    assert topic.last_openai_response_id == "response-audio"
+    assert list(translation._history[456, "id"]) == [("request", "Голосовое сообщение")]
