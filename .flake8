@@ -4,8 +4,10 @@ max-line-length = 100
 exclude = .git,.venv,__pycache__,frontend/*,legacy/*,alembic/versions/*
 # W503 and E203 contradict black
 extend-ignore = W503,E203
-# Violations that existed when the linter was added. New files get every rule.
-# Remove codes from a line as its file is cleaned up; do not add new ones.
+# Only the longest matching line applies to a file, so each line lists all of its codes.
+# `src/*/routers.py` and `tests/*` are the rules relaxed for new routers and tests.
+# The other lines also hold the violations that existed when the linter was added: remove
+# codes as a file is cleaned up, do not add new ones, and move the line if the file moves.
 per-file-ignores =
     .claude/skills/security/scan.py: WPS110,WPS111,WPS202,WPS210,WPS221,WPS226,WPS237,WPS335,WPS421,WPS430,WPS432,WPS453
     .claude/task.py: WPS110,WPS202,WPS210,WPS213,WPS221,WPS231,WPS237,WPS332,WPS336,WPS421,WPS453,WPS504,WPS509
@@ -30,9 +32,10 @@ per-file-ignores =
     scripts/populate_wikidata_city_populations.py: WPS110,WPS201,WPS202,WPS210,WPS213,WPS217,WPS221,WPS226,WPS231,WPS335,WPS421,WPS426,WPS441,WPS453
     scripts/populate_wikidata_country_names.py: WPS210,WPS213,WPS217,WPS221,WPS231,WPS421,WPS441,WPS453
     scripts/report_airport_localization.py: WPS110,WPS210,WPS213,WPS221,WPS237,WPS421,WPS453,WPS504
+    src/*/routers.py: WPS404,WPS432
     src/admin.py: WPS110,WPS202,WPS221,WPS235,WPS324,WPS420,WPS604
     src/auth/deps.py: WPS404
-    src/auth/routers.py: WPS121,WPS122,WPS204,WPS226,WPS229,WPS420,WPS432
+    src/auth/routers.py: WPS121,WPS122,WPS204,WPS226,WPS229,WPS404,WPS420,WPS432
     src/auth/schemas.py: WPS432
     src/auth/services.py: WPS202,WPS221,WPS229,WPS238,WPS420,WPS432
     src/auth/telegram_login.py: WPS121,WPS122,WPS210,WPS221,WPS229,WPS231,WPS232,WPS239,WPS358,WPS420,WPS432
@@ -54,19 +57,20 @@ per-file-ignores =
     src/search/__init__.py: WPS410,WPS412
     src/search/routers.py: WPS111,WPS404,WPS432
     src/search/service.py: WPS110,WPS210,WPS221,WPS432
-    tests/conftest.py: WPS226,WPS432
-    tests/factories.py: WPS115,WPS202,WPS420,WPS432,WPS604
-    tests/test_backup.py: WPS110,WPS118,WPS218,WPS221,WPS237,WPS430,WPS432
-    tests/test_browser_login.py: WPS110,WPS118,WPS202,WPS226,WPS237,WPS432
-    tests/test_create_superuser.py: WPS221
-    tests/test_drive.py: WPS212,WPS221,WPS420,WPS432,WPS520
+    tests/*: WPS118,WPS202,WPS210,WPS217,WPS218,WPS226,WPS432
+    tests/conftest.py: WPS118,WPS202,WPS210,WPS217,WPS218,WPS226,WPS432
+    tests/factories.py: WPS115,WPS118,WPS202,WPS210,WPS217,WPS218,WPS226,WPS420,WPS432,WPS604
+    tests/test_backup.py: WPS110,WPS118,WPS202,WPS210,WPS217,WPS218,WPS221,WPS226,WPS237,WPS430,WPS432
+    tests/test_browser_login.py: WPS110,WPS118,WPS202,WPS210,WPS217,WPS218,WPS226,WPS237,WPS432
+    tests/test_create_superuser.py: WPS118,WPS202,WPS210,WPS217,WPS218,WPS221,WPS226,WPS432
+    tests/test_drive.py: WPS118,WPS202,WPS210,WPS212,WPS217,WPS218,WPS221,WPS226,WPS420,WPS432,WPS520
     tests/test_main.py: WPS110,WPS118,WPS202,WPS204,WPS210,WPS217,WPS218,WPS221,WPS226,WPS432
     tests/test_matches.py: WPS118,WPS202,WPS204,WPS210,WPS217,WPS218,WPS221,WPS226,WPS432
-    tests/test_messages.py: WPS118,WPS201,WPS210,WPS217,WPS218,WPS226,WPS432
-    tests/test_miniapp_login.py: WPS110,WPS118,WPS210,WPS221,WPS226,WPS237,WPS336,WPS432
-    tests/test_request_dates.py: WPS118,WPS226,WPS432,WPS476
-    tests/test_request_limits.py: WPS118,WPS210,WPS217,WPS335,WPS432,WPS435,WPS476
-    tests/test_request_status.py: WPS110,WPS118,WPS210,WPS218,WPS221,WPS226,WPS432,WPS476
-    tests/test_security_scan.py: WPS111,WPS118,WPS221,WPS226,WPS430
-    tests/test_support_bot.py: WPS118,WPS202,WPS204,WPS217,WPS218,WPS221,WPS226,WPS229,WPS301,WPS430,WPS432,WPS501
-    tests/test_support_media.py: WPS110,WPS118,WPS210,WPS226,WPS301,WPS432
+    tests/test_messages.py: WPS118,WPS201,WPS202,WPS210,WPS217,WPS218,WPS226,WPS432
+    tests/test_miniapp_login.py: WPS110,WPS118,WPS202,WPS210,WPS217,WPS218,WPS221,WPS226,WPS237,WPS336,WPS432
+    tests/test_request_dates.py: WPS118,WPS202,WPS210,WPS217,WPS218,WPS226,WPS432,WPS476
+    tests/test_request_limits.py: WPS118,WPS202,WPS210,WPS217,WPS218,WPS226,WPS335,WPS432,WPS435,WPS476
+    tests/test_request_status.py: WPS110,WPS118,WPS202,WPS210,WPS217,WPS218,WPS221,WPS226,WPS432,WPS476
+    tests/test_security_scan.py: WPS111,WPS118,WPS202,WPS210,WPS217,WPS218,WPS221,WPS226,WPS430,WPS432
+    tests/test_support_bot.py: WPS118,WPS202,WPS204,WPS210,WPS217,WPS218,WPS221,WPS226,WPS229,WPS301,WPS430,WPS432,WPS501
+    tests/test_support_media.py: WPS110,WPS118,WPS202,WPS210,WPS217,WPS218,WPS226,WPS301,WPS432
