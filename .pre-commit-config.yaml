@@ -37,7 +37,7 @@ repos:
         verbose: true
     -   id: library-skills
         name: library-skills check
-        entry: uvx library-skills@0.0.23 --claude --check
+        entry: uv run library-skills --claude --check
         language: system
         files: ^(pyproject\.toml|uv\.lock|\.python-version|\.claude/skills/|\.agents/)
         pass_filenames: false
