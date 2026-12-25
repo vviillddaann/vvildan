@@ -25,6 +25,13 @@ repos:
         alias: autoformat
         args: [--fix]
 
+-   repo: https://github.com/PyCQA/flake8
+    rev: 7.5.0
+    hooks:
+    -   id: flake8
+        name: wemake-python-styleguide
+        additional_dependencies: [wemake-python-styleguide==1.9.1]
+
 -   repo: local
     hooks:
     -   id: task-done
@@ -35,3 +42,9 @@ repos:
         always_run: true
         pass_filenames: false
         verbose: true
+    -   id: library-skills
+        name: library-skills check
+        entry: uv run library-skills --claude --check
+        language: system
+        files: ^(pyproject\.toml|uv\.lock|\.python-version|\.claude/skills/|\.agents/)
+        pass_filenames: false

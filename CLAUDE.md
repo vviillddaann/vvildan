@@ -34,7 +34,7 @@ Defined in `compose.yaml`:
 
 ```sh
 uv run --env-file .env.test pytest           # backend tests (in-memory SQLite)
-uv run pre-commit run --files <changed files>  # black, ruff, whitespace
+uv run pre-commit run --files <changed files>  # black, ruff, wemake (flake8), whitespace
 docker compose up -d --build                 # full stack at http://localhost:8080
 uv run alembic revision --autogenerate -m "message"  # new migration (needs running DB)
 cd frontend && npm run lint && npm run build
@@ -46,7 +46,9 @@ same checks locally:
 
 ```sh
 uv run pre-commit run black --all-files && uv run pre-commit run ruff --all-files
+uv run pre-commit run flake8 --all-files
 uv run --env-file .env.test pytest
+uv run pre-commit run library-skills --all-files
 cd frontend && npm ci && npm run lint && npm run build
 ```
 
@@ -56,6 +58,8 @@ cd frontend && npm ci && npm run lint && npm run build
   `run_in_background` (`src/background.py`) and respond without waiting.
 - Tests run on SQLite and production on PostgreSQL. Verify PostgreSQL-specific queries
   against the compose database.
+- `.flake8` lists the wemake violations each old file already had. Fix new ones in the code
+  instead of adding them to the list.
 - UI strings are declared in `frontend/src/i18n.js` and translated in
   `frontend/src/locales/<lang>/messages.po`.
 - Bot and notification texts are separate, in `bot/translations.py` and
@@ -99,6 +103,17 @@ through `/mcp`, using the project's Google Cloud OAuth client.
   `get_file_metadata`.
 - Work with names, sizes and dates. Dumps hold users' personal data, so their contents stay on Drive.
 - Change, share or trash files only when the user asks.
+
+### Library skills
+
+[library-skills](https://library-skills.io/) links the skills that dependencies ship into
+`.claude/skills/` and `.agents/skills/`. They are symlinks into `.venv`, so they follow the
+installed version and need `uv sync` first.
+
+- Look for new ones after adding or upgrading a dependency: `uv run library-skills scan`.
+- Install one, after reading it: `uv run library-skills install --claude --skill <name>`.
+- Where a skill's advice differs from how this project does things (libraries, tools or
+  patterns), follow the project.
 
 ### CLI
 
