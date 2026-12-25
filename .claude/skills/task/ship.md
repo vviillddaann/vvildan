@@ -9,7 +9,8 @@ Shared by the `fix` and `feature` skills and by `other` tasks.
    `gh pr create --base dev --label "risk: <low|medium|high>"`. Say what changed, why, how it was
    tested and why it has that risk. The repository is public, so leave out card details and log
    contents.
-4. Watch CI with `gh pr checks --watch`. Fix failures before going on.
+4. Watch CI with `gh pr checks --watch`. Fix failures before going on. The `review` check is the
+   agent review of a `high` change, handled in step 5.
 5. Get the approvals that the risk calls for, on top of passing CI:
    - `low`: none. Merge once CI passes, without asking the user.
    - `medium`: agent review (below). Go on to the merge when it passes.
@@ -57,16 +58,23 @@ A task without a card has only the pull request label.
 
 ## Agent review
 
-Start a `general-purpose` agent with the `Agent` tool, on a different model from yours (`opus`, or
-`sonnet` if you are Opus), with this prompt: "Follow .claude/skills/review-pr/SKILL.md for pull
-request <number>." Add nothing about the change, so that it judges with fresh eyes.
+For `high`, GitHub Actions runs it (`.github/workflows/agent-review.yml`): the `risk: high` label
+starts the `review` check, each push repeats it, and the verdict is a comment on the pull request.
+The check fails on any verdict but `pass`. If it did not run, or failed without a verdict (no token,
+for example), say so and run the review yourself, as for `medium`.
 
-- `pass`: comment the verdict and findings on the pull request, with details of security problems
-  left for the chat, and go on with step 5.
+For `medium`, start a `general-purpose` agent with the `Agent` tool, on a different model from
+yours (`opus`, or `sonnet` if you are Opus), with this prompt: "Follow
+.claude/skills/review-pr/SKILL.md for pull request <number>." Add nothing about the change, so that
+it judges with fresh eyes.
+
+- `pass`: comment the verdict and findings on the pull request, unless CI already has, with details
+  of security problems left for the chat, and go on with step 5.
 - `changes needed`: fix the findings, push, watch CI and run one more review. If that one does not
   pass, treat the change as `high` and take the open findings to the user.
 - `human review`: treat the change as `high` and take the reason and any open findings to the user.
 
 When the risk goes up to `high`, update the card and the label (`gh pr edit`), and go on to the
-user's review: the agent review has been done. The repository is public, so keep details of security
-problems out of pull request comments and tell the user in the chat.
+user's review: the agent review has been done. The label also starts the CI review, so take its
+verdict to the user too. The repository is public, so keep details of security problems out of pull
+request comments and tell the user in the chat.

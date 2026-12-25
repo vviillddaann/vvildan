@@ -1,0 +1,70 @@
+name: Agent review
+
+on:
+  pull_request:
+    branches: [dev]
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    # Only high-risk pull requests from this repository: forks get no secrets.
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'risk: high')
+      && (github.event.action != 'labeled' || github.event.label.name == 'risk: high')
+      && !github.event.pull_request.draft
+      && github.event.pull_request.head.repo.full_name == github.repository
+    # On the job, so that a run that skips it cannot cancel a review in progress.
+    concurrency:
+      group: agent-review-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      # The action takes .claude/ and CLAUDE.md from the base branch, so a pull request
+      # cannot change the instructions it is reviewed by.
+      - name: Review
+        id: review
+        uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          github_token: ${{ github.token }}
+          # One of the two secrets has to be set.
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: >-
+            Follow .claude/skills/review-pr/SKILL.md for pull request
+            ${{ github.event.pull_request.number }}. Your answer is posted on the pull request
+            of a public repository: for a security problem, name the file and say that it needs
+            a security look, without saying how it could be exploited.
+          claude_args: |
+            --model opus
+            --permission-mode default
+            --strict-mcp-config
+            --allowedTools "Read,Grep,Glob,Bash(gh pr diff:*),Bash(gh pr view:*)"
+            --json-schema '{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","changes needed","human review"]},"findings":{"type":"string","description":"Markdown list of findings with file:line, or None."}},"required":["verdict","findings"]}'
+
+      # The job fails on any verdict but pass.
+      - name: Post the verdict
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          RESULT: ${{ steps.review.outputs.structured_output }}
+        run: |
+          if [ -z "$RESULT" ]; then
+            echo "::error::The agent gave no verdict"
+            exit 1
+          fi
+          verdict=$(jq -r .verdict <<<"$RESULT")
+          {
+            printf '**Agent review: `%s`** (at `%s`)\n\n' "$verdict" "${SHA:0:7}"
+            jq -r .findings <<<"$RESULT"
+          } | gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file -
+          [ "$verdict" = pass ]
