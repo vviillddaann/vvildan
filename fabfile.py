@@ -5,11 +5,11 @@ APP_PATH = "/home/bikmetle/vvildan"
 
 
 @task(hosts=my_hosts)
-def deploy_front(c, branch="dev", commit="", back=False):
+def deploy_dev(c, branch="dev", commit="", back=False):
     """
-    fab deploy-front                       the tip of dev, or of --branch=BRANCH_NAME
-    fab deploy-front --commit=SHA          that commit, such as the one CI passed
-    fab deploy-front --commit=SHA --back   go back to an older commit
+    fab deploy-dev                       the tip of dev, or of --branch=BRANCH_NAME
+    fab deploy-dev --commit=SHA          that commit, such as the one CI passed
+    fab deploy-dev --commit=SHA --back   go back to an older commit
     """
     target = commit or f"origin/{branch}"
     # An older commit would take a newer deploy off the server, so it has to be asked for.
