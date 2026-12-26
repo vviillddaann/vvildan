@@ -22,20 +22,21 @@ case "$since" in
     *d) minutes=$((number * 1440)) ;;
 esac
 
-# A failing row holds raw values, line breaks included: it is dropped up to the line that follows it
-# in a PostgreSQL log or a Python traceback.
+# A failing row holds raw values, line breaks included: every line of it is masked, up to the line
+# that follows it in a PostgreSQL log or a Python traceback.
 row='Failing row contains \('
-after_row='STATEMENT: |\[SQL: |The above exception'
+after_row='STATEMENT: |\[SQL: |The above exception|During handling of'
 # Phone numbers written in groups without a plus or brackets, such as 8 999 123-45-67.
-groups='[0-9]{3}[ -]([0-9]{3}[ -][0-9]{2}[ -]?[0-9]{2}|[0-9]{3}[ -]?[0-9]{4}|([0-9]{2}[ -]){2}[0-9]{2})'
+groups='[0-9]{3}[ -]([0-9]{3}[ -][0-9]{2}[ -]?[0-9]{2}|[0-9]{3}[ -][0-9]{4}|([0-9]{2}[ -]){2}[0-9]{2})'
 groups="$groups|[0-9]{2}[ -][0-9]{3}[ -][0-9]{2}[ -]?[0-9]{2}"
 
 mask() {
-    number='s/(^|[^0-9.:-])\+?[0-9]{7,15}([^0-9]|$)/\1<number>\2/g'
-    sed -E \
+    number='s/(^|[^0-9.])\+?[0-9]{7,15}([^0-9]|$)/\1<number>\2/g'
+    # In the C locale a byte that is not UTF-8 cannot end a match early.
+    LC_ALL=C sed -E \
         -e "/$row/,/$after_row/{" \
         -e "s/($row).*/\1<masked>)./" \
-        -e "/$row|$after_row/!d" \
+        -e "/$row|$after_row/!s/^([A-Za-z0-9_.-]+ +\| )?.*/\1<masked>/" \
         -e '}' \
         -e 's/[0-9]{6,}:[A-Za-z0-9_-]{30,}/<bot-token>/g' \
         -e 's/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/<jwt>/g' \
@@ -50,6 +51,7 @@ mask() {
         -e 's/(invalid input for query argument \$[0-9]+: ).*/\1<masked>/' \
         -e 's/input_value=.*(, input_type=)/input_value=<masked>\1/' \
         -e '/input_value=<masked>, input_type=/!s/input_value=.*/input_value=<masked>/' \
+        -e 's/(Content: ).*/\1<masked>/' \
         -e "s/([\"']input[\"']: ).*/\1<masked>/" \
         -e 's/\+ ?[0-9]([ ().-]{0,2}[0-9]){6,14}/<number>/g' \
         -e 's/([0-9][ -]?)?\([0-9]{3,5}\)[ -]?[0-9]{2,4}([ -]?[0-9]{2,4}){1,2}/<number>/g' \

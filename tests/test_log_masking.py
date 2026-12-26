@@ -26,9 +26,10 @@ esac
 
 def run_script(folder: Path, log: str, *args: str) -> str:
     """The script's output for the `api` container, whose log is made up."""
-    (folder / "api.log").write_text(log)
+    (folder / "api.log").write_text(log, errors="surrogateescape")
     env = os.environ | {
         "PATH": f"{folder}:{os.environ['PATH']}",
+        "LC_ALL": "C.UTF-8",
         "FAKE_LOG": str(folder / "api.log"),
     }
     process = subprocess.run(
@@ -83,6 +84,11 @@ def read_logs(tmp_path):
         ("phone 555 12 34 56", "12 34 56"),
         ("phone 90 123 45 67", "123 45 67"),
         ("users 123456789 987654321", "987654321"),
+        ('{"id":123456789}', "123456789"),
+        ("topic user-123456789", "123456789"),
+        ("Content: {'first_name': 'Jane', 'text': 'at 5 Fake Street'}", "Fake Street"),
+        # A byte that is not UTF-8 must not end the masking.
+        ("DETAIL:  Failing row contains (\udcd0 Jane Madeup, null).", "Jane Madeup"),
     ],
 )
 def test_private_data_is_masked(read_logs, line, private):
@@ -112,6 +118,7 @@ def test_the_rest_of_a_line_is_kept(read_logs, line):
         "db-1  | 2026-12-26 UTC STATEMENT:  INSERT INTO messages VALUES ($1)",
         "api-1  | [SQL: INSERT INTO messages VALUES ($1)]",
         "api-1  | The above exception was the direct cause of the following one:",
+        "api-1  | During handling of the above exception, another one occurred:",
     ],
 )
 def test_a_row_over_several_lines_is_masked_whole(read_logs, end):
@@ -126,7 +133,14 @@ def test_a_row_over_several_lines_is_masked_whole(read_logs, end):
 
     assert "made-up first line" not in output
     assert "Fake Street" not in output
+    assert "api-1  | <masked>" in output or "db-1  | <masked>" in output
     assert end in output
+
+
+def test_a_large_error_response_is_still_shown(read_logs):
+    output = read_logs('frontend-1  | "GET /api/matches HTTP/1.1" 500 1234567\n')
+
+    assert '" 500 ' in output
 
 
 def test_the_extra_regex_still_adds_lines(read_logs):
