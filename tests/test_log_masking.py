@@ -87,6 +87,17 @@ def read_logs(tmp_path):
         ('{"id":123456789}', "123456789"),
         ("topic user-123456789", "123456789"),
         ("Content: {'first_name': 'Jane', 'text': 'at 5 Fake Street'}", "Fake Street"),
+        ("https://t.me/made_up_user is gone", "made_up_user"),
+        ("User(id=7, first_name='Jane', last_name=None)", "Jane"),
+        ('User(last_name="O\'Madeup", is_bot=False)', "Madeup"),
+        (r"Message(text='it\'s at 5 Fake Street')", "Fake Street"),
+        ("Request(comment='parcel for Jane')", "Jane"),
+        ("{'username': 'made_up_user'}", "made_up_user"),
+        ("User(password_hash='pbkdf2$made$up')", "made$up"),
+        ('{"name": "Jane Madeup"}', "Jane Madeup"),
+        ("phone:999-123-4567", "123-4567"),
+        ("client 2a01:4f8:c17:1234:5678:9abc:def0:1 left", "9abc"),
+        ("client 2001:db8::8a2e:370:7334 left", "8a2e"),
         # A byte that is not UTF-8 must not end the masking.
         ("DETAIL:  Failing row contains (\udcd0 Jane Madeup, null).", "Jane Madeup"),
     ],
@@ -106,26 +117,38 @@ def test_private_data_is_masked(read_logs, line, private):
         'frontend-1  | [26/Dec/2026:10:00:00 +0000] "GET /api/matches HTTP/1.1" 500 1234',
         '  File "/app/src/matches/service.py", line 373, in notify ERROR',
         "ERROR in package 2.13.4 after 30 seconds",
+        "db-1  | ERROR STATEMENT:  SELECT $1::BIGINT, $2::DATE, $2000::int, a[::2]",
     ],
 )
 def test_the_rest_of_a_line_is_kept(read_logs, line):
     assert line in read_logs(f"{line}\n")
 
 
+DB = "db-1  | 2026-12-26 10:00:00.123 UTC [45] "
+
+
+@pytest.mark.parametrize(
+    "start",
+    [
+        "DETAIL:  Failing row contains (7, ",
+        'ERROR:  invalid input syntax for type integer: "',
+        'ERROR:  date/time field value out of range: "',
+    ],
+)
 @pytest.mark.parametrize(
     "end",
     [
-        "db-1  | 2026-12-26 UTC STATEMENT:  INSERT INTO messages VALUES ($1)",
+        f"{DB}STATEMENT:  INSERT INTO messages VALUES ($1)",
         "api-1  | [SQL: INSERT INTO messages VALUES ($1)]",
-        "api-1  | The above exception was the direct cause of the following one:",
-        "api-1  | During handling of the above exception, another one occurred:",
+        "api-1  | The above exception was the direct cause of the following exception:",
+        "api-1  | During handling of the above exception, another exception occurred:",
     ],
 )
-def test_a_row_over_several_lines_is_masked_whole(read_logs, end):
+def test_a_value_over_several_lines_is_masked_whole(read_logs, start, end):
     log = (
-        "db-1  | ERROR:  null value in column\n"
-        "db-1  | DETAIL:  Failing row contains (7, made-up first line (hello).\n"
-        "db-1  | \tsecond line with an error at 5 Fake Street, null).\n"
+        f"{DB}ERROR:  insert failed\n"
+        f"{DB}{start}made-up first line (hello).\n"
+        "db-1  | \tsecond line with an error at 5 Fake Street\n"
         f"{end}\n"
     )
 
@@ -133,8 +156,63 @@ def test_a_row_over_several_lines_is_masked_whole(read_logs, end):
 
     assert "made-up first line" not in output
     assert "Fake Street" not in output
-    assert "api-1  | <masked>" in output or "db-1  | <masked>" in output
+    assert "db-1  | <masked>" in output
     assert end in output
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "db-1  | \t[SQL: typed by a user",
+        "db-1  | \t2026-12-26 10:00:00 UTC [1] LOG:  typed by a user",
+        "db-1  | \tINFO: typed by a user",
+        "api-1  | typed by a user, then [SQL: and STATEMENT: ",
+        "api-1  | During handling of the parcel",
+        "api-1  | INFO: typed by a user",
+        "api-1  | ERROR: typed by a user",
+        "api-1  | WARNING: typed by a user",
+        "bot-1  | ERROR [1] typed by a user",
+    ],
+)
+def test_a_value_cannot_end_its_own_masking(read_logs, line):
+    log = (
+        f"{DB}DETAIL:  Failing row contains (7, made up\n"
+        f"{line}\n"
+        "db-1  | \tan error at 5 Fake Street, null).\n"
+    )
+
+    output = read_logs(log)
+
+    assert "typed by a user" not in output
+    assert "Fake Street" not in output
+
+
+@pytest.mark.parametrize(
+    "record",
+    [
+        "api-1  | ERROR:    Exception in ASGI application",
+        'api-1  | INFO:     "GET /health HTTP/1.1" 500 error',
+        "api-1  | WARNING:  Invalid HTTP request received: error",
+        "api-1  | ERROR:root:Could not notify",
+        "api-1  | ERROR [alembic.util.messaging] failed",
+        "bot-1  | INFO:aiogram.event:an error",
+        f"{DB}ERROR:  deadlock detected",
+    ],
+)
+def test_masking_a_row_stops_at_the_next_record(read_logs, record):
+    log = f"api-1  | ERROR Failing row contains (7, made up).\n{record}\n"
+
+    assert record in read_logs(log)
+
+
+def test_a_record_that_starts_another_value_is_masked_too(read_logs):
+    log = (
+        f"{DB}DETAIL:  Failing row contains (7, made up).\n"
+        f'{DB}ERROR:  invalid input syntax for type integer: "made up\n'
+        'db-1  | \tan error at 5 Fake Street"\n'
+    )
+
+    assert "Fake Street" not in read_logs(log)
 
 
 def test_a_large_error_response_is_still_shown(read_logs):

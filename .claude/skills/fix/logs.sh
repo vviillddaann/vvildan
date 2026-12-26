@@ -22,43 +22,68 @@ case "$since" in
     *d) minutes=$((number * 1440)) ;;
 esac
 
-# A failing row holds raw values, line breaks included: every line of it is masked, up to the line
-# that follows it in a PostgreSQL log or a Python traceback.
-row='Failing row contains \('
-after_row='STATEMENT: |\[SQL: |The above exception|During handling of'
+# Some database errors quote raw values, line breaks included. Such a value is masked up to a line
+# that starts like the next log record or the next part of a Python traceback. A level counts only
+# as a logger writes it: padded by uvicorn, or followed by the logger's name. In a PostgreSQL log
+# the further lines of a value start with a tab, so a value cannot end its own masking there.
+mask_values() {
+    LC_ALL=C awk '
+        in_value && (/^([A-Za-z0-9_.-]+ +[|] )?(\[SQL: |INFO:     |WARNING:  |(DEBUG|ERROR):    |(DEBUG|INFO|WARNING|ERROR|CRITICAL):[A-Za-z0-9_.]+:)/ ||
+            /^([A-Za-z0-9_.-]+ +[|] )?(DEBUG|INFO |WARNI|ERROR|CRITI) \[[a-z_]+([.][a-z_]+)+\] / ||
+            /^([A-Za-z0-9_.-]+ +[|] )?(The above exception was the direct cause of the following exception|During handling of the above exception, another exception occurred):[[:space:]]*$/ ||
+            /^([A-Za-z0-9_.-]+ +[|] )?[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9] [0-9:.]+ [^ ]+ \[[0-9]+\] /) {
+            in_value = 0
+        }
+        in_value {
+            prefix = match($0, /^[A-Za-z0-9_.-]+ +[|] /) ? substr($0, 1, RLENGTH) : ""
+            print prefix "<masked>"
+            next
+        }
+        match($0, /Failing row contains [(]|(invalid input (syntax|value) for [^:]*|value out of range): "/) {
+            head = substr($0, 1, RSTART + RLENGTH - 1)
+            print head "<masked>" (head ~ /[(]$/ ? ")." : "\"")
+            in_value = 1
+            next
+        }
+        { print }
+    '
+}
 # Phone numbers written in groups without a plus or brackets, such as 8 999 123-45-67.
 groups='[0-9]{3}[ -]([0-9]{3}[ -][0-9]{2}[ -]?[0-9]{2}|[0-9]{3}[ -][0-9]{4}|([0-9]{2}[ -]){2}[0-9]{2})'
 groups="$groups|[0-9]{2}[ -][0-9]{3}[ -][0-9]{2}[ -]?[0-9]{2}"
+# Fields that hold what users typed, as printed objects, dicts and JSON name them.
+fields='password_hash|first_name|last_name|full_name|display_name|username|name|phone_number|phone|title|text|caption|comment|body'
+# Public IPv6 addresses, which start with 2 or 3: in full, or shortened with "::".
+hex='[0-9A-Fa-f]{1,4}'
+ipv6="[23][0-9A-Fa-f]{3}((:$hex){7}|(:$hex){0,5}::($hex(:$hex){0,5})?)"
 
 mask() {
     number='s/(^|[^0-9.])\+?[0-9]{7,15}([^0-9]|$)/\1<number>\2/g'
     # In the C locale a byte that is not UTF-8 cannot end a match early.
-    LC_ALL=C sed -E \
-        -e "/$row/,/$after_row/{" \
-        -e "s/($row).*/\1<masked>)./" \
-        -e "/$row|$after_row/!s/^([A-Za-z0-9_.-]+ +\| )?.*/\1<masked>/" \
-        -e '}' \
+    mask_values | LC_ALL=C sed -E \
         -e 's/[0-9]{6,}:[A-Za-z0-9_-]{30,}/<bot-token>/g' \
         -e 's/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/<jwt>/g' \
         -e 's#(://)[^/@ ]+:[^/@ ]+@#\1<credentials>@#g' \
         -e 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<email>/g' \
         -e 's/(^|[^A-Za-z0-9_])@[A-Za-z][A-Za-z0-9_]{3,31}/\1<username>/g' \
+        -e 's#\<(t\.me|telegram\.me)/[A-Za-z0-9_+-]+#\1/<username>#g' \
         -e 's/\?[^ "]+/?<query>/g' \
         -e 's/\[parameters: .*/[parameters: <masked>]/' \
         -e 's/(DETAIL: +Key \([^)]*\)=)\(.*\)/\1(<masked>)/' \
         -e "/STATEMENT:/s/'[^']*'/'<masked>'/g" \
-        -e 's/((invalid input (syntax|value) for [^:]*|value out of range): ").*/\1<masked>"/' \
         -e 's/(invalid input for query argument \$[0-9]+: ).*/\1<masked>/' \
         -e 's/input_value=.*(, input_type=)/input_value=<masked>\1/' \
         -e '/input_value=<masked>, input_type=/!s/input_value=.*/input_value=<masked>/' \
         -e 's/(Content: ).*/\1<masked>/' \
         -e "s/([\"']input[\"']: ).*/\1<masked>/" \
+        -e "s/(\<($fields)[\"']?(=|: ?))('([^'\\\\]|\\\\.)*'|\"([^\"\\\\]|\\\\.)*\")/\1<masked>/g" \
         -e 's/\+ ?[0-9]([ ().-]{0,2}[0-9]){6,14}/<number>/g' \
         -e 's/([0-9][ -]?)?\([0-9]{3,5}\)[ -]?[0-9]{2,4}([ -]?[0-9]{2,4}){1,2}/<number>/g' \
-        -e "s/(^|[^0-9A-Za-z.:-])([0-9][ -])?($groups)([^0-9]|\$)/\1<number>\6/g" \
+        -e "s/(^|[^0-9A-Za-z.-])([0-9][ -])?($groups)([^0-9]|\$)/\1<number>\6/g" \
         -e "$number" \
         -e "$number" \
-        -e 's/([0-9]{1,3}\.){3}[0-9]{1,3}/<ip>/g'
+        -e 's/([0-9]{1,3}\.){3}[0-9]{1,3}/<ip>/g' \
+        -e "s/(^|[^0-9A-Za-z\$])$ipv6/\1<ip>/g"
 }
 
 # show <title> <lines of context after a match> <text>
