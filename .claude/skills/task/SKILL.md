@@ -20,6 +20,8 @@ The input is `$ARGUMENTS`: a card title, part of one, or a description of the wo
    - No input: take the only card in `doing`. Otherwise show the cards in both columns and ask.
 2. Call `read_doing` for that note.
 3. Run `python3 .claude/task.py start "<note file name>"`. If it reports uncommitted changes, show them and ask the user what to do.
+   If it switches to an existing branch for a card you have just created, stop and tell the user: a
+   card with that title, perhaps now in `blocked`, was worked on before.
 4. Tell the user the branch name and summarise the task in a few lines.
 5. Choose how to work from the `type` property at the top of the note. Ask if the note leaves the goal
    unclear.
@@ -38,7 +40,8 @@ The input is `$ARGUMENTS`: a card title, part of one, or a description of the wo
 ## Write a card
 
 - Title: `<Area> - <what to do>`, or `Fix - <symptom>` for a bug. Keep it short and specific: it
-  becomes the file name and the branch name.
+  becomes the file name and the name of a branch in the public repository, so leave secrets and
+  personal data out of it.
 - Body: the frontmatter `type:` and an empty `risk:`. The type is `fix` for something broken,
   `feature` for new or changed behaviour and `other` for the rest; ask if you cannot tell. Then
   what is wrong or wanted, what you already know about where, and how to tell it is done. Write it

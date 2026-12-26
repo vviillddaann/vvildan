@@ -128,7 +128,7 @@ installed version and need `uv sync` first.
   `api` only with a test `BOT_TOKEN`. If no check exists, build one. In the pull request, say what
   was verified and what was not.
 - For a task, commit, push and open the pull request without asking, and report with the branch
-  link alone (`.claude/skills/task/ship.md`).
+  link, adding only what `.claude/skills/task/ship.md` lists.
 - When you find a task that does not belong on the current branch, add it to `todo` with `add_todo`
   on the `courier` MCP server, with a description, without asking first, as in "When something
   needs the user" in the `task` skill. Then say which card you added.

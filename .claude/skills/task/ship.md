@@ -4,23 +4,29 @@ Shared by the `fix` and `feature` skills and by `other` tasks.
 
 Commit, push and open the pull request without asking. In the chat, send only the link to the
 branch, `https://github.com/<owner>/<repo>/tree/<branch>`, or the link to the pull request once the
-branch is deleted. Add a line only for a question that needs the user's answer, or for something
-that failed or could not be verified. The details belong in the pull request.
+branch is deleted. The details belong in the pull request. Add to the link only:
+
+- a question that needs the user's answer;
+- what failed or could not be verified;
+- details of security problems that are kept out of the pull request, always before asking to merge
+  or deploy;
+- the titles of cards you created.
 
 1. Run the CI checks from `CLAUDE.md` ("Common commands"). Fix failures before going on. A test
    that passes only on a rerun has failed, here and in CI: find and fix the cause.
 2. Rate the risk (below) and mark the card with `set_risk` on the `courier` MCP server.
 3. Commit, push the branch and open a pull request into `dev` with
    `gh pr create --base dev --label "risk: <low|medium|high>"`. Say what changed, why, how it was
-   tested, what was not verified and why it has that risk. The repository is public, so leave out card details and log
-   contents.
+   tested, what was not verified and why it has that risk. The repository is public, so leave out
+   card details and log contents.
 4. Watch CI with `gh pr checks --watch`. Fix failures before going on.
 5. Get the approvals that the risk calls for, on top of passing CI:
    - `low`: none. Merge once CI passes, without asking the user.
    - `medium`: agent review (below). Go on to the merge when it passes.
-   - `high`: agent review (below), then the user's review. Send the user the link and ask them to
-     review, and whether to merge and, if step 7 applies, deploy. Stop until they answer: they
-     approve even a change that the agent passed. If they ask for changes, make them, push and repeat from step 4.
+   - `high`: agent review (below), then the user's review. Send the user the link, with any security
+     details, and ask them to review, and whether to merge and, if step 7 applies, deploy. Stop until
+     they answer: they approve even a change that the agent passed. If they ask for changes, make
+     them, push and repeat from step 4.
 6. Merge with `gh pr merge --merge`, then `git switch dev && git pull --ff-only`. Then delete the
    merged branch:
    - `task/...`: the `post-merge` hook moves the card to `done` and deletes the branch. If it keeps
@@ -33,13 +39,14 @@ that failed or could not be verified. The details belong in the pull request.
    it with `gh run watch <id> --exit-status`. If it fails, tell the user and stop.
 7. If the change touches only `.claude/`, `.github/`, `tests/` or documentation, the running app
    stays the same: skip to step 9. Otherwise deploy once the user agrees (ask now for `low` and
-   `medium`), as in `CLAUDE.md` ("Deploy to VPS"), starting from step 2, as the pull request has done step 1. First check
+   `medium`, with any security details from the review), as in `CLAUDE.md` ("Deploy to VPS"),
+   starting from step 2, as the pull request has done step 1. First check
    `git log origin/main..origin/dev`, and tell the user if it holds other work that would ship too.
 8. Verify: `docker compose ps` on the VPS shows every service up and `api` healthy,
    <https://labhealth.pro/webapp/> answers 200, and the logs since the deploy show no new errors
    (`sh .claude/skills/fix/logs.sh 10m`).
 9. Add to the pull request anything that its description does not say yet about what you verified
-   and could not, then send the link. What is left for the user to do gets a card, as in "When
+   and could not, leaving out log contents and security details, then send the link. What is left for the user to do gets a card, as in "When
    something needs the user" in [SKILL.md](SKILL.md).
 
 ## Rate the risk
