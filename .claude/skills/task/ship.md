@@ -7,7 +7,7 @@ Shared by the `fix` and `feature` skills and by `other` tasks.
 2. Rate the risk (below) and mark the card with `set_risk` on the `courier` MCP server.
 3. Commit, push the branch and open a pull request into `dev` with
    `gh pr create --base dev --label "risk: <low|medium|high>"`. Say what changed, why, how it was
-   tested and why it has that risk. The repository is public, so leave out card details and log
+   tested, what was not verified and why it has that risk. The repository is public, so leave out card details and log
    contents.
 4. Watch CI with `gh pr checks --watch`. Fix failures before going on.
 5. Get the approvals that the risk calls for, on top of passing CI:
