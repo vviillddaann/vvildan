@@ -84,7 +84,7 @@ configured in `.mcp.json` and needs `../obsidian-vps` with its `.env`.
 | Look at the board | `list_todo`, `list_doing`, `read_doing` | The user asks about tasks |
 | Start a card | `start_todo` | The user asks for that task |
 | Mark a card's risk | `set_risk` | Before a task is finished (`.claude/skills/task/ship.md`) |
-| New card | `add_todo` | The user asks for one, or a task turns up something that needs their action (see the `task` skill). For other ideas, offer it first |
+| New card | `add_todo` | The user asks for one, or a task turns up something that needs their action or work that does not belong on the current branch: add it without asking (see the `task` skill) |
 | Block a card | `move_doing` to `blocked` | Work cannot continue; give the reason in `comment` |
 
 Limits:
@@ -121,6 +121,15 @@ installed version and need `uv sync` first.
 
 ## Tasks
 
+- Validate every change. Cover new behaviour and fixed bugs with tests. Where pytest cannot reach,
+  add another kind of check: PostgreSQL queries and migrations against the compose database, UI in
+  the running app, scripts and config by running them locally (compose stack, dry run, syntax
+  check), never against the VPS, production data or the production Telegram bot: run `bot` or
+  `api` only with a test `BOT_TOKEN`. If no check exists, build one. In the pull request, say what
+  was verified and what was not.
+- When you find a task that does not belong on the current branch, add it to `todo` with `add_todo`
+  on the `courier` MCP server, with a description, without asking first, as in "When something
+  needs the user" in the `task` skill. Then say which card you added.
 - The board columns are `todo`, `doing`, `done` and `blocked`.
 - Each card has a `type` property in its frontmatter: `fix`, `feature` or `other`. `/task` picks the
   workflow from it. Set it in the body of every new card. All three end with a pull request into
