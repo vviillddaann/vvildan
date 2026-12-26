@@ -80,9 +80,11 @@ tasks that touch different files.
   worktree made with `git worktree add` gets none of them.
 - `uv run` installs the Python packages on first use; run `npm ci` in `frontend/` before using it.
 - The compose stack is one per project name. In a worktree, give it a name and port of its own, and
-  start it without `bot`, since only one bot can poll a token:
+  start it without `bot`, since only one bot can poll a token. `api` sends messages with the token
+  too, so put the test one into the worktree's `.env` first:
 
   ```sh
+  sed -i "s|^BOT_TOKEN=.*|BOT_TOKEN=$(sed -n 's/^BOT_TOKEN=//p' .env.test)|" .env
   COMPOSE_PROJECT_NAME=courier-<name> APP_PORT=8081 docker compose up -d --build frontend
   ```
 
@@ -172,7 +174,8 @@ installed version and need `uv sync` first.
   workflow.
 - Merging a task branch into `dev` moves its card to `done`, adds the commits, dates and a GitHub
   link to it, and deletes the branch. This is a `post-merge` hook, enabled once per clone with
-  `uv run pre-commit install`. To run it by hand: `python3 .claude/task.py done`.
+  `uv run pre-commit install`. To run it by hand, as a git worktree has to
+  (`.claude/skills/task/ship.md`): `python3 .claude/task.py done`.
 - After merging any other branch into `dev`, delete it, here and on GitHub. `dev` and `main` stay.
 
 ## VPS

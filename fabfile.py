@@ -25,11 +25,12 @@ def deploy_lock():
 
 
 @task(hosts=my_hosts)
-def deploy_dev(c, branch="dev", commit="", back=False):
+def deploy_dev(c, branch="dev", commit="", back=False, replacing=""):
     """
     fab deploy-dev                       the tip of dev, or of --branch=BRANCH_NAME
     fab deploy-dev --commit=SHA          that commit, such as the one CI passed
     fab deploy-dev --commit=SHA --back   go back to an older commit
+    fab deploy-dev --commit=OLD --back --replacing=SHA   only if the server is still on SHA
     """
     target = commit or f"origin/{branch}"
     # An older commit would take a newer deploy off the server, so it has to be asked for.
@@ -38,6 +39,13 @@ def deploy_dev(c, branch="dev", commit="", back=False):
         f" || ! git merge-base --is-ancestor {target} HEAD"
         f' || {{ echo "Refused: the server has a newer commit than {target}" >&2; false; }}; }}'
     )  # fmt: skip
+    if replacing:
+        # Another session may have deployed since: going back must not take that away.
+        forward = (
+            f'{{ [ "$previous" = "$(git rev-parse {replacing})" ]'
+            f' || {{ echo "Refused: the server is no longer on {replacing}" >&2; false; }}; }}'
+            f" && {forward}"
+        )
     commands = [
         "git rev-parse HEAD",  # printed first: the commit to go back to
         # A failed build stops here, with the old containers running, and puts the checkout

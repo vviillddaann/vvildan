@@ -131,18 +131,61 @@ def deploy(order, name):
         order.append(name)
 
 
-def test_second_deploy_waits_for_the_first(worktree, monkeypatch, caplog):
+def test_second_deploy_waits_for_the_first(worktree, monkeypatch):
     main = worktree.parents[2]
     order = []
+    waiting = threading.Event()
+    monkeypatch.setattr(fabfile.logging, "warning", lambda message: waiting.set())
 
     monkeypatch.chdir(worktree)
     with fabfile.deploy_lock():
         monkeypatch.chdir(main)
         thread = threading.Thread(target=deploy, args=(order, "second"))
         thread.start()
-        thread.join(timeout=1)
+        assert waiting.wait(timeout=30)
         order.append("first")
     thread.join(timeout=10)
 
     assert order == ["first", "second"]
-    assert "Another deploy is running" in caplog.text
+
+
+class LocalServer:
+    """Stands in for the VPS connection: runs the deploy commands in a local checkout."""
+
+    def __init__(self, env):
+        self.env = env
+
+    def run(self, command):
+        subprocess.run(["sh", "-c", command], env=self.env, check=True)
+
+
+@pytest.fixture
+def server(worktree, env, tmp_path, monkeypatch):
+    """A checkout standing for the VPS, one commit ahead of `start`, with `docker` faked."""
+    docker = tmp_path / "bin" / "docker"
+    docker.write_text("#!/bin/sh\n")
+    docker.chmod(0o755)
+    main = worktree.parents[2]
+    run(env, main, "git", "tag", "start")
+    run(env, main, "git", "commit", "--allow-empty", "-m", "Newer")
+    run(env, main, "git", "push", "origin", "dev")
+    monkeypatch.setattr(fabfile, "APP_PATH", str(main))
+    monkeypatch.chdir(worktree)
+    return main
+
+
+def test_going_back_leaves_a_later_deploy_alone(server, env):
+    deployed = run(env, server, "git", "rev-parse", "HEAD")
+
+    with pytest.raises(subprocess.CalledProcessError):
+        fabfile.deploy_dev.body(LocalServer(env), commit="start", back=True, replacing="start")
+
+    assert run(env, server, "git", "rev-parse", "HEAD") == deployed
+
+
+def test_going_back_from_the_failed_deploy(server, env):
+    deployed = run(env, server, "git", "rev-parse", "HEAD")
+
+    fabfile.deploy_dev.body(LocalServer(env), commit="start", back=True, replacing=deployed)
+
+    assert run(env, server, "git", "log", "-1", "--format=%s") == "Start"

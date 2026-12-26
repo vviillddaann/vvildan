@@ -4,7 +4,8 @@
 # To remove: systemctl --user disable --now vvildan-security.timer
 set -eu
 
-repo=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
+# The main checkout, also when this is run from a git worktree.
+repo=$(dirname -- "$(git -C "$(dirname -- "$0")" rev-parse --path-format=absolute --git-common-dir)")
 worktree=$repo-security
 units=$HOME/.config/systemd/user
 

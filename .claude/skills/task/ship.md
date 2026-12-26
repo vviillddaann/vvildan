@@ -61,7 +61,9 @@ The details belong in the pull request. At any level, add only:
    - It failed before `docker compose down` (connection, fetch or build): the old containers are
      still running. Run the checks above to confirm it.
    - It failed later, and `git diff --name-only <old sha> <sha> -- alembic/versions` is empty:
-     `uv run fab deploy-dev --commit=<old sha> --back`, then run the checks again.
+     `uv run fab deploy-dev --commit=<old sha> --back --replacing=<sha>`, then run the checks again.
+     If it is refused because the server is no longer on `<sha>`, another session has deployed since:
+     leave the VPS as it is and tell the user.
    - It failed later and that lists a migration: the older code cannot start on the newer database.
      Leave the VPS as it is and ask the user how to go on.
 
