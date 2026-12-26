@@ -23,12 +23,13 @@ case "$since" in
 esac
 
 # Some database errors quote raw values, line breaks included. Such a value is masked up to a line
-# that starts like the next log record or the next part of a Python traceback. In a PostgreSQL log
+# that starts like the next log record or the next part of a Python traceback. A level counts only
+# as a logger writes it: padded by uvicorn, or followed by the logger's name. In a PostgreSQL log
 # the further lines of a value start with a tab, so a value cannot end its own masking there.
 mask_values() {
     LC_ALL=C awk '
-        in_value && (/^([A-Za-z0-9_.-]+ +[|] )?(\[SQL: |(DEBUG|INFO|WARNING|ERROR|CRITICAL):)/ ||
-            /^([A-Za-z0-9_.-]+ +[|] )?(DEBUG|INFO |WARNI|ERROR|CRITI) \[[a-z]/ ||
+        in_value && (/^([A-Za-z0-9_.-]+ +[|] )?(\[SQL: |INFO:     |WARNING:  |(DEBUG|ERROR):    |(DEBUG|INFO|WARNING|ERROR|CRITICAL):[A-Za-z0-9_.]+:)/ ||
+            /^([A-Za-z0-9_.-]+ +[|] )?(DEBUG|INFO |WARNI|ERROR|CRITI) \[[a-z_]+([.][a-z_]+)+\] / ||
             /^([A-Za-z0-9_.-]+ +[|] )?(The above exception was the direct cause of the following exception|During handling of the above exception, another exception occurred):[[:space:]]*$/ ||
             /^([A-Za-z0-9_.-]+ +[|] )?[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9] [0-9:.]+ [^ ]+ \[[0-9]+\] /) {
             in_value = 0
@@ -51,7 +52,7 @@ mask_values() {
 groups='[0-9]{3}[ -]([0-9]{3}[ -][0-9]{2}[ -]?[0-9]{2}|[0-9]{3}[ -][0-9]{4}|([0-9]{2}[ -]){2}[0-9]{2})'
 groups="$groups|[0-9]{2}[ -][0-9]{3}[ -][0-9]{2}[ -]?[0-9]{2}"
 # Fields that hold what users typed, as printed objects, dicts and JSON name them.
-fields='first_name|last_name|full_name|display_name|username|name|phone_number|phone|title|text|caption|comment|body'
+fields='password_hash|first_name|last_name|full_name|display_name|username|name|phone_number|phone|title|text|caption|comment|body'
 # Public IPv6 addresses, which start with 2 or 3: in full, or shortened with "::".
 hex='[0-9A-Fa-f]{1,4}'
 ipv6="[23][0-9A-Fa-f]{3}((:$hex){7}|(:$hex){0,5}::($hex(:$hex){0,5})?)"

@@ -93,6 +93,7 @@ def read_logs(tmp_path):
         (r"Message(text='it\'s at 5 Fake Street')", "Fake Street"),
         ("Request(comment='parcel for Jane')", "Jane"),
         ("{'username': 'made_up_user'}", "made_up_user"),
+        ("User(password_hash='pbkdf2$made$up')", "made$up"),
         ('{"name": "Jane Madeup"}', "Jane Madeup"),
         ("phone:999-123-4567", "123-4567"),
         ("client 2a01:4f8:c17:1234:5678:9abc:def0:1 left", "9abc"),
@@ -167,6 +168,10 @@ def test_a_value_over_several_lines_is_masked_whole(read_logs, start, end):
         "db-1  | \tINFO: typed by a user",
         "api-1  | typed by a user, then [SQL: and STATEMENT: ",
         "api-1  | During handling of the parcel",
+        "api-1  | INFO: typed by a user",
+        "api-1  | ERROR: typed by a user",
+        "api-1  | WARNING: typed by a user",
+        "bot-1  | ERROR [1] typed by a user",
     ],
 )
 def test_a_value_cannot_end_its_own_masking(read_logs, line):
@@ -186,6 +191,8 @@ def test_a_value_cannot_end_its_own_masking(read_logs, line):
     "record",
     [
         "api-1  | ERROR:    Exception in ASGI application",
+        'api-1  | INFO:     172.18.0.5:5000 - "GET /health" 500 error',
+        "api-1  | WARNING:  Invalid HTTP request received: error",
         "api-1  | ERROR:root:Could not notify",
         "api-1  | ERROR [alembic.util.messaging] failed",
         "bot-1  | INFO:aiogram.event:an error",
