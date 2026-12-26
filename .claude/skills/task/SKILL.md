@@ -20,8 +20,8 @@ The input is `$ARGUMENTS`: a card title, part of one, or a description of the wo
    - No input: take the only card in `doing`. Otherwise show the cards in both columns and ask.
 2. Call `read_doing` for that note.
 3. Run `python3 .claude/task.py start "<note file name>"`. If it reports uncommitted changes, show them and ask the user what to do.
-   If it switches to an existing branch for a card you have just created, stop and tell the user: a
-   card with that title, perhaps now in `blocked`, was worked on before.
+   If the branch already exists for a card you have just created, stop and tell the user: a card
+   with that title, perhaps now in `blocked`, was worked on before.
 4. Tell the user the branch name and summarise the task in a few lines.
 5. Choose how to work from the `type` property at the top of the note. Ask if the note leaves the goal
    unclear.

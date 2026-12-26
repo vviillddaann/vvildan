@@ -8,6 +8,7 @@ branch is deleted. The details belong in the pull request. Add to the link only:
 
 - a question that needs the user's answer;
 - what failed or could not be verified;
+- the agent review's verdict and open findings when it did not pass;
 - details of security problems that are kept out of the pull request, always before asking to merge
   or deploy;
 - the titles of cards you created.
@@ -24,9 +25,9 @@ branch is deleted. The details belong in the pull request. Add to the link only:
    - `low`: none. Merge once CI passes, without asking the user.
    - `medium`: agent review (below). Go on to the merge when it passes.
    - `high`: agent review (below), then the user's review. Send the user the link, with any security
-     details, and ask them to review, and whether to merge and, if step 7 applies, deploy. Stop until
-     they answer: they approve even a change that the agent passed. If they ask for changes, make
-     them, push and repeat from step 4.
+     details and, if the agent review did not pass, its verdict and open findings. Ask them to review,
+     and whether to merge and, if step 7 applies, deploy. Stop until they answer: they approve even a
+     change that the agent passed. If they ask for changes, make them, push and repeat from step 4.
 6. Merge with `gh pr merge --merge`, then `git switch dev && git pull --ff-only`. Then delete the
    merged branch:
    - `task/...`: the `post-merge` hook moves the card to `done` and deletes the branch. If it keeps
@@ -71,8 +72,10 @@ Start a `general-purpose` agent with the `Agent` tool, with `model: "opus"` and 
 and with this prompt: "Follow .claude/skills/review-pr/SKILL.md for pull request <number>." Add
 nothing about the change, so that it judges with fresh eyes.
 
-- `pass`: comment the verdict and findings on the pull request, with details of security problems
-  left for the chat, and go on with step 5.
+Whatever the verdict, comment it and the findings on the pull request, with details of security
+problems left for the chat.
+
+- `pass`: go on with step 5.
 - `changes needed`: fix the findings, push, watch CI and run one more review. If that one does not
   pass, treat the change as `high` and take the open findings to the user.
 - `human review`: treat the change as `high` and take the reason and any open findings to the user.
