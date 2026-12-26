@@ -1,0 +1,240 @@
+"""Production logs are read by agents, so users' data must not be in them.
+
+Every name, number and address here is made up.
+"""
+
+import os
+import subprocess
+from functools import partial
+from pathlib import Path
+
+import pytest
+from sqlalchemy.exc import IntegrityError
+
+from tests.factories import FactoryNamespace
+
+ROOT = Path(__file__).parents[1]
+SCRIPT = ROOT / ".claude/skills/fix/logs.sh"
+# Stands in for the VPS: prints the made-up log as the `api` container's.
+FAKE_SSH = """#!/bin/sh
+case "$*" in
+    *'date -d'*) cat >/dev/null; echo '0000/00/00 00:00:00' ;;
+    *' api 2>&1') cat "$FAKE_LOG" ;;
+esac
+"""
+
+
+def run_script(folder: Path, log: str, *args: str) -> str:
+    """The script's output for the `api` container, whose log is made up."""
+    (folder / "api.log").write_text(log, errors="surrogateescape")
+    env = os.environ | {
+        "PATH": f"{folder}:{os.environ['PATH']}",
+        "LC_ALL": "C.UTF-8",
+        "FAKE_LOG": str(folder / "api.log"),
+    }
+    process = subprocess.run(
+        ["sh", str(SCRIPT), *args],
+        cwd=folder,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return process.stdout.split("=== docker: api\n")[1].split("=== docker: bot")[0]
+
+
+@pytest.fixture
+def read_logs(tmp_path):
+    ssh = tmp_path / "ssh"
+    ssh.write_text(FAKE_SSH)
+    ssh.chmod(0o755)
+    subprocess.run(["git", "init", "--quiet", str(tmp_path)], check=True)
+    (tmp_path / ".env").write_text("SUDO_PASSWORD=made-up\n")
+    return partial(run_script, tmp_path)
+
+
+@pytest.mark.parametrize(
+    ("line", "private"),
+    [
+        ("DETAIL:  Failing row contains (7, Jane Madeup, null).", "Jane Madeup"),
+        (
+            "  [type=int_type, input_value='Jane Madeup, x', input_type=str]",
+            "Jane Madeup",
+        ),
+        ("  input_value={'name': 'Jane Madeup'}", "Jane Madeup"),
+        ("  {'loc': ('name',), 'input': 'Jane Madeup', 'url': 'x'}", "Jane Madeup"),
+        ('  {"loc": ["name"], "input": "Jane Madeup"}', "Jane Madeup"),
+        ('invalid input syntax for type integer: "Jane Madeup"', "Jane Madeup"),
+        ('invalid input value for enum status: "Jane Madeup"', "Jane Madeup"),
+        ('date/time field value out of range: "99.99.1990"', "99.99.1990"),
+        (
+            "DataError: invalid input for query argument $2: 'Jane Madeup' (expected int)",
+            "Jane Madeup",
+        ),
+        ("Username: @made_up_user", "made_up_user"),
+        ("@MadeUp99 wrote to support", "MadeUp99"),
+        ("phone +7 (999) 123-45-67.", "123-45-67"),
+        ("phone +995 555 12 34 56", "12 34 56"),
+        ("phone +79991234567", "9991234567"),
+        ("phone 8 (999) 123 45 67", "123 45 67"),
+        ("phone (999) 123-4567", "123-4567"),
+        ("phone 8 999 123 45 67", "123 45 67"),
+        ("phone 8-999-123-45-67", "123-45-67"),
+        ("phone 999-123-4567", "123-4567"),
+        ("phone 555 12 34 56", "12 34 56"),
+        ("phone 90 123 45 67", "123 45 67"),
+        ("users 123456789 987654321", "987654321"),
+        ('{"id":123456789}', "123456789"),
+        ("topic user-123456789", "123456789"),
+        ("Content: {'first_name': 'Jane', 'text': 'at 5 Fake Street'}", "Fake Street"),
+        ("https://t.me/made_up_user is gone", "made_up_user"),
+        ("User(id=7, first_name='Jane', last_name=None)", "Jane"),
+        ('User(last_name="O\'Madeup", is_bot=False)', "Madeup"),
+        (r"Message(text='it\'s at 5 Fake Street')", "Fake Street"),
+        ("Request(comment='parcel for Jane')", "Jane"),
+        ("{'username': 'made_up_user'}", "made_up_user"),
+        ("User(password_hash='pbkdf2$made$up')", "made$up"),
+        ('{"name": "Jane Madeup"}', "Jane Madeup"),
+        ("phone:999-123-4567", "123-4567"),
+        ("client 2a01:4f8:c17:1234:5678:9abc:def0:1 left", "9abc"),
+        ("client 2001:db8::8a2e:370:7334 left", "8a2e"),
+        # A byte that is not UTF-8 must not end the masking.
+        ("DETAIL:  Failing row contains (\udcd0 Jane Madeup, null).", "Jane Madeup"),
+    ],
+)
+def test_private_data_is_masked(read_logs, line, private):
+    output = read_logs(f"api-1  | ERROR {line}\n")
+
+    assert private not in output
+    assert "ERROR" in output
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "api-1  | 2026-12-26 10:00:00,123 ERROR request failed",
+        "db-1  | 2026-12-26 10:00:00.123 UTC [45] ERROR:  deadlock detected",
+        'frontend-1  | [26/Dec/2026:10:00:00 +0000] "GET /api/matches HTTP/1.1" 500 1234',
+        '  File "/app/src/matches/service.py", line 373, in notify ERROR',
+        "ERROR in package 2.13.4 after 30 seconds",
+        "db-1  | ERROR STATEMENT:  SELECT $1::BIGINT, $2::DATE, $2000::int, a[::2]",
+    ],
+)
+def test_the_rest_of_a_line_is_kept(read_logs, line):
+    assert line in read_logs(f"{line}\n")
+
+
+DB = "db-1  | 2026-12-26 10:00:00.123 UTC [45] "
+
+
+@pytest.mark.parametrize(
+    "start",
+    [
+        "DETAIL:  Failing row contains (7, ",
+        'ERROR:  invalid input syntax for type integer: "',
+        'ERROR:  date/time field value out of range: "',
+    ],
+)
+@pytest.mark.parametrize(
+    "end",
+    [
+        f"{DB}STATEMENT:  INSERT INTO messages VALUES ($1)",
+        "api-1  | [SQL: INSERT INTO messages VALUES ($1)]",
+        "api-1  | The above exception was the direct cause of the following exception:",
+        "api-1  | During handling of the above exception, another exception occurred:",
+    ],
+)
+def test_a_value_over_several_lines_is_masked_whole(read_logs, start, end):
+    log = (
+        f"{DB}ERROR:  insert failed\n"
+        f"{DB}{start}made-up first line (hello).\n"
+        "db-1  | \tsecond line with an error at 5 Fake Street\n"
+        f"{end}\n"
+    )
+
+    output = read_logs(log)
+
+    assert "made-up first line" not in output
+    assert "Fake Street" not in output
+    assert "db-1  | <masked>" in output
+    assert end in output
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "db-1  | \t[SQL: typed by a user",
+        "db-1  | \t2026-12-26 10:00:00 UTC [1] LOG:  typed by a user",
+        "db-1  | \tINFO: typed by a user",
+        "api-1  | typed by a user, then [SQL: and STATEMENT: ",
+        "api-1  | During handling of the parcel",
+        "api-1  | INFO: typed by a user",
+        "api-1  | ERROR: typed by a user",
+        "api-1  | WARNING: typed by a user",
+        "bot-1  | ERROR [1] typed by a user",
+    ],
+)
+def test_a_value_cannot_end_its_own_masking(read_logs, line):
+    log = (
+        f"{DB}DETAIL:  Failing row contains (7, made up\n"
+        f"{line}\n"
+        "db-1  | \tan error at 5 Fake Street, null).\n"
+    )
+
+    output = read_logs(log)
+
+    assert "typed by a user" not in output
+    assert "Fake Street" not in output
+
+
+@pytest.mark.parametrize(
+    "record",
+    [
+        "api-1  | ERROR:    Exception in ASGI application",
+        'api-1  | INFO:     "GET /health HTTP/1.1" 500 error',
+        "api-1  | WARNING:  Invalid HTTP request received: error",
+        "api-1  | ERROR:root:Could not notify",
+        "api-1  | ERROR [alembic.util.messaging] failed",
+        "bot-1  | INFO:aiogram.event:an error",
+        f"{DB}ERROR:  deadlock detected",
+    ],
+)
+def test_masking_a_row_stops_at_the_next_record(read_logs, record):
+    log = f"api-1  | ERROR Failing row contains (7, made up).\n{record}\n"
+
+    assert record in read_logs(log)
+
+
+def test_a_record_that_starts_another_value_is_masked_too(read_logs):
+    log = (
+        f"{DB}DETAIL:  Failing row contains (7, made up).\n"
+        f'{DB}ERROR:  invalid input syntax for type integer: "made up\n'
+        'db-1  | \tan error at 5 Fake Street"\n'
+    )
+
+    assert "Fake Street" not in read_logs(log)
+
+
+def test_a_large_error_response_is_still_shown(read_logs):
+    output = read_logs('frontend-1  | "GET /api/matches HTTP/1.1" 500 1234567\n')
+
+    assert '" 500 ' in output
+
+
+def test_the_extra_regex_still_adds_lines(read_logs):
+    log = "api-1  | INFO other\napi-1  | INFO match made\n"
+
+    output = read_logs(log, "1h", "match")
+
+    assert "match made" in output
+    assert "other" not in output
+
+
+@pytest.mark.asyncio
+async def test_database_errors_leave_out_parameters(factory: FactoryNamespace):
+    await factory.User(tg_id=1)
+
+    with pytest.raises(IntegrityError) as error:
+        await factory.User(tg_id=1, name="Jane Madeup")
+
+    assert "Jane Madeup" not in str(error.value)

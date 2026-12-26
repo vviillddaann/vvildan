@@ -6,6 +6,7 @@ python3 .claude/task.py done                       for merged branches: move the
                                                    with what was done, and delete the branch
 """
 
+import fcntl
 import json
 import re
 import subprocess
@@ -150,6 +151,13 @@ def describe(branch: str) -> str:
 
 
 def done() -> None:
+    # One run at a time: sessions finishing together would otherwise move the same card.
+    with Path(git("rev-parse", "--git-common-dir"), "task-done.lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        finish_merged()
+
+
+def finish_merged() -> None:
     branches = git("for-each-ref", "--format=%(refname:short)", "refs/heads/task/").split()
     merged = [branch for branch in branches if is_merged(branch)]
     if not merged:
@@ -166,8 +174,8 @@ def done() -> None:
         remote = git("for-each-ref", "--format=%(objectname)", f"refs/remotes/origin/{branch}")
         if len(matching) != 1:
             print(f"Kept {branch}: {len(matching)} cards in doing match it, expected 1.")
-        elif git("for-each-ref", "--format=%(worktreepath)", f"refs/heads/{branch}"):
-            print(f"Kept {branch}: it is checked out. Switch to dev and run this again.")
+        elif path := git("for-each-ref", "--format=%(worktreepath)", f"refs/heads/{branch}"):
+            print(f"Kept {branch}: it is checked out in {path}. Switch away there and run again.")
         elif remote and not in_dev(remote):
             print(f"Kept {branch}: origin/{branch} has commits that are not in dev.")
         else:

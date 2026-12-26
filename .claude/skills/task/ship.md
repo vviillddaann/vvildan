@@ -2,42 +2,76 @@
 
 Shared by the `fix` and `feature` skills and by `other` tasks.
 
+Commit, push and open the pull request without asking. The risk level decides the rest:
+
+- `low`: merge and deploy without asking, and send no link: say in one line what is deployed.
+- `medium` and `high`: send only the link to the pull request,
+  `https://github.com/<owner>/<repo>/pull/<number>`, not to the branch, and wait for the user's OK to
+  merge.
+
+The details belong in the pull request. At any level, add only:
+
+- a question that needs the user's answer;
+- what failed or could not be verified;
+- the agent review's verdict and open findings when it did not pass;
+- details of security problems that are kept out of the pull request, always before a merge or
+  deploy;
+- the titles of cards you created.
+
 1. Run the CI checks from `CLAUDE.md` ("Common commands"). Fix failures before going on. A test
    that passes only on a rerun has failed, here and in CI: find and fix the cause.
 2. Rate the risk (below) and mark the card with `set_risk` on the `courier` MCP server.
 3. Commit, push the branch and open a pull request into `dev` with
    `gh pr create --base dev --label "risk: <low|medium|high>"`. Say what changed, why, how it was
-   tested and why it has that risk. The repository is public, so leave out card details and log
-   contents.
+   tested, what was not verified and why it has that risk. The repository is public, so leave out
+   card details and log contents.
 4. Watch CI with `gh pr checks --watch`. Fix failures before going on.
 5. Get the approvals that the risk calls for, on top of passing CI:
    - `low`: none. Merge once CI passes, without asking the user.
-   - `medium`: agent review (below). Go on to the merge when it passes.
-   - `high`: agent review (below), then the user's review. Give the user the link to the pull request
-     and the agent's verdict and findings, ask them to review it, and whether to merge and, if step 7
-     applies, deploy. Stop until they answer: they approve even a change that the agent passed. If
-     they ask for changes, make them, push and repeat from step 4.
-6. Merge with `gh pr merge --merge`, then `git switch dev && git pull --ff-only`. Then delete the
-   merged branch:
-   - `task/...`: the `post-merge` hook moves the card to `done` and deletes the branch. If it keeps
-     the branch, fix the reason it gives and run `python3 .claude/task.py done`.
+   - `medium` and `high`: agent review (below), then the user's OK. Send the user the link, with any
+     security details and, if the agent review did not pass, its verdict and open findings. Ask them
+     to review, and whether to merge, which also deploys. Stop until they answer: they approve even a
+     change that the agent passed. If they ask for changes, make them, push and repeat from step 4.
+6. Merge with `gh pr merge --merge`, then update the checkout:
+   - Main checkout: `git switch dev && git pull --ff-only`.
+   - Git worktree, where `dev` cannot be checked out:
+     `git fetch origin && git switch --detach origin/dev`.
+
+   Then delete the merged branch:
+   - `task/...`: in the main checkout the `post-merge` hook moves the card to `done` and deletes
+     the branch. In a worktree, or if the hook keeps the branch, fix the reason it gives and run
+     `python3 .claude/task.py done`.
    - Any other, but never `dev` or `main`:
      `git fetch origin && git merge-base --is-ancestor origin/<branch> origin/dev && git branch -d <branch> && git push origin --delete <branch>`.
      If it stops because the branch has commits that are not in `dev`, tell the user.
 
    The merge starts the CI pipeline on `dev`: find the run with `gh run list --branch dev` and watch
    it with `gh run watch <id> --exit-status`. If it fails, tell the user and stop.
-7. If the change touches only `.claude/`, `.github/`, `tests/` or documentation, the running app
-   stays the same: skip to step 9. Otherwise deploy once the user agrees (ask now for `low` and
-   `medium`, giving the agent review's findings if there was a review), as in `CLAUDE.md` ("Deploy
-   to VPS"), starting from step 2, as the pull request has done step 1. First check
-   `git log origin/main..origin/dev`, and tell the user if it holds other work that would ship too.
+7. Deploy without asking, whatever the change touches: the VPS runs `dev`. Deploy the commit whose
+   CI run just passed, so that a newer merge still in CI does not ship with it:
+   `uv run fab deploy-dev --commit=<sha>`, with the sha from `gh run view <id> --json headSha`.
+   The first line it prints is the commit the VPS was on. "Refused: the server has a newer commit"
+   means that a later merge is already deployed, with this change in it: go on to step 8.
 8. Verify: `docker compose ps` on the VPS shows every service up and `api` healthy,
    <https://labhealth.pro/webapp/> answers 200, and the logs since the deploy show no new errors
    (`sh .claude/skills/fix/logs.sh 10m`).
-9. Report the pull request link, the risk, the agent review's findings if there was a review, what
-   was done, what you verified and what you could not. What is left for the user to do gets a card,
-   as in "When something needs the user" in [SKILL.md](SKILL.md).
+
+   If the deploy or a check fails, tell the user at once and read the logs
+   (`sh .claude/skills/fix/logs.sh 10m`) before anything removes the containers. Then:
+   - It failed before `docker compose down` (connection, fetch or build): the old containers are
+     still running. Run the checks above to confirm it.
+   - It failed later, and `git diff --name-only <old sha> <sha> -- alembic/versions` is empty:
+     `uv run fab deploy-dev --commit=<old sha> --back --replacing=<sha>`, then run the checks again.
+     If it is refused because the server is no longer on `<sha>`, another session has deployed since:
+     leave the VPS as it is and tell the user.
+   - It failed later and that lists a migration: the older code cannot start on the newer database.
+     Leave the VPS as it is and ask the user how to go on.
+
+   `dev` still holds the commit that failed: fix or revert it there before anything else is deployed.
+9. Add to the pull request anything that its description does not say yet about what you verified
+   and could not, leaving out log contents and security details, then report as the risk level says
+   above. What is left for the user to do gets a card, as in "When something needs the user" in
+   [SKILL.md](SKILL.md).
 
 ## Rate the risk
 
@@ -57,12 +91,14 @@ A task without a card has only the pull request label.
 
 ## Agent review
 
-Start a `general-purpose` agent with the `Agent` tool, on a different model from yours (`opus`, or
-`sonnet` if you are Opus), with this prompt: "Follow .claude/skills/review-pr/SKILL.md for pull
-request <number>." Add nothing about the change, so that it judges with fresh eyes.
+Start a `general-purpose` agent with the `Agent` tool, with `model: "opus"` and `effort: "high"`,
+and with this prompt: "Follow .claude/skills/review-pr/SKILL.md for pull request <number>." Add
+nothing about the change, so that it judges with fresh eyes.
 
-- `pass`: comment the verdict and findings on the pull request, with details of security problems
-  left for the chat, and go on with step 5.
+Whatever the verdict, comment it and the findings on the pull request, with details of security
+problems left for the chat.
+
+- `pass`: go on with step 5.
 - `changes needed`: fix the findings, push, watch CI and run one more review. If that one does not
   pass, treat the change as `high` and take the open findings to the user.
 - `human review`: treat the change as `high` and take the reason and any open findings to the user.

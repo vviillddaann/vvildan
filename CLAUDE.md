@@ -68,6 +68,30 @@ cd frontend && npm ci && npm run lint && npm run build
 - Keep `backups/airports.dump` and `backups/cities.dump` in the repository. They hold the
   initial database data: airport and city names.
 
+## Parallel sessions
+
+Each session that runs beside another works in its own git worktree, so that they do not change
+each other's files. Start one with **New session** and the worktree option in the desktop app, or
+`claude --worktree <name>` in a terminal, then run `/task` there as usual. Give parallel sessions
+tasks that touch different files.
+
+- Once per clone, run `git remote set-head origin dev`: new worktrees start from that branch.
+- `.worktreeinclude` lists the ignored files that Claude Code copies into a new worktree. A
+  worktree made with `git worktree add` gets none of them.
+- `uv run` installs the Python packages on first use; run `npm ci` in `frontend/` before using it.
+- The compose stack is one per project name, and without the setup below a worktree uses the main
+  checkout's stack and database. Before any `docker compose` command in a worktree, give it a name
+  and port of its own, and the test bot token, since `api` sends messages with it:
+
+  ```sh
+  [ -f .git ] && sed -i '/^\(BOT_TOKEN\|COMPOSE_PROJECT_NAME\|APP_PORT\)=/d' .env && { echo; echo COMPOSE_PROJECT_NAME=courier-<name>; echo APP_PORT=8081; grep '^BOT_TOKEN=' .env.test; } >>.env
+  ```
+
+  `.git` is a file only in a worktree, so the main checkout's `.env` stays as it is. Start the stack
+  with `docker compose up -d --build frontend`, without `bot`, since only one bot can poll a token.
+  Remove it with `COMPOSE_PROJECT_NAME=courier-<name> docker compose down -v`.
+- The VPS is shared. `fab deploy-dev` runs one deploy at a time on this machine.
+
 ## Tools
 
 ### `courier` MCP server
@@ -84,7 +108,7 @@ configured in `.mcp.json` and needs `../obsidian-vps` with its `.env`.
 | Look at the board | `list_todo`, `list_doing`, `read_doing` | The user asks about tasks |
 | Start a card | `start_todo` | The user asks for that task |
 | Mark a card's risk | `set_risk` | Before a task is finished (`.claude/skills/task/ship.md`) |
-| New card | `add_todo` | The user asks for one, or a task turns up something that needs their action (see the `task` skill). For other ideas, offer it first |
+| New card | `add_todo` | The user asks for one, `/task` finds no card for its argument, or a task turns up something that needs their action or work that does not belong on the current branch: add it without asking (see the `task` skill) |
 | Block a card | `move_doing` to `blocked` | Work cannot continue; give the reason in `comment` |
 
 Limits:
@@ -121,24 +145,38 @@ installed version and need `uv sync` first.
 
 ## Tasks
 
+- Validate every change. Cover new behaviour and fixed bugs with tests. Where pytest cannot reach,
+  add another kind of check: PostgreSQL queries and migrations against the compose database, UI in
+  the running app, scripts and config by running them locally (compose stack, dry run, syntax
+  check), never against the VPS, production data or the production Telegram bot: run `bot` or
+  `api` only with a test `BOT_TOKEN`. If no check exists, build one. In the pull request, say what
+  was verified and what was not.
+- For a task, commit, push and open the pull request without asking. A `low` risk change is then
+  merged and deployed, with no link sent. For `medium` and `high`, send the pull request link, adding
+  only what `.claude/skills/task/ship.md` lists, and wait for the user's OK to merge.
+- When you find a task that does not belong on the current branch, add it to `todo` with `add_todo`
+  on the `courier` MCP server, with a description, without asking first, as in "When something
+  needs the user" in the `task` skill. Then say which card you added.
 - The board columns are `todo`, `doing`, `done` and `blocked`.
 - Each card has a `type` property in its frontmatter: `fix`, `feature` or `other`. `/task` picks the
   workflow from it. Set it in the body of every new card. All three end with a pull request into
   `dev` (`.claude/skills/task/ship.md`).
 - Each card also has a `risk` property: `low`, `medium` or `high`, set before the task is finished.
-  It decides who approves the merge into `dev`: `low` is merged once CI passes, without asking you, `medium` after CI
-  and an agent review (`/review-pr`), `high` after CI, an agent review and then your review of the
-  pull request. The pull request gets the same level as a `risk: <level>` label.
+  It decides who approves the merge into `dev`: `low` is merged once CI passes, without asking you;
+  `medium` and `high` need CI, an agent review (`/review-pr`) and then your OK. The pull request gets
+  the same level as a `risk: <level>` label.
 - Run `/feature <card or description>` for new behaviour and `/fix <card or symptom>` for bugs. Both
-  go through to a pull request, a merge and, once you approve, a deploy.
+  go through to a pull request, a merge and a deploy.
 - The `security` skill checks dependencies and leaked secrets, weekly on a developer's machine
   (`sh .claude/skills/security/install.sh` sets the timer up). It opens a pull request labelled
   `security` and leaves the merge and deploy to you.
-- Run `/task <part of the title>` to start a card: it moves it from `todo` to `doing` if needed and
-  creates its branch.
+- Run `/task <title or description>` to start a task: it takes the matching card from `doing` or
+  `todo`, or creates it, creates its branch and continues with the `fix`, `feature` or `other`
+  workflow.
 - Merging a task branch into `dev` moves its card to `done`, adds the commits, dates and a GitHub
   link to it, and deletes the branch. This is a `post-merge` hook, enabled once per clone with
-  `uv run pre-commit install`. To run it by hand: `python3 .claude/task.py done`.
+  `uv run pre-commit install`. To run it by hand, as a git worktree has to
+  (`.claude/skills/task/ship.md`): `python3 .claude/task.py done`.
 - After merging any other branch into `dev`, delete it, here and on GitHub. `dev` and `main` stay.
 
 ## VPS
@@ -147,15 +185,21 @@ installed version and need `uv sync` first.
 - The sudo password is in the local `.env` file (variable `SUDO_PASSWORD`). Use it
   directly from the file, keeping it out of output and commits.
 - The project on the VPS is located at `/home/bikmetle/vvildan`
+- Logs hold users' data. Read production logs only with `sh .claude/skills/fix/logs.sh`, which masks
+  it: not with `docker compose logs` or from the files on the VPS.
 
 ## Deploy to VPS
 
-When asked to "deploy" (to the VPS), do this in order:
+The VPS runs the `dev` branch. After every merge into `dev`, pull it there and restart, without
+asking. Do the same when asked to "deploy". In this order:
 
-1. Merge the feature branch into `dev` through a pull request (`.claude/skills/task/ship.md`);
+1. Merge the branch into `dev` through a pull request (`.claude/skills/task/ship.md`);
    `dev` accepts a pull request only once its CI checks pass.
-2. Merge `dev` into `main`, and push `main`.
-3. Deploy with the fabfile (from the repo root, locally): `uv run fab deploy-front --branch=main`
-   - It SSHes to the VPS, runs `git fetch && git reset --hard origin/main` in `/home/bikmetle/vvildan`, then `docker compose down` and `docker compose up -d --build`, and prunes images.
+2. Wait for CI on `dev` to pass after the merge.
+3. Deploy with the fabfile (from the repo root, locally): `uv run fab deploy-dev --commit=<sha>`,
+   the commit whose CI passed. Without `--commit` it takes the tip of `dev`.
+   - It SSHes to the VPS, prints the commit it was on, runs `git fetch && git reset --hard <sha>` in `/home/bikmetle/vvildan`, builds the images, then `docker compose down` and `docker compose up -d`, and prunes images. A failed build leaves the old containers running. A commit older than the deployed one is refused unless `--back` is given.
    - Deploy through the fabfile; work by hand on the VPS only if the fabfile fails.
-4. Check on the VPS (`ssh hostkey`): `docker compose ps` / `docker compose logs --tail=50`, and report the result.
+4. Check on the VPS (`ssh hostkey`) that `docker compose ps` shows every service up, read the logs
+   with `sh .claude/skills/fix/logs.sh 10m`, and report the result.
+   If the deploy or a check fails, follow step 8 of `ship.md`.

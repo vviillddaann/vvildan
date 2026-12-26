@@ -1,0 +1,3 @@
+# Ignored files that Claude Code copies into a new git worktree.
+# Not frontend/.env: the image build would compile its API address into the web app.
+/.env

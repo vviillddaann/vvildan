@@ -19,3 +19,5 @@ backups/**/*.sql
 
 # Local-only notes
 .local/
+# Git worktrees of parallel Claude Code sessions
+.claude/worktrees/

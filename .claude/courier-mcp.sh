@@ -3,7 +3,13 @@
 # The credentials stay in that repo's .env; nothing secret is stored here.
 set -eu
 
-NOTES_REPO=${NOTES_REPO:-$(dirname -- "$0")/../../obsidian-vps}
+if [ -z "${NOTES_REPO:-}" ]; then
+    # `obsidian-vps` sits next to the main checkout, which is not next to every git worktree.
+    # A git hook sets GIT_DIR, which would be read relative to the wrong folder.
+    unset GIT_DIR GIT_COMMON_DIR GIT_WORK_TREE
+    git_dir=$(git -C "$(dirname -- "$0")" rev-parse --path-format=absolute --git-common-dir)
+    NOTES_REPO=$git_dir/../../obsidian-vps
+fi
 
 env_value() {
     sed -n "s/^$1=//p" "$NOTES_REPO/.env" | head -n 1 | sed "s/^\([\"']\)\(.*\)\1$/\2/"
