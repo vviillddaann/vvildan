@@ -5,7 +5,7 @@ import subprocess
 
 import pytest
 
-from fabfile import APP_PATH, deploy_front
+from fabfile import APP_PATH, deploy_dev
 
 STUB = """#!/bin/sh
 echo "$2" >> "{log}"
@@ -63,7 +63,7 @@ class Server:
 
     def deploy(self, failing="", **options):
         self.env["FAILING"] = failing
-        deploy_front.body(self, **options)
+        deploy_dev.body(self, **options)
 
     def head(self):
         return self.sh("git rev-parse HEAD", self.root / "app")

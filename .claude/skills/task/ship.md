@@ -44,7 +44,7 @@ The details belong in the pull request. At any level, add only:
    it with `gh run watch <id> --exit-status`. If it fails, tell the user and stop.
 7. Deploy without asking, whatever the change touches: the VPS runs `dev`. Deploy the commit whose
    CI run just passed, so that a newer merge still in CI does not ship with it:
-   `uv run fab deploy-front --commit=<sha>`, with the sha from `gh run view <id> --json headSha`.
+   `uv run fab deploy-dev --commit=<sha>`, with the sha from `gh run view <id> --json headSha`.
    The first line it prints is the commit the VPS was on. "Refused: the server has a newer commit"
    means that a later merge is already deployed, with this change in it: go on to step 8.
 8. Verify: `docker compose ps` on the VPS shows every service up and `api` healthy,
@@ -56,7 +56,7 @@ The details belong in the pull request. At any level, add only:
    - It failed before `docker compose down` (connection, fetch or build): the old containers are
      still running. Run the checks above to confirm it.
    - It failed later, and `git diff --name-only <old sha> <sha> -- alembic/versions` is empty:
-     `uv run fab deploy-front --commit=<old sha> --back`, then run the checks again.
+     `uv run fab deploy-dev --commit=<old sha> --back`, then run the checks again.
    - It failed later and that lists a migration: the older code cannot start on the newer database.
      Leave the VPS as it is and ask the user how to go on.
 

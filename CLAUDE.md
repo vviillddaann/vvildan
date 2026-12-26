@@ -169,7 +169,7 @@ asking. Do the same when asked to "deploy". In this order:
 1. Merge the branch into `dev` through a pull request (`.claude/skills/task/ship.md`);
    `dev` accepts a pull request only once its CI checks pass.
 2. Wait for CI on `dev` to pass after the merge.
-3. Deploy with the fabfile (from the repo root, locally): `uv run fab deploy-front --commit=<sha>`,
+3. Deploy with the fabfile (from the repo root, locally): `uv run fab deploy-dev --commit=<sha>`,
    the commit whose CI passed. Without `--commit` it takes the tip of `dev`.
    - It SSHes to the VPS, prints the commit it was on, runs `git fetch && git reset --hard <sha>` in `/home/bikmetle/vvildan`, builds the images, then `docker compose down` and `docker compose up -d`, and prunes images. A failed build leaves the old containers running. A commit older than the deployed one is refused unless `--back` is given.
    - Deploy through the fabfile; work by hand on the VPS only if the fabfile fails.
