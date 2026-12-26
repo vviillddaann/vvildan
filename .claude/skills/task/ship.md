@@ -2,9 +2,14 @@
 
 Shared by the `fix` and `feature` skills and by `other` tasks.
 
-Commit, push and open the pull request without asking. In the chat, send only the link to the
-branch, `https://github.com/<owner>/<repo>/tree/<branch>`, or the link to the pull request once the
-branch is deleted. The details belong in the pull request. Add to the link only:
+Commit, push and open the pull request without asking. The risk level decides the rest:
+
+- `low`: merge and deploy without asking, and send no link: say in one line what is deployed.
+- `medium` and `high`: send only the link to the pull request,
+  `https://github.com/<owner>/<repo>/pull/<number>`, not to the branch, and wait for the user's OK to
+  merge.
+
+The details belong in the pull request. At any level, add only:
 
 - a question that needs the user's answer;
 - what failed or could not be verified;
@@ -23,10 +28,9 @@ branch is deleted. The details belong in the pull request. Add to the link only:
 4. Watch CI with `gh pr checks --watch`. Fix failures before going on.
 5. Get the approvals that the risk calls for, on top of passing CI:
    - `low`: none. Merge once CI passes, without asking the user.
-   - `medium`: agent review (below). Go on to the merge when it passes.
-   - `high`: agent review (below), then the user's review. Send the user the link, with any security
-     details and, if the agent review did not pass, its verdict and open findings. Ask them to review,
-     and whether to merge, which also deploys. Stop until they answer: they approve even a
+   - `medium` and `high`: agent review (below), then the user's OK. Send the user the link, with any
+     security details and, if the agent review did not pass, its verdict and open findings. Ask them
+     to review, and whether to merge, which also deploys. Stop until they answer: they approve even a
      change that the agent passed. If they ask for changes, make them, push and repeat from step 4.
 6. Merge with `gh pr merge --merge`, then `git switch dev && git pull --ff-only`. Then delete the
    merged branch:
@@ -38,14 +42,29 @@ branch is deleted. The details belong in the pull request. Add to the link only:
 
    The merge starts the CI pipeline on `dev`: find the run with `gh run list --branch dev` and watch
    it with `gh run watch <id> --exit-status`. If it fails, tell the user and stop.
-7. Deploy without asking, whatever the change touches: the VPS runs `dev`, so pull it there and
-   restart, as in `CLAUDE.md` ("Deploy to VPS"), from step 3.
+7. Deploy without asking, whatever the change touches: the VPS runs `dev`. Deploy the commit whose
+   CI run just passed, so that a newer merge still in CI does not ship with it:
+   `uv run fab deploy-front --commit=<sha>`, with the sha from `gh run view <id> --json headSha`.
+   The first line it prints is the commit the VPS was on. "Refused: the server has a newer commit"
+   means that a later merge is already deployed, with this change in it: go on to step 8.
 8. Verify: `docker compose ps` on the VPS shows every service up and `api` healthy,
    <https://labhealth.pro/webapp/> answers 200, and the logs since the deploy show no new errors
    (`sh .claude/skills/fix/logs.sh 10m`).
+
+   If the deploy or a check fails, tell the user at once and read the logs
+   (`sh .claude/skills/fix/logs.sh 10m`) before anything removes the containers. Then:
+   - It failed before `docker compose down` (connection, fetch or build): the old containers are
+     still running. Run the checks above to confirm it.
+   - It failed later, and `git diff --name-only <old sha> <sha> -- alembic/versions` is empty:
+     `uv run fab deploy-front --commit=<old sha> --back`, then run the checks again.
+   - It failed later and that lists a migration: the older code cannot start on the newer database.
+     Leave the VPS as it is and ask the user how to go on.
+
+   `dev` still holds the commit that failed: fix or revert it there before anything else is deployed.
 9. Add to the pull request anything that its description does not say yet about what you verified
-   and could not, leaving out log contents and security details, then send the link. What is left for the user to do gets a card, as in "When
-   something needs the user" in [SKILL.md](SKILL.md).
+   and could not, leaving out log contents and security details, then report as the risk level says
+   above. What is left for the user to do gets a card, as in "When something needs the user" in
+   [SKILL.md](SKILL.md).
 
 ## Rate the risk
 
