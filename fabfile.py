@@ -1,7 +1,27 @@
+import fcntl
+import logging
+import subprocess
+from contextlib import contextmanager
+from pathlib import Path
+
 from fabric import task
 
 my_hosts = ["hostkey"]  # alias from ~/.ssh/config
 APP_PATH = "/home/bikmetle/vvildan"
+
+
+@contextmanager
+def deploy_lock():
+    """Let one deploy run at a time on this machine, from whichever git worktree."""
+    command = ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"]
+    git_dir = subprocess.check_output(command, text=True).strip()
+    with Path(git_dir, "deploy.lock").open("w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            logging.warning("Another deploy is running. Waiting for it to finish.")
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
 
 
 @task(hosts=my_hosts)
@@ -31,5 +51,6 @@ def deploy_dev(c, branch="dev", commit="", back=False):
         "docker builder prune -f",
     ]
 
-    for command in commands:
-        c.run(f"cd {APP_PATH} && {command}")
+    with deploy_lock():
+        for command in commands:
+            c.run(f"cd {APP_PATH} && {command}")

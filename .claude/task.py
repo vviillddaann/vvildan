@@ -166,8 +166,8 @@ def done() -> None:
         remote = git("for-each-ref", "--format=%(objectname)", f"refs/remotes/origin/{branch}")
         if len(matching) != 1:
             print(f"Kept {branch}: {len(matching)} cards in doing match it, expected 1.")
-        elif git("for-each-ref", "--format=%(worktreepath)", f"refs/heads/{branch}"):
-            print(f"Kept {branch}: it is checked out. Switch to dev and run this again.")
+        elif path := git("for-each-ref", "--format=%(worktreepath)", f"refs/heads/{branch}"):
+            print(f"Kept {branch}: it is checked out in {path}. Switch away there and run again.")
         elif remote and not in_dev(remote):
             print(f"Kept {branch}: origin/{branch} has commits that are not in dev.")
         else:

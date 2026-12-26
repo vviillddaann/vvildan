@@ -68,6 +68,27 @@ cd frontend && npm ci && npm run lint && npm run build
 - Keep `backups/airports.dump` and `backups/cities.dump` in the repository. They hold the
   initial database data: airport and city names.
 
+## Parallel sessions
+
+Each session that runs beside another works in its own git worktree, so that they do not change
+each other's files. Start one with **New session** and the worktree option in the desktop app, or
+`claude --worktree <name>` in a terminal, then run `/task` there as usual. Give parallel sessions
+tasks that touch different files.
+
+- Once per clone, run `git remote set-head origin dev`: new worktrees start from that branch.
+- `.worktreeinclude` lists the ignored files that Claude Code copies into a new worktree. A
+  worktree made with `git worktree add` gets none of them.
+- `uv run` installs the Python packages on first use; run `npm ci` in `frontend/` before using it.
+- The compose stack is one per project name. In a worktree, give it a name and port of its own, and
+  start it without `bot`, since only one bot can poll a token:
+
+  ```sh
+  COMPOSE_PROJECT_NAME=courier-<name> APP_PORT=8081 docker compose up -d --build frontend
+  ```
+
+  Remove it with `COMPOSE_PROJECT_NAME=courier-<name> docker compose down -v`.
+- The VPS is shared. `fab deploy-dev` runs one deploy at a time on this machine.
+
 ## Tools
 
 ### `courier` MCP server
