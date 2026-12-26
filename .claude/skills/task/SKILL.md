@@ -29,15 +29,15 @@ argument-hint: "[part of the task title]"
 
 ## When something needs the user
 
-This applies to every task, including the `fix` and `feature` flows. If you find something that needs
-the user's action, create a card with `add_todo` straight away, without asking first. Examples: a
-manual check, a setting or access only they have, a decision that can wait, or a problem outside this
-task.
+This applies to all work, including the `fix` and `feature` flows. If you find something that needs
+the user's action, or other work that does not belong on the current branch, create a card with
+`add_todo` straight away, without asking first. Examples: a manual check, a setting or access only
+they have, a decision that can wait, a problem outside this task, or an improvement you noticed.
 
 - Check `list_todo` first, so that the same thing does not get a second card.
 - Title: `<Area> - <what to do>`.
 - Body: the frontmatter `type: fix`, `feature` or `other` and an empty `risk:`, then what you found and where, why it needs
-  the user, the steps to take, how to tell it is done, and which task it came from. Write it for
+  the user or is separate work, the steps to take, how to tell it is done, and which task it came from. Write it for
   someone who has not seen this conversation. Leave out secrets and personal data.
 - Tell the user which cards you created.
 
