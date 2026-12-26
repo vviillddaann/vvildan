@@ -28,7 +28,8 @@ from src.config import Settings, get_settings
 
 cfg: Settings = get_settings()
 
-engine = create_async_engine(cfg.DATABASE_URL)
+# Errors are logged, and agents read the logs, so they leave out the parameters: users' data.
+engine = create_async_engine(cfg.DATABASE_URL, hide_parameters=True)
 
 async_session_maker = async_sessionmaker(engine, expire_on_commit=False)
 

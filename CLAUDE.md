@@ -160,6 +160,8 @@ installed version and need `uv sync` first.
 - The sudo password is in the local `.env` file (variable `SUDO_PASSWORD`). Use it
   directly from the file, keeping it out of output and commits.
 - The project on the VPS is located at `/home/bikmetle/vvildan`
+- Logs hold users' data. Read production logs only with `sh .claude/skills/fix/logs.sh`, which masks
+  it: not with `docker compose logs` or from the files on the VPS.
 
 ## Deploy to VPS
 
@@ -173,5 +175,6 @@ asking. Do the same when asked to "deploy". In this order:
    the commit whose CI passed. Without `--commit` it takes the tip of `dev`.
    - It SSHes to the VPS, prints the commit it was on, runs `git fetch && git reset --hard <sha>` in `/home/bikmetle/vvildan`, builds the images, then `docker compose down` and `docker compose up -d`, and prunes images. A failed build leaves the old containers running. A commit older than the deployed one is refused unless `--back` is given.
    - Deploy through the fabfile; work by hand on the VPS only if the fabfile fails.
-4. Check on the VPS (`ssh hostkey`): `docker compose ps` / `docker compose logs --tail=50`, and report the result.
+4. Check on the VPS (`ssh hostkey`) that `docker compose ps` shows every service up, read the logs
+   with `sh .claude/skills/fix/logs.sh 10m`, and report the result.
    If the deploy or a check fails, follow step 8 of `ship.md`.
