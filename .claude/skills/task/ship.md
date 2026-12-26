@@ -45,6 +45,18 @@ The details belong in the pull request. At any level, add only:
      `git fetch origin && git merge-base --is-ancestor origin/<branch> origin/dev && git branch -d <branch> && git push origin --delete <branch>`.
      If it stops because the branch has commits that are not in `dev`, tell the user.
 
+   In a worktree, then update the main checkout too, without asking. It is pulled only while it is
+   on `dev`, as a fast-forward that refuses to overwrite uncommitted changes to tracked files. Hooks
+   stay off: the card is already dealt with, and pre-commit would set uncommitted edits aside while
+   its hook runs.
+
+   ```sh
+   main=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+   [ "$(git -C "$main" branch --show-current)" = dev ] && git -C "$main" -c core.hooksPath=/dev/null pull --ff-only
+   ```
+
+   If it is on another branch or the pull fails, leave it as it is and say so.
+
    The merge starts the CI pipeline on `dev`: find the run with `gh run list --branch dev` and watch
    it with `gh run watch <id> --exit-status`. If it fails, tell the user and stop.
 7. Deploy without asking, whatever the change touches: the VPS runs `dev`. Deploy the commit whose
