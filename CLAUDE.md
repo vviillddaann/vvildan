@@ -123,11 +123,12 @@ installed version and need `uv sync` first.
 
 - Validate every change. Cover new behaviour and fixed bugs with tests. Where pytest cannot reach,
   add another kind of check: PostgreSQL queries and migrations against the compose database, UI in
-  the running app, scripts and config by running them. If no check exists, build one. In the pull
+  the running app, scripts and config by running them locally (compose stack, dry run, syntax
+  check), never against the VPS or production data. If no check exists, build one. In the pull
   request, say what was verified and what was not.
 - When you find a task that does not belong on the current branch, add it to `todo` with `add_todo`
-  on the `courier` MCP server, with a description, without asking first. Then say which card you
-  added.
+  on the `courier` MCP server, with a description, without asking first, as in "When something
+  needs the user" in the `task` skill. Then say which card you added.
 - The board columns are `todo`, `doing`, `done` and `blocked`.
 - Each card has a `type` property in its frontmatter: `fix`, `feature` or `other`. `/task` picks the
   workflow from it. Set it in the body of every new card. All three end with a pull request into
