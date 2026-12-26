@@ -84,7 +84,7 @@ configured in `.mcp.json` and needs `../obsidian-vps` with its `.env`.
 | Look at the board | `list_todo`, `list_doing`, `read_doing` | The user asks about tasks |
 | Start a card | `start_todo` | The user asks for that task |
 | Mark a card's risk | `set_risk` | Before a task is finished (`.claude/skills/task/ship.md`) |
-| New card | `add_todo` | The user asks for one, or a task turns up something that needs their action or work that does not belong on the current branch: add it without asking (see the `task` skill) |
+| New card | `add_todo` | The user asks for one, `/task` finds no card for its argument, or a task turns up something that needs their action or work that does not belong on the current branch: add it without asking (see the `task` skill) |
 | Block a card | `move_doing` to `blocked` | Work cannot continue; give the reason in `comment` |
 
 Limits:
@@ -127,6 +127,8 @@ installed version and need `uv sync` first.
   check), never against the VPS, production data or the production Telegram bot: run `bot` or
   `api` only with a test `BOT_TOKEN`. If no check exists, build one. In the pull request, say what
   was verified and what was not.
+- For a task, commit, push and open the pull request without asking, and report with the branch
+  link alone (`.claude/skills/task/ship.md`).
 - When you find a task that does not belong on the current branch, add it to `todo` with `add_todo`
   on the `courier` MCP server, with a description, without asking first, as in "When something
   needs the user" in the `task` skill. Then say which card you added.
@@ -143,8 +145,9 @@ installed version and need `uv sync` first.
 - The `security` skill checks dependencies and leaked secrets, weekly on a developer's machine
   (`sh .claude/skills/security/install.sh` sets the timer up). It opens a pull request labelled
   `security` and leaves the merge and deploy to you.
-- Run `/task <part of the title>` to start a card: it moves it from `todo` to `doing` if needed and
-  creates its branch.
+- Run `/task <title or description>` to start a task: it takes the matching card from `doing` or
+  `todo`, or creates it, creates its branch and continues with the `fix`, `feature` or `other`
+  workflow.
 - Merging a task branch into `dev` moves its card to `done`, adds the commits, dates and a GitHub
   link to it, and deletes the branch. This is a `post-merge` hook, enabled once per clone with
   `uv run pre-commit install`. To run it by hand: `python3 .claude/task.py done`.

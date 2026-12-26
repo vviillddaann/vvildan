@@ -1,15 +1,23 @@
 ---
 name: task
-description: Take a task from the courier board (the `doing` column), create its git branch and start on it. Use when asked to take, start or continue a task or ticket; the fix and feature skills build on it.
-argument-hint: "[part of the task title]"
+description: Take a task from the courier board, or create its card if there is none, create its git branch and start on it. Use when asked to take, start or continue a task or ticket; the fix and feature skills build on it.
+argument-hint: "[card title or what to do]"
 ---
 
 # Take a task
 
-1. Call `list_doing` on the `courier` MCP server.
-   - One note, or one matching `$ARGUMENTS`: take it.
-   - Nothing matching: look in `list_todo`. If exactly one card matches what the user asked for, move
-     it with `start_todo`. Otherwise show the cards and ask which one. Stop until the user picks.
+The input is `$ARGUMENTS`: a card title, part of one, or a description of the work.
+
+1. Find the card on the `courier` MCP server. A card matches when its title names the same work as
+   the input; a shared word or area is not enough.
+   - Call `list_doing`. One card matches: take it.
+   - Else call `list_todo`. One card matches: move it with `start_todo`.
+   - No card matches in either: create one without asking, as in "Write a card" below, move it with
+     `start_todo` and tell the user its title and type. If you came here from the `fix` or
+     `feature` skill, leave this to that skill.
+   - Several cards match, or you cannot tell whether one is the same work: show them and ask which
+     one, or whether to create a new one. Stop until the user answers.
+   - No input: take the only card in `doing`. Otherwise show the cards in both columns and ask.
 2. Call `read_doing` for that note.
 3. Run `python3 .claude/task.py start "<note file name>"`. If it reports uncommitted changes, show them and ask the user what to do.
 4. Tell the user the branch name and summarise the task in a few lines.
@@ -27,6 +35,16 @@ argument-hint: "[part of the task title]"
    card. The card stays in `doing` until the branch is merged into `dev`; the `post-merge` git hook
    then moves it to `done` and deletes the branch.
 
+## Write a card
+
+- Title: `<Area> - <what to do>`, or `Fix - <symptom>` for a bug. Keep it short and specific: it
+  becomes the file name and the branch name.
+- Body: the frontmatter `type:` and an empty `risk:`. The type is `fix` for something broken,
+  `feature` for new or changed behaviour and `other` for the rest; ask if you cannot tell. Then
+  what is wrong or wanted, what you already know about where, and how to tell it is done. Write it
+  for someone who has not seen this conversation. Keep to what the user said and what you checked.
+  Leave out secrets and personal data.
+
 ## When something needs the user
 
 This applies to all work, including the `fix` and `feature` flows. If you find something that needs
@@ -35,10 +53,8 @@ the user's action, or other work that does not belong on the current branch, cre
 they have, a decision that can wait, or a problem outside this task.
 
 - Check `list_todo` and `list_doing` first, so that the same thing does not get a second card.
-- Title: `<Area> - <what to do>`.
-- Body: the frontmatter `type: fix`, `feature` or `other` and an empty `risk:`, then what you found and where, why it needs
-  the user or is separate work, the steps to take, how to tell it is done, and which task it came from. Write it for
-  someone who has not seen this conversation. Leave out secrets and personal data.
+- Write it as in "Write a card". Add why it needs the user or is separate work, the steps to take
+  and which task it came from. Leave the card in `todo`.
 - Tell the user which cards you created.
 
 Questions that stop the current task, such as plan approval or the OK to deploy, are asked in the
