@@ -19,7 +19,7 @@ The input is `$ARGUMENTS`: a card title or a description of what is broken.
 - Production logs: `sh .claude/skills/fix/logs.sh [since] [regex]` shows the VPS Nginx logs and the
   Docker logs of every service. Read logs through this script, which masks secrets and contacts.
   Docker logs start at the last deploy, so read them before deploying; Nginx logs go back further.
-- Recent changes: `git log origin/main`, especially around when the symptom started.
+- Recent changes: `git log origin/dev` (the VPS runs `dev`), especially around when the symptom started.
 - Known failure cases: `list_docs`, then `read_doc`, and `git log --grep` for similar fixes.
 
 ## 3. Find the cause

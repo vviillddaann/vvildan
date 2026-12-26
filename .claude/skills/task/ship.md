@@ -9,8 +9,8 @@ branch is deleted. The details belong in the pull request. Add to the link only:
 - a question that needs the user's answer;
 - what failed or could not be verified;
 - the agent review's verdict and open findings when it did not pass;
-- details of security problems that are kept out of the pull request, always before asking to merge
-  or deploy;
+- details of security problems that are kept out of the pull request, always before a merge or
+  deploy;
 - the titles of cards you created.
 
 1. Run the CI checks from `CLAUDE.md` ("Common commands"). Fix failures before going on. A test
@@ -26,7 +26,7 @@ branch is deleted. The details belong in the pull request. Add to the link only:
    - `medium`: agent review (below). Go on to the merge when it passes.
    - `high`: agent review (below), then the user's review. Send the user the link, with any security
      details and, if the agent review did not pass, its verdict and open findings. Ask them to review,
-     and whether to merge and, if step 7 applies, deploy. Stop until they answer: they approve even a
+     and whether to merge, which also deploys. Stop until they answer: they approve even a
      change that the agent passed. If they ask for changes, make them, push and repeat from step 4.
 6. Merge with `gh pr merge --merge`, then `git switch dev && git pull --ff-only`. Then delete the
    merged branch:
@@ -38,11 +38,8 @@ branch is deleted. The details belong in the pull request. Add to the link only:
 
    The merge starts the CI pipeline on `dev`: find the run with `gh run list --branch dev` and watch
    it with `gh run watch <id> --exit-status`. If it fails, tell the user and stop.
-7. If the change touches only `.claude/`, `.github/`, `tests/` or documentation, the running app
-   stays the same: skip to step 9. Otherwise deploy once the user agrees (ask now for `low` and
-   `medium`, with any security details from the review), as in `CLAUDE.md` ("Deploy to VPS"),
-   starting from step 2, as the pull request has done step 1. First check
-   `git log origin/main..origin/dev`, and tell the user if it holds other work that would ship too.
+7. Deploy without asking, whatever the change touches: the VPS runs `dev`, so pull it there and
+   restart, as in `CLAUDE.md` ("Deploy to VPS"), from step 3.
 8. Verify: `docker compose ps` on the VPS shows every service up and `api` healthy,
    <https://labhealth.pro/webapp/> answers 200, and the logs since the deploy show no new errors
    (`sh .claude/skills/fix/logs.sh 10m`).

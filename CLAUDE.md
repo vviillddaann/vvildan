@@ -141,7 +141,7 @@ installed version and need `uv sync` first.
   and an agent review (`/review-pr`), `high` after CI, an agent review and then your review of the
   pull request. The pull request gets the same level as a `risk: <level>` label.
 - Run `/feature <card or description>` for new behaviour and `/fix <card or symptom>` for bugs. Both
-  go through to a pull request, a merge and, once you approve, a deploy.
+  go through to a pull request, a merge and a deploy.
 - The `security` skill checks dependencies and leaked secrets, weekly on a developer's machine
   (`sh .claude/skills/security/install.sh` sets the timer up). It opens a pull request labelled
   `security` and leaves the merge and deploy to you.
@@ -162,12 +162,13 @@ installed version and need `uv sync` first.
 
 ## Deploy to VPS
 
-When asked to "deploy" (to the VPS), do this in order:
+The VPS runs the `dev` branch. After every merge into `dev`, pull it there and restart, without
+asking. Do the same when asked to "deploy". In this order:
 
-1. Merge the feature branch into `dev` through a pull request (`.claude/skills/task/ship.md`);
+1. Merge the branch into `dev` through a pull request (`.claude/skills/task/ship.md`);
    `dev` accepts a pull request only once its CI checks pass.
-2. Merge `dev` into `main`, and push `main`.
-3. Deploy with the fabfile (from the repo root, locally): `uv run fab deploy-front --branch=main`
-   - It SSHes to the VPS, runs `git fetch && git reset --hard origin/main` in `/home/bikmetle/vvildan`, then `docker compose down` and `docker compose up -d --build`, and prunes images.
+2. Wait for CI on `dev` to pass after the merge.
+3. Deploy with the fabfile (from the repo root, locally): `uv run fab deploy-front --branch=dev`
+   - It SSHes to the VPS, runs `git fetch && git reset --hard origin/dev` in `/home/bikmetle/vvildan`, then `docker compose down` and `docker compose up -d --build`, and prunes images.
    - Deploy through the fabfile; work by hand on the VPS only if the fabfile fails.
 4. Check on the VPS (`ssh hostkey`): `docker compose ps` / `docker compose logs --tail=50`, and report the result.
