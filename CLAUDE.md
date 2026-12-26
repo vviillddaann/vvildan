@@ -127,8 +127,9 @@ installed version and need `uv sync` first.
   check), never against the VPS, production data or the production Telegram bot: run `bot` or
   `api` only with a test `BOT_TOKEN`. If no check exists, build one. In the pull request, say what
   was verified and what was not.
-- For a task, commit, push and open the pull request without asking, and report with the branch
-  link, adding only what `.claude/skills/task/ship.md` lists.
+- For a task, commit, push and open the pull request without asking. A `low` risk change is then
+  merged and deployed, with no link sent. For `medium` and `high`, send the pull request link, adding
+  only what `.claude/skills/task/ship.md` lists, and wait for the user's OK to merge.
 - When you find a task that does not belong on the current branch, add it to `todo` with `add_todo`
   on the `courier` MCP server, with a description, without asking first, as in "When something
   needs the user" in the `task` skill. Then say which card you added.
@@ -137,9 +138,9 @@ installed version and need `uv sync` first.
   workflow from it. Set it in the body of every new card. All three end with a pull request into
   `dev` (`.claude/skills/task/ship.md`).
 - Each card also has a `risk` property: `low`, `medium` or `high`, set before the task is finished.
-  It decides who approves the merge into `dev`: `low` is merged once CI passes, without asking you, `medium` after CI
-  and an agent review (`/review-pr`), `high` after CI, an agent review and then your review of the
-  pull request. The pull request gets the same level as a `risk: <level>` label.
+  It decides who approves the merge into `dev`: `low` is merged once CI passes, without asking you;
+  `medium` and `high` need CI, an agent review (`/review-pr`) and then your OK. The pull request gets
+  the same level as a `risk: <level>` label.
 - Run `/feature <card or description>` for new behaviour and `/fix <card or symptom>` for bugs. Both
   go through to a pull request, a merge and a deploy.
 - The `security` skill checks dependencies and leaked secrets, weekly on a developer's machine
@@ -170,7 +171,7 @@ asking. Do the same when asked to "deploy". In this order:
 2. Wait for CI on `dev` to pass after the merge.
 3. Deploy with the fabfile (from the repo root, locally): `uv run fab deploy-front --commit=<sha>`,
    the commit whose CI passed. Without `--commit` it takes the tip of `dev`.
-   - It SSHes to the VPS, prints the commit it was on, runs `git fetch && git reset --hard <sha>` in `/home/bikmetle/vvildan`, builds the images, then `docker compose down` and `docker compose up -d`, and prunes images. A failed build leaves the old containers running.
+   - It SSHes to the VPS, prints the commit it was on, runs `git fetch && git reset --hard <sha>` in `/home/bikmetle/vvildan`, builds the images, then `docker compose down` and `docker compose up -d`, and prunes images. A failed build leaves the old containers running. A commit older than the deployed one is refused unless `--back` is given.
    - Deploy through the fabfile; work by hand on the VPS only if the fabfile fails.
 4. Check on the VPS (`ssh hostkey`): `docker compose ps` / `docker compose logs --tail=50`, and report the result.
    If the deploy or a check fails, follow step 8 of `ship.md`.
