@@ -57,9 +57,9 @@ A task without a card has only the pull request label.
 
 ## Agent review
 
-Start a `general-purpose` agent with the `Agent` tool, on a different model from yours (`opus`, or
-`sonnet` if you are Opus), with this prompt: "Follow .claude/skills/review-pr/SKILL.md for pull
-request <number>." Add nothing about the change, so that it judges with fresh eyes.
+Start a `general-purpose` agent with the `Agent` tool, with `model: "opus"` and `effort: "high"`,
+and with this prompt: "Follow .claude/skills/review-pr/SKILL.md for pull request <number>." Add
+nothing about the change, so that it judges with fresh eyes.
 
 - `pass`: comment the verdict and findings on the pull request, with details of security problems
   left for the chat, and go on with step 5.
