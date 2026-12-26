@@ -79,15 +79,16 @@ tasks that touch different files.
 - `.worktreeinclude` lists the ignored files that Claude Code copies into a new worktree. A
   worktree made with `git worktree add` gets none of them.
 - `uv run` installs the Python packages on first use; run `npm ci` in `frontend/` before using it.
-- The compose stack is one per project name. In a worktree, give it a name and port of its own, and
-  start it without `bot`, since only one bot can poll a token. `api` sends messages with the token
-  too, so put the test one into the worktree's `.env` first:
+- The compose stack is one per project name, and without the setup below a worktree uses the main
+  checkout's stack and database. Before any `docker compose` command in a worktree, give it a name
+  and port of its own, and the test bot token, since `api` sends messages with it:
 
   ```sh
-  sed -i "s|^BOT_TOKEN=.*|BOT_TOKEN=$(sed -n 's/^BOT_TOKEN=//p' .env.test)|" .env
-  COMPOSE_PROJECT_NAME=courier-<name> APP_PORT=8081 docker compose up -d --build frontend
+  [ -f .git ] && sed -i '/^\(BOT_TOKEN\|COMPOSE_PROJECT_NAME\|APP_PORT\)=/d' .env && { echo; echo COMPOSE_PROJECT_NAME=courier-<name>; echo APP_PORT=8081; grep '^BOT_TOKEN=' .env.test; } >>.env
   ```
 
+  `.git` is a file only in a worktree, so the main checkout's `.env` stays as it is. Start the stack
+  with `docker compose up -d --build frontend`, without `bot`, since only one bot can poll a token.
   Remove it with `COMPOSE_PROJECT_NAME=courier-<name> docker compose down -v`.
 - The VPS is shared. `fab deploy-dev` runs one deploy at a time on this machine.
 
