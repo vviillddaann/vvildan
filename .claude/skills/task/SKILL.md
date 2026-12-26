@@ -60,8 +60,8 @@ they have, a decision that can wait, or a problem outside this task.
   and which task it came from. Leave the card in `todo`.
 - Tell the user which cards you created.
 
-Questions that stop the current task, such as plan approval or the OK to deploy, are asked in the
-chat. If the answer cannot come now, move the card to `blocked` with the reason.
+Questions that stop the current task, such as plan approval or the OK to merge a `high` risk change,
+are asked in the chat. If the answer cannot come now, move the card to `blocked` with the reason.
 
 ## Limits
 

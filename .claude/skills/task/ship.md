@@ -28,8 +28,9 @@ branch is deleted. The details belong in the pull request. Add to the link only:
      details and, if the agent review did not pass, its verdict and open findings. Ask them to review,
      and whether to merge, which also deploys. Stop until they answer: they approve even a
      change that the agent passed. If they ask for changes, make them, push and repeat from step 4.
-6. Merge with `gh pr merge --merge`, then `git switch dev && git pull --ff-only`. Then delete the
-   merged branch:
+6. The merge also deploys. If the agent review left security details, send them in the chat first;
+   only `high` waits for an answer. Merge with `gh pr merge --merge`, then
+   `git switch dev && git pull --ff-only`. Then delete the merged branch:
    - `task/...`: the `post-merge` hook moves the card to `done` and deletes the branch. If it keeps
      the branch, fix the reason it gives and run `python3 .claude/task.py done`.
    - Any other, but never `dev` or `main`:
@@ -38,14 +39,23 @@ branch is deleted. The details belong in the pull request. Add to the link only:
 
    The merge starts the CI pipeline on `dev`: find the run with `gh run list --branch dev` and watch
    it with `gh run watch <id> --exit-status`. If it fails, tell the user and stop.
-7. Deploy without asking, whatever the change touches: the VPS runs `dev`, so pull it there and
-   restart, as in `CLAUDE.md` ("Deploy to VPS"), from step 3.
+7. Deploy without asking, whatever the change touches: the VPS runs `dev`. Deploy the commit whose
+   CI run just passed, so that a newer merge still in CI does not ship with it:
+   `uv run fab deploy-front --commit=<sha>`, with the sha from `gh run view <id> --json headSha`.
+   The first line it prints is the commit the VPS was on.
 8. Verify: `docker compose ps` on the VPS shows every service up and `api` healthy,
    <https://labhealth.pro/webapp/> answers 200, and the logs since the deploy show no new errors
    (`sh .claude/skills/fix/logs.sh 10m`).
+
+   If the deploy or a check fails, tell the user at once, then get the app back:
+   - The build failed: the old containers are still running. Run the checks above to confirm it.
+   - It failed later, and `git diff --name-only <old sha> <sha> -- alembic/versions` is empty:
+     `uv run fab deploy-front --commit=<old sha>`, then run the checks again.
+   - It failed later and that lists a migration: the older code cannot start on the newer database.
+     Leave the VPS as it is and ask the user how to go on.
 9. Add to the pull request anything that its description does not say yet about what you verified
-   and could not, leaving out log contents and security details, then send the link. What is left for the user to do gets a card, as in "When
-   something needs the user" in [SKILL.md](SKILL.md).
+   and could not, leaving out log contents and security details, then send the link. What is left
+   for the user to do gets a card, as in "When something needs the user" in [SKILL.md](SKILL.md).
 
 ## Rate the risk
 
