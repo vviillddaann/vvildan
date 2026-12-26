@@ -68,6 +68,30 @@ cd frontend && npm ci && npm run lint && npm run build
 - Keep `backups/airports.dump` and `backups/cities.dump` in the repository. They hold the
   initial database data: airport and city names.
 
+## Parallel sessions
+
+Each session that runs beside another works in its own git worktree, so that they do not change
+each other's files. Start one with **New session** and the worktree option in the desktop app, or
+`claude --worktree <name>` in a terminal, then run `/task` there as usual. Give parallel sessions
+tasks that touch different files.
+
+- Once per clone, run `git remote set-head origin dev`: new worktrees start from that branch.
+- `.worktreeinclude` lists the ignored files that Claude Code copies into a new worktree. A
+  worktree made with `git worktree add` gets none of them.
+- `uv run` installs the Python packages on first use; run `npm ci` in `frontend/` before using it.
+- The compose stack is one per project name, and without the setup below a worktree uses the main
+  checkout's stack and database. Before any `docker compose` command in a worktree, give it a name
+  and port of its own, and the test bot token, since `api` sends messages with it:
+
+  ```sh
+  [ -f .git ] && sed -i '/^\(BOT_TOKEN\|COMPOSE_PROJECT_NAME\|APP_PORT\)=/d' .env && { echo; echo COMPOSE_PROJECT_NAME=courier-<name>; echo APP_PORT=8081; grep '^BOT_TOKEN=' .env.test; } >>.env
+  ```
+
+  `.git` is a file only in a worktree, so the main checkout's `.env` stays as it is. Start the stack
+  with `docker compose up -d --build frontend`, without `bot`, since only one bot can poll a token.
+  Remove it with `COMPOSE_PROJECT_NAME=courier-<name> docker compose down -v`.
+- The VPS is shared. `fab deploy-dev` runs one deploy at a time on this machine.
+
 ## Tools
 
 ### `courier` MCP server
@@ -151,7 +175,8 @@ installed version and need `uv sync` first.
   workflow.
 - Merging a task branch into `dev` moves its card to `done`, adds the commits, dates and a GitHub
   link to it, and deletes the branch. This is a `post-merge` hook, enabled once per clone with
-  `uv run pre-commit install`. To run it by hand: `python3 .claude/task.py done`.
+  `uv run pre-commit install`. To run it by hand, as a git worktree has to
+  (`.claude/skills/task/ship.md`): `python3 .claude/task.py done`.
 - After merging any other branch into `dev`, delete it, here and on GitHub. `dev` and `main` stay.
 
 ## VPS

@@ -34,8 +34,9 @@ The input is `$ARGUMENTS`: a card title, part of one, or a description of the wo
    If you came here from the `fix` or `feature` skill and the `type` says otherwise, ask the user
    which to follow.
 6. Commit the work on the task branch, with messages that say what was done: they are copied to the
-   card. The card stays in `doing` until the branch is merged into `dev`; the `post-merge` git hook
-   then moves it to `done` and deletes the branch.
+   card. The card stays in `doing` until the branch is merged into `dev`; `task.py done` then moves
+   it to `done` and deletes the branch, run by the `post-merge` git hook or, in a git worktree, by
+   hand as in [ship.md](ship.md).
 
 ## Write a card
 

@@ -32,10 +32,15 @@ The details belong in the pull request. At any level, add only:
      security details and, if the agent review did not pass, its verdict and open findings. Ask them
      to review, and whether to merge, which also deploys. Stop until they answer: they approve even a
      change that the agent passed. If they ask for changes, make them, push and repeat from step 4.
-6. Merge with `gh pr merge --merge`, then `git switch dev && git pull --ff-only`. Then delete the
-   merged branch:
-   - `task/...`: the `post-merge` hook moves the card to `done` and deletes the branch. If it keeps
-     the branch, fix the reason it gives and run `python3 .claude/task.py done`.
+6. Merge with `gh pr merge --merge`, then update the checkout:
+   - Main checkout: `git switch dev && git pull --ff-only`.
+   - Git worktree, where `dev` cannot be checked out:
+     `git fetch origin && git switch --detach origin/dev`.
+
+   Then delete the merged branch:
+   - `task/...`: in the main checkout the `post-merge` hook moves the card to `done` and deletes
+     the branch. In a worktree, or if the hook keeps the branch, fix the reason it gives and run
+     `python3 .claude/task.py done`.
    - Any other, but never `dev` or `main`:
      `git fetch origin && git merge-base --is-ancestor origin/<branch> origin/dev && git branch -d <branch> && git push origin --delete <branch>`.
      If it stops because the branch has commits that are not in `dev`, tell the user.
@@ -56,7 +61,9 @@ The details belong in the pull request. At any level, add only:
    - It failed before `docker compose down` (connection, fetch or build): the old containers are
      still running. Run the checks above to confirm it.
    - It failed later, and `git diff --name-only <old sha> <sha> -- alembic/versions` is empty:
-     `uv run fab deploy-dev --commit=<old sha> --back`, then run the checks again.
+     `uv run fab deploy-dev --commit=<old sha> --back --replacing=<sha>`, then run the checks again.
+     If it is refused because the server is no longer on `<sha>`, another session has deployed since:
+     leave the VPS as it is and tell the user.
    - It failed later and that lists a migration: the older code cannot start on the newer database.
      Leave the VPS as it is and ask the user how to go on.
 
