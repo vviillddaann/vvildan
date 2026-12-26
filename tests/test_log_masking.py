@@ -191,7 +191,7 @@ def test_a_value_cannot_end_its_own_masking(read_logs, line):
     "record",
     [
         "api-1  | ERROR:    Exception in ASGI application",
-        'api-1  | INFO:     172.18.0.5:5000 - "GET /health" 500 error',
+        'api-1  | INFO:     "GET /health HTTP/1.1" 500 error',
         "api-1  | WARNING:  Invalid HTTP request received: error",
         "api-1  | ERROR:root:Could not notify",
         "api-1  | ERROR [alembic.util.messaging] failed",
