@@ -235,6 +235,10 @@ msgstr "Zatím žádné zprávy."
 msgid "No requests with this status."
 msgstr "Žádné žádosti s tímto stavem."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Přiložit lze jen fotky a videa"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "stránku"

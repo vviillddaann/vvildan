@@ -235,6 +235,10 @@ msgstr "Henüz mesaj yok."
 msgid "No requests with this status."
 msgstr "Bu durumdaki istek yok."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Yalnızca fotoğraf ve video eklenebilir"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Sayfa"

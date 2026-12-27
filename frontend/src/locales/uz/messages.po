@@ -235,6 +235,10 @@ msgstr "Hozircha xabarlar yo‘q."
 msgid "No requests with this status."
 msgstr "Bu holatga ega soʻrovlar yoʻq."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Faqat foto va video biriktirish mumkin"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Sahifa"

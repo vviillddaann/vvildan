@@ -235,6 +235,10 @@ msgstr "Încă nu există mesaje."
 msgid "No requests with this status."
 msgstr "Nu există solicitări cu acest statut."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Pot fi atașate doar fotografii și videoclipuri"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Pagina"

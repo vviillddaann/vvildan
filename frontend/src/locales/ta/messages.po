@@ -235,6 +235,10 @@ msgstr "இதுவரை செய்திகள் எதுவுமில�
 msgid "No requests with this status."
 msgstr "இந்த நிலையுடன் கோரிக்கைகள் இல்லை."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "படங்கள் மற்றும் வீடியோக்களை மட்டுமே இணைக்க முடியும்"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "பக்கம்"

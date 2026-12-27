@@ -235,6 +235,10 @@ msgstr "Сообщений пока нет."
 msgid "No requests with this status."
 msgstr "Нет запросов с таким статусом."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Прикрепить можно только фото и видео"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Страница"

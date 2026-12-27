@@ -21,6 +21,8 @@ from src.support import service, signatures
         (b"\x00\x00\x00\x18ftypisom", ("video/mp4", "mp4")),
         (b"\x1a\x45\xdf\xa3\x9fB\x82\x84webm", ("video/webm", "webm")),
         (b"\x1a\x45\xdf\xa3\x9fB\x82\x88matroska", ("video/x-matroska", "mkv")),
+        (b"\x00\x00\x00\x08wide", ("video/quicktime", "mov")),
+        (b"\x00\x00\x01\x00moov", ("video/quicktime", "mov")),
         (b"\x00\x00\x00\x18ftypM4A ", None),
         (b"RIFF\x00\x00\x00\x00WAVEfmt ", None),
         (b"MZ\x90\x00", None),

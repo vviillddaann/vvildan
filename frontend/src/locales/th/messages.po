@@ -235,6 +235,10 @@ msgstr "ยังไม่มีข้อความ"
 msgid "No requests with this status."
 msgstr "ไม่มีการร้องขอที่มีสถานะนี้"
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "แนบได้เฉพาะรูปภาพและวิดีโอ"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "หน้า"

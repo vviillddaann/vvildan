@@ -235,6 +235,10 @@ msgstr "एखन धरि कोनो संदेश नहि अछि।"
 msgid "No requests with this status."
 msgstr "एहि स्टेटसक संग कोनो आग्रह नहि।"
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "केवल फोटो आ वीडियो जोड़ल जा सकैत अछि"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "पृष्ठ"

@@ -235,6 +235,10 @@ msgstr "Chưa có tin nhắn nào."
 msgid "No requests with this status."
 msgstr "Không có yêu cầu nào có trạng thái này."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Chỉ có thể đính kèm ảnh và video"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Trang"

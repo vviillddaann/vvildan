@@ -235,6 +235,10 @@ msgstr "تر اوسه کوم پیغام نشته."
 msgid "No requests with this status."
 msgstr "د دې حالت سره هیڅ غوښتنه نشته."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "یوازې عکسونه او ویډیوګانې نښلول کېدای شي"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "پاڼه"

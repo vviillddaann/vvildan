@@ -235,6 +235,10 @@ msgstr "Nog geen berichten."
 msgid "No requests with this status."
 msgstr "Geen verzoeken met deze status."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Alleen foto’s en video’s kunnen worden bijgevoegd"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Pagina"

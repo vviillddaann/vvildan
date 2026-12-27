@@ -235,6 +235,10 @@ msgstr "ਹਾਲੇ ਕੋਈ ਸੁਨੇਹੇ ਨਹੀਂ ਹਨ।"
 msgid "No requests with this status."
 msgstr "ਇਸ ਸਥਿਤੀ ਨਾਲ ਕੋਈ ਬੇਨਤੀ ਨਹੀਂ।"
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "ਸਿਰਫ਼ ਫੋਟੋਆਂ ਅਤੇ ਵੀਡੀਓ ਨੱਥੀ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "ਪੰਨਾ"

@@ -36,7 +36,8 @@ function SupportForm({ onClose, t }) {
       if (openRef.current) onClose()
     } catch (error) {
       console.error('Failed to write to support:', error)
-      alert(error.response?.status === 413 ? t.attachLimit : t.failedToSendMessage)
+      const reasons = { 413: t.attachLimit, 415: t.onlyMedia }
+      alert(reasons[error.response?.status] || t.failedToSendMessage)
     } finally {
       setSending(false)
     }

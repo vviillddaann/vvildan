@@ -235,6 +235,10 @@ msgstr "Δεν υπάρχουν ακόμη μηνύματα."
 msgid "No requests with this status."
 msgstr "Δεν υπάρχουν αιτήματα με αυτήν την κατάσταση."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Μπορούν να επισυναφθούν μόνο φωτογραφίες και βίντεο"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Σελίδα"

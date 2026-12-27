@@ -235,6 +235,10 @@ msgstr "မက်ဆေ့ချ် မရှိသေးပါ။"
 msgid "No requests with this status."
 msgstr "ဤအခြေအနေအတွက် တောင်းဆိုချက်မရှိပါ။"
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "ဓာတ်ပုံနှင့် ဗီဒီယိုများကိုသာ ပူးတွဲနိုင်သည်"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "စာမျက်နှာ"

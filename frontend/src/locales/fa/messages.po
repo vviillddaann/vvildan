@@ -235,6 +235,10 @@ msgstr "هنوز پیامی وجود ندارد."
 msgid "No requests with this status."
 msgstr "هیچ درخواستی با این وضعیت وجود ندارد."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "فقط می‌توان عکس و ویدیو پیوست کرد"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "صفحه"

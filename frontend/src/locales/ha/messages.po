@@ -235,6 +235,10 @@ msgstr "Babu saƙonni tukuna."
 msgid "No requests with this status."
 msgstr "Babu buƙatun da wannan matsayi."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Hotuna da bidiyoyi kawai za a iya haɗawa"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Shafi"

@@ -235,6 +235,10 @@ msgstr "Még nincsenek üzenetek."
 msgid "No requests with this status."
 msgstr "Nincsenek ilyen állapotú kérések."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Csak fotók és videók csatolhatók"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "oldal"

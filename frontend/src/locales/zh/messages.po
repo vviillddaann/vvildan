@@ -235,6 +235,10 @@ msgstr "暂无消息。"
 msgid "No requests with this status."
 msgstr "没有此状态的请求。"
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "只能添加照片和视频"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "页面"

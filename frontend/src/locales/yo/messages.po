@@ -235,6 +235,10 @@ msgstr "Kò tíì sí ìfiránṣẹ́ kankan."
 msgid "No requests with this status."
 msgstr "Ko si awọn ibeere pẹlu ipo yii."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Àwọn fọ́tò àti fídíò nìkan ni a lè so mọ́ ọn"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Oju-iwe"

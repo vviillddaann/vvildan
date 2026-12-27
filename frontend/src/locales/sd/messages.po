@@ -235,6 +235,10 @@ msgstr "اڃا تائين ڪوبه پيغام ناهي."
 msgid "No requests with this status."
 msgstr "هن اسٽيٽس سان ڪا به درخواست ناهي."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "صرف فوٽو ۽ وڊيو ڳنڍي سگهجن ٿا"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "صفحو"

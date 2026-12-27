@@ -235,6 +235,10 @@ msgstr "Wala pang mga mensahe."
 msgid "No requests with this status."
 msgstr "Walang mga kahilingan na may ganitong katayuan."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Mga larawan at video lang ang maaaring i-attach"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Pahina"

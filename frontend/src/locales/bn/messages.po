@@ -235,6 +235,10 @@ msgstr "এখনও কোনো বার্তা নেই।"
 msgid "No requests with this status."
 msgstr "এই অবস্থার সাথে কোন অনুরোধ নেই."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "শুধু ছবি ও ভিডিও যুক্ত করা যাবে"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "পাতা"

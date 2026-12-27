@@ -235,6 +235,10 @@ msgstr "अभी तक कवनो संदेश नइखे।"
 msgid "No requests with this status."
 msgstr "एह स्टेटस वाला कवनो निहोरा ना."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "खाली फोटो आ वीडियो जोड़ल जा सकेला"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "पन्ना के बा"

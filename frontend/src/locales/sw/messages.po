@@ -235,6 +235,10 @@ msgstr "Bado hakuna ujumbe."
 msgid "No requests with this status."
 msgstr "Hakuna maombi yenye hali hii."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Picha na video pekee ndizo zinaweza kuambatishwa"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Ukurasa"

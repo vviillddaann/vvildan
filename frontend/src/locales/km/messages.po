@@ -235,6 +235,10 @@ msgstr "មិនទាន់មានសារទេ។"
 msgid "No requests with this status."
 msgstr "មិនមានសំណើជាមួយស្ថានភាពនេះទេ។"
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "អាចភ្ជាប់បានតែរូបថត និងវីដេអូប៉ុណ្ណោះ"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "ទំព័រ"

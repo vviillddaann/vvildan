@@ -235,6 +235,10 @@ msgstr "Aún no hay mensajes."
 msgid "No requests with this status."
 msgstr "No hay solicitudes con este estado."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Solo se pueden adjuntar fotos y vídeos"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Página"

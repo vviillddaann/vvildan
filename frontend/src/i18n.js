@@ -118,6 +118,7 @@ export const getMessages = (_) => ({
   attachLimit: _(msg`Up to 5 files, 50 MB in total`),
   supportSent: _(msg`Sent. Support will reply in the Telegram bot.`),
   rightsReserved: _(msg`Courier Bot. All rights reserved.`),
+  onlyMedia: _(msg`Only photos and videos can be attached`),
 })
 
 export { i18n }

@@ -235,6 +235,10 @@ msgstr "Weli wax farriimo ah ma jiraan."
 msgid "No requests with this status."
 msgstr "Ma jiro codsiyo leh heerkan"
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Kaliya sawirro iyo muuqaallo ayaa lagu lifaaqi karaa"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Bogga"

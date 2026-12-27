@@ -235,6 +235,10 @@ msgstr "Durung ana pesen."
 msgid "No requests with this status."
 msgstr "Ora ana panjaluk karo status iki."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Mung foto lan video sing bisa dilampirake"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "kaca"

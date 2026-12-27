@@ -235,6 +235,10 @@ msgstr "ഇതുവരെ സന്ദേശങ്ങളൊന്നുമി�
 msgid "No requests with this status."
 msgstr "ഈ സ്റ്റാറ്റസിനൊപ്പം അഭ്യർത്ഥനകളൊന്നുമില്ല."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "ഫോട്ടോകളും വീഡിയോകളും മാത്രമേ ചേർക്കാനാകൂ"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "പേജ്"

@@ -235,6 +235,10 @@ msgstr "ಇನ್ನೂ ಯಾವುದೇ ಸಂದೇಶಗಳಿಲ್ಲ."
 msgid "No requests with this status."
 msgstr "ಈ ಸ್ಥಿತಿಯೊಂದಿಗೆ ಯಾವುದೇ ವಿನಂತಿಗಳಿಲ್ಲ."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "ಫೋಟೋಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳನ್ನು ಮಾತ್ರ ಲಗತ್ತಿಸಬಹುದು"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "ಪುಟ"

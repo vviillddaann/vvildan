@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock
 import pytest
 
 from src import background
-from src.support import schemas, service
+from src.support import limits, schemas, service
 
 PHOTO_BYTES = b"\xff\xd8\xff photo bytes"
 PHOTO = ("files", ("photo.jpg", PHOTO_BYTES, "image/jpeg"))
@@ -77,6 +77,48 @@ async def test_attachments_over_the_total_limit_are_refused(auth_ac, monkeypatch
     response = await _send(auth_ac.client, files=[PHOTO, PHOTO])
 
     assert response.status_code == 413
+
+
+@pytest.mark.asyncio
+async def test_only_a_few_messages_can_be_on_their_way(auth_ac, monkeypatch) -> None:
+    telegram_answers = asyncio.Event()
+    monkeypatch.setattr(service, "deliver_support_message", lambda *args: telegram_answers.wait())
+    sent = await asyncio.gather(
+        *[_send(auth_ac.client) for _ in range(limits.MAX_PENDING_PER_USER)]
+    )
+
+    refused = await _send(auth_ac.client)
+    telegram_answers.set()
+    await asyncio.gather(*background._tasks)
+    later = await _send(auth_ac.client)
+
+    assert [response.status_code for response in sent] == [202, 202]
+    assert (refused.status_code, later.status_code) == (429, 202)
+    await asyncio.gather(*background._tasks)
+
+
+@pytest.mark.asyncio
+async def test_everyone_together_is_limited_too(auth_ac, monkeypatch) -> None:
+    monkeypatch.setattr(limits, "MAX_PENDING", 0)
+
+    response = await _send(auth_ac.client)
+
+    assert response.status_code == 429
+
+
+@pytest.mark.asyncio
+async def test_refused_files_do_not_count_as_pending(auth_ac, monkeypatch) -> None:
+    deliver = AsyncMock()
+    monkeypatch.setattr(service, "deliver_support_message", deliver)
+    program = ("files", ("a.jpg", b"MZ", "image/jpeg"))
+    attempts = range(limits.MAX_PENDING_PER_USER)
+    refused = [_send(auth_ac.client, files=[program]) for _ in attempts]
+    await asyncio.gather(*refused)
+
+    response = await _send(auth_ac.client)
+
+    assert response.status_code == 202
+    await asyncio.gather(*background._tasks)
 
 
 @pytest.mark.asyncio

@@ -235,6 +235,10 @@ msgstr "لا توجد رسائل بعد."
 msgid "No requests with this status."
 msgstr "لا توجد طلبات بهذه الحالة."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "يمكن إرفاق الصور ومقاطع الفيديو فقط"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "الصفحة"

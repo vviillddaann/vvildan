@@ -235,6 +235,10 @@ msgstr "Belum ada pesan."
 msgid "No requests with this status."
 msgstr "Tidak ada permintaan dengan status ini."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Hanya foto dan video yang dapat dilampirkan"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Halaman"

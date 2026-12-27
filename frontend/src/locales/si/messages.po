@@ -235,6 +235,10 @@ msgstr "තවම පණිවිඩ නොමැත."
 msgid "No requests with this status."
 msgstr "මෙම තත්ත්වය සමඟ ඉල්ලීම් නැත."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "ඇමිණිය හැක්කේ ඡායාරූප සහ වීඩියෝ පමණි"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "පිටුව"

@@ -5,7 +5,11 @@ from unittest.mock import AsyncMock
 
 import pytest
 import pytest_asyncio
-from aiogram.exceptions import TelegramBadRequest, TelegramRetryAfter
+from aiogram.exceptions import (
+    TelegramBadRequest,
+    TelegramNetworkError,
+    TelegramRetryAfter,
+)
 from sqlalchemy.exc import IntegrityError
 
 from bot import topics, translation, utils
@@ -186,3 +190,19 @@ async def test_new_topic_takes_any_name(database) -> None:
 
     assert len(bot.create_forum_topic.await_args.kwargs["name"]) <= 128
     assert "Name: &lt;&lt;" in bot.send_message.await_args.kwargs["text"]
+
+
+@pytest.mark.asyncio
+async def test_message_survives_a_failed_topic_header(database) -> None:
+    created = SimpleNamespace(message_thread_id=TOPIC_ID)
+    failure = TelegramNetworkError(method=None, message="timed out")
+    bot = SimpleNamespace(
+        create_forum_topic=AsyncMock(return_value=created),
+        send_message=AsyncMock(side_effect=failure),
+    )
+
+    topic_id = await topics.get_or_create_topic(
+        bot, 1, display_name="User", username=None, language_code=None
+    )
+
+    assert topic_id == TOPIC_ID

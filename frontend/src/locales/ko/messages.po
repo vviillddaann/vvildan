@@ -235,6 +235,10 @@ msgstr "아직 메시지가 없습니다."
 msgid "No requests with this status."
 msgstr "이 상태의 요청이 없습니다."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "사진과 동영상만 첨부할 수 있습니다"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "페이지"

@@ -235,6 +235,10 @@ msgstr "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ସନ୍ଦେଶ ନା
 msgid "No requests with this status."
 msgstr "ଏହି ସ୍ଥିତି ସହିତ କ No ଣସି ଅନୁରୋଧ ନାହିଁ |"
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "କେବଳ ଫଟୋ ଏବଂ ଭିଡିଓ ସଂଲଗ୍ନ କରାଯାଇପାରିବ"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "ପୃଷ୍ଠା"

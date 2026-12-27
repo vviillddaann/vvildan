@@ -25,6 +25,8 @@ BRANDS = (
     (b"qt  ", "video/quicktime", "mov"),
 )
 AUDIO_BRANDS = (b"M4A ", b"M4B ")
+# Older QuickTime videos have no `ftyp` and open with one of these instead.
+QUICKTIME_ATOMS = (b"moov", b"wide", b"mdat")
 # Where the brand or the RIFF format sits, and how far to look for the name WebM.
 NAME_SLICE = slice(8, 12)  # noqa: WPS432
 MATROSKA_HEADER = slice(64)  # noqa: WPS432
@@ -51,6 +53,15 @@ def _matroska_type(start: bytes) -> FileType:
     return "video/x-matroska", "mkv"
 
 
+def _box_type(file_bytes: bytes) -> FileType | None:
+    """MP4, QuickTime and HEIC files are made of boxes, each with its name after its length."""
+    if file_bytes[4:8] == b"ftyp":
+        return _brand_type(file_bytes[NAME_SLICE])
+    if file_bytes[4:8] in QUICKTIME_ATOMS:
+        return "video/quicktime", "mov"
+    return None
+
+
 def detect(file_bytes: bytes) -> FileType | None:
     """Return the content type and file suffix, or None for anything else."""
     for prefix, content_type, suffix in PREFIXES:
@@ -58,8 +69,6 @@ def detect(file_bytes: bytes) -> FileType | None:
             return content_type, suffix
     if file_bytes.startswith(MATROSKA_PREFIX):
         return _matroska_type(file_bytes[MATROSKA_HEADER])
-    if file_bytes[4:8] == b"ftyp":
-        return _brand_type(file_bytes[NAME_SLICE])
     if file_bytes.startswith(b"RIFF"):
         return _named(RIFF_FORMATS, file_bytes[NAME_SLICE])
-    return None
+    return _box_type(file_bytes)

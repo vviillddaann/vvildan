@@ -235,6 +235,10 @@ msgstr "ఇంకా సందేశాలు లేవు."
 msgid "No requests with this status."
 msgstr "ఈ స్థితితో అభ్యర్థనలు లేవు."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "ఫోటోలు మరియు వీడియోలు మాత్రమే జత చేయవచ్చు"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "పేజీ"
