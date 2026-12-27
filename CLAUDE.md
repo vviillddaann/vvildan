@@ -215,6 +215,7 @@ installed version and need `uv sync` first.
 - The project on the VPS is located at `/home/bikmetle/vvildan`
 - Logs hold users' data. Read production logs only with `sh .claude/skills/fix/logs.sh`, which masks
   it: not with `docker compose logs` or from the files on the VPS.
+- `/logs` reports the state of each service and the recent errors, changing nothing.
 
 ## Deploy to VPS
 

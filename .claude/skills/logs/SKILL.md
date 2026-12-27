@@ -1,0 +1,62 @@
+---
+name: logs
+description: Check production without changing it. Reports the state of each service on the VPS and the recent errors in its logs, with users' data masked. Use when the user asks how production is doing, whether it is up, or what its logs say. To repair a problem use the fix skill.
+argument-hint: "[period, e.g. 2h or 7d] [regex]"
+---
+
+# Check production
+
+The input is `$ARGUMENTS`: an optional period (`30m`, `2h`, `7d`; `24h` if none is given) and an
+optional regex for other lines to show.
+
+Only look: no restart, deploy or other change on the VPS. Run the commands from the repository root.
+
+## 1. State of each service
+
+```sh
+ssh hostkey 'cd /home/bikmetle/vvildan && git log -1 --format="deployed: %h %s" && docker compose ps -a'
+curl -sS -m 10 -o /dev/null -w 'web app: %{http_code}\n' https://labhealth.pro/webapp/
+```
+
+`db`, `api`, `bot` and `frontend` must each be listed and `Up`, `db` and `api` also `healthy`, and
+the web app must answer 200. A service that is missing, `Exited`, `Restarting` or `unhealthy` is
+down. One that has been `Up` for much less time than since it was `CREATED` has restarted.
+
+A deploy updates the checkout before it builds, then takes the services down for a moment. If
+services are missing or were only just created, check again in a few minutes before reporting
+a fault: another session may be deploying.
+
+## 2. Recent errors
+
+```sh
+sh .claude/skills/fix/logs.sh 24h
+```
+
+It takes the period and the regex as arguments and prints the errors and warnings of the VPS Nginx
+and of every service. Read logs only through it: it masks users' data and secrets.
+
+- A section shows its last 150 lines. If it is that long, lines may be missing: use a shorter period.
+- If the script fails, report that the logs could not be read, which is not the same as no errors.
+
+## Logs from before the last deploy
+
+A deploy removes the containers and their Docker logs, so those of `api`, `bot`, `frontend` and `db`
+start at the last deploy. Only the Nginx logs, which show requests and their status, go back further:
+
+```sh
+sh .claude/skills/fix/logs.sh 7d '/api/requests[^"]*" 4[0-9][0-9] '
+```
+
+The regex adds matching lines to the errors, within the same 150 lines, so keep it narrow and run it
+besides the plain run of step 2, not instead of it. It is applied after masking, so search for a
+path, a status or a message, not for a name or an ID.
+
+## 3. Report
+
+- The deployed commit, then one line for each service and the web app.
+- The errors, grouped by cause, with how often and when last, or "no errors since <period>". Say
+  what each section covers when it is less than the period asked for.
+- What needs attention. Offer the `fix` skill for a fault.
+
+Masking cannot catch every name or free text: describe errors in your own words and keep log lines
+out of commits, pull requests and cards.
