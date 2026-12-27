@@ -20,7 +20,8 @@ if ! docker compose ps --status running --services | grep -qx db; then
     exit 1
 fi
 
-DATABASE_NAME=$(docker compose exec -T db sh -c 'printf "%s" "$POSTGRES_DB"')
+# `exec -T` reads stdin, which would swallow a piped answer to the prompt below.
+DATABASE_NAME=$(docker compose exec -T db sh -c 'printf "%s" "$POSTGRES_DB"' </dev/null)
 
 printf "Restore %s into database '%s'? Existing objects will be replaced. [y/N] " \
     "$BACKUP_PATH" "$DATABASE_NAME"
