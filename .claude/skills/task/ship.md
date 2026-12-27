@@ -62,14 +62,18 @@ The details belong in the pull request. At any level, add only:
 7. Deploy without asking, whatever the change touches: the VPS runs `dev`. Deploy the commit whose
    CI run just passed, so that a newer merge still in CI does not ship with it:
    `uv run fab deploy-dev --commit=<sha>`, with the sha from `gh run view <id> --json headSha`.
-   The first line it prints is the commit the VPS was on. "Refused: the server has a newer commit"
-   means that a later merge is already deployed, with this change in it: go on to step 8.
+   The first line it prints is the commit to go back to: the last one that came up on the VPS.
+   "Refused: the server has a newer commit" means that a later merge is already deployed, with this
+   change in it: go on to step 8. A refused deploy prints no commit to go back to, so if a check
+   then fails, leave the VPS as it is and tell the user.
 8. Verify: `docker compose ps` on the VPS shows every service up and `api` healthy,
    <https://labhealth.pro/webapp/> answers 200, and the logs since the deploy show no new errors
    (`sh .claude/skills/fix/logs.sh 10m`).
 
    If the deploy or a check fails, tell the user at once and read the logs
    (`sh .claude/skills/fix/logs.sh 10m`) before anything removes the containers. Then:
+   - The connection dropped: the VPS may still be deploying. Wait for it to finish with
+     `ssh hostkey 'flock /home/bikmetle/vvildan/.git/deploy.lock true'`, then run the checks above.
    - It failed before `docker compose down` (connection, fetch or build): the old containers are
      still running. Run the checks above to confirm it.
    - It failed later, and `git diff --name-only <old sha> <sha> -- alembic/versions` is empty:

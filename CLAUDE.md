@@ -92,7 +92,7 @@ tasks that touch different files.
   with `docker compose up -d --build frontend`, without `bot`, since only one bot can poll a token.
   Remove it with `COMPOSE_PROJECT_NAME=courier-<name> docker compose down -v`.
   `scripts/ui_stack.sh` needs none of this: it names its own stack and takes a free port.
-- The VPS is shared. `fab deploy-dev` runs one deploy at a time on this machine.
+- The VPS is shared. `fab deploy-dev` runs one deploy at a time, from any machine.
 
 ## Tools
 
@@ -227,7 +227,8 @@ asking. Do the same when asked to "deploy". In this order:
 2. Wait for CI on `dev` to pass after the merge.
 3. Deploy with the fabfile (from the repo root, locally): `uv run fab deploy-dev --commit=<sha>`,
    the commit whose CI passed. Without `--commit` it takes the tip of `dev`.
-   - It SSHes to the VPS, prints the commit it was on, runs `git fetch && git reset --hard <sha>` in `/home/bikmetle/vvildan`, builds the images, then `docker compose down` and `docker compose up -d`, and prunes images. A failed build leaves the old containers running. A commit older than the deployed one is refused unless `--back` is given.
+   - It SSHes to the VPS and runs one script in `/home/bikmetle/vvildan`, under a lock there, so that deploys wait for each other: `git fetch && git reset --hard <sha>`, build the images, `docker compose down`, `docker compose up -d`, prune images. A failed build leaves the old containers running. A commit older than the deployed one is refused unless `--back` is given.
+   - It prints the commit to go back to: the last one whose `up` succeeded, recorded on the VPS in `.git/deployed`. The checkout can be ahead of it after a failed or interrupted deploy.
    - Deploy through the fabfile; work by hand on the VPS only if the fabfile fails.
 4. Check on the VPS (`ssh hostkey`) that `docker compose ps` shows every service up, read the logs
    with `sh .claude/skills/fix/logs.sh 10m`, and report the result.
