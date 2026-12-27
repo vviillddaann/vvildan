@@ -35,6 +35,10 @@ msgstr "Πόλη άφιξης"
 msgid "Arrival country"
 msgstr "Χώρα άφιξης"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "Επισύναψη φωτογραφιών ή βίντεο"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Πίσω"
@@ -151,6 +155,10 @@ msgstr "Η φόρμα υποβλήθηκε!"
 msgid "From date"
 msgstr "Από ημερομηνία"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Βοήθεια"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "Θα πάρω αποσκευές"
@@ -263,6 +271,10 @@ msgstr "Απορρίφθηκε"
 msgid "Remove"
 msgstr "Αφαίρεση"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "Αναφορά σφάλματος"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Ζητήστε σελιδοποίηση"
@@ -282,6 +294,10 @@ msgstr "Αποστολέας"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "Αποστολή..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Στάλθηκε. Η υποστήριξη θα απαντήσει στο bot του Telegram."
 
 #: src/i18n.js:87
 msgid "Status"
@@ -306,6 +322,10 @@ msgstr "Έως ημερομηνία (προαιρετικό)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Μη αναγνωσμένα μηνύματα"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Έως 5 αρχεία, 50 MB συνολικά"
 
 #: src/i18n.js:82
 msgid "Updating..."

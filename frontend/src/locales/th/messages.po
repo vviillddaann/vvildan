@@ -35,6 +35,10 @@ msgstr "เมืองที่มาถึง"
 msgid "Arrival country"
 msgstr "ประเทศที่มาถึง"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "แนบรูปภาพหรือวิดีโอ"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "ย้อนกลับ"
@@ -151,6 +155,10 @@ msgstr "ส่งแบบฟอร์มแล้ว!"
 msgid "From date"
 msgstr "จากวันที่"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "ช่วยเหลือ"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "ฉันจะรับสัมภาระ"
@@ -263,6 +271,10 @@ msgstr "ปฏิเสธแล้ว"
 msgid "Remove"
 msgstr "ลบ"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "แจ้งข้อผิดพลาด"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "ขอแบ่งหน้า"
@@ -282,6 +294,10 @@ msgstr "ผู้ส่ง"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "กำลังส่ง..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "ส่งแล้ว ฝ่ายสนับสนุนจะตอบกลับในบอท Telegram"
 
 #: src/i18n.js:87
 msgid "Status"
@@ -306,6 +322,10 @@ msgstr "ถึงวันที่ (ไม่บังคับ)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "ข้อความที่ยังไม่ได้อ่าน"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "สูงสุด 5 ไฟล์ รวมไม่เกิน 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

@@ -5,6 +5,7 @@ import { useLingui } from '@lingui/react/macro'
 import 'react-datepicker/dist/react-datepicker.css'
 import api from './api'
 import TelegramLogin from './TelegramLogin'
+import Support from './Support'
 import { getMessages, locale } from './i18n'
 import './App.css'
 
@@ -844,7 +845,7 @@ function App() {
 
   return (
     <div className="page-shell">
-      <main className="app-container">
+      <main className="app-container with-footer">
       <div className="role-selector page-navigation">
         <button type="button" onClick={() => setActivePage('new')} className={`role-button ${activePage === 'new' ? 'active' : ''}`}>{t.newRequest}</button>
         <button type="button" onClick={() => setActivePage('requests')} className={`role-button ${activePage === 'requests' ? 'active' : ''}`}>{t.myRequests}</button>
@@ -915,6 +916,8 @@ function App() {
       ) : (
         <DialogsList dialogs={dialogs} loading={dialogsLoading} error={dialogsError} onSelect={openDialog} t={t} language={language} />
       )}
+      {/* An open conversation fills the screen, down to its reply field. */}
+      {!(activePage === 'messages' && selectedDialog) && <Support page={activePage} t={t} />}
       </main>
       <RequestDetails request={selectedRequest} hideCreated={selectedRequestFromMatches} onClose={() => setSelectedRequest(null)} onStatusChange={selectedRequestFromMatches ? undefined : updateSelectedRequestStatus} statusUpdating={requestStatusUpdating} t={t} language={language} />
       {composingMatch && <MessageComposer match={composingMatch} sending={messageSending} onClose={() => setComposingMatch(null)} onSend={sendFromMatch} t={t} />}

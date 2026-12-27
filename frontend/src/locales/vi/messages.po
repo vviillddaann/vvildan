@@ -35,6 +35,10 @@ msgstr "Thành phố đến"
 msgid "Arrival country"
 msgstr "Nước đến"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "Đính kèm ảnh hoặc video"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Quay lại"
@@ -151,6 +155,10 @@ msgstr "Đã gửi biểu mẫu!"
 msgid "From date"
 msgstr "Từ ngày"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Trợ giúp"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "Tôi sẽ mang hành lý"
@@ -263,6 +271,10 @@ msgstr "Đã từ chối"
 msgid "Remove"
 msgstr "Xóa"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "Báo lỗi"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Yêu cầu phân trang"
@@ -282,6 +294,10 @@ msgstr "Người gửi"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "Đang gửi..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Đã gửi. Bộ phận hỗ trợ sẽ trả lời trong bot Telegram."
 
 #: src/i18n.js:87
 msgid "Status"
@@ -306,6 +322,10 @@ msgstr "Đến ngày (không bắt buộc)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Tin nhắn chưa đọc"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Tối đa 5 tệp, tổng cộng 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

@@ -17,13 +17,12 @@ from bot.media import (
     media_is_within_duration_limit,
     transcribe_and_translate_media,
 )
+from bot.topics import get_or_create_topic, send_plain_text
 from bot.translation import needs_translation, translate_topic_text
 from bot.translations import get_welcome_message
 from bot.utils import (
-    create_customer_tg_topic,
     get_customer_topic_by_customer_chat_id,
     get_customer_topic_by_topic_id,
-    get_topic_id_by_customer_chat_id,
     update_customer_topic_language,
 )
 from src.config import Settings, get_settings
@@ -31,29 +30,8 @@ from src.database import User, async_session_maker, get_or_create
 
 cfg: Settings = get_settings()
 form_router = Router()
-TELEGRAM_TEXT_LIMIT = 4096
 # Keep download, synchronous model calls, translation history, and delivery ordered.
 _message_translation_lock = asyncio.Lock()
-
-
-async def send_plain_text(
-    bot: Bot,
-    chat_id: int,
-    text: str,
-    *,
-    message_thread_id: int | None = None,
-) -> None:
-    for start in range(0, len(text), TELEGRAM_TEXT_LIMIT):
-        chunk = text[start : start + TELEGRAM_TEXT_LIMIT]
-        if message_thread_id is None:
-            await bot.send_message(chat_id=chat_id, text=chunk, parse_mode=None)
-        else:
-            await bot.send_message(
-                chat_id=chat_id,
-                message_thread_id=message_thread_id,
-                text=chunk,
-                parse_mode=None,
-            )
 
 
 @form_router.message(CommandStart(), F.chat.type == ChatType.PRIVATE)
@@ -93,40 +71,14 @@ async def command_id(message: Message) -> None:
 
 
 async def get_or_create_customer_topic(message: Message, bot: Bot) -> int:
-    customer_id = message.chat.id
-
-    topic_id = await get_topic_id_by_customer_chat_id(customer_id)
-    if topic_id:
-        return topic_id
-
     user = message.from_user
-    display_name = user.full_name if user else str(customer_id)
-    language_code = user.language_code if user else None
-
-    topic = await bot.create_forum_topic(
-        chat_id=cfg.SUPPORT_GROUP_ID,
-        name=f"{display_name} — {customer_id}",
+    return await get_or_create_topic(
+        bot,
+        message.chat.id,
+        display_name=user.full_name if user else str(message.chat.id),
+        username=user.username if user else None,
+        language_code=user.language_code if user else None,
     )
-
-    topic_id = topic.message_thread_id
-
-    await create_customer_tg_topic(customer_id, topic_id, language_code)
-
-    username = f"@{user.username}" if user and user.username else "none"
-    language = language_code or "unknown"
-    await bot.send_message(
-        chat_id=cfg.SUPPORT_GROUP_ID,
-        message_thread_id=topic_id,
-        text=(
-            f"<b>New support request</b>\n"
-            f"Name: {display_name}\n"
-            f"Telegram ID: <code>{customer_id}</code>\n"
-            f"Username: {username}\n"
-            f"Language: {language}"
-        ),
-    )
-
-    return topic_id
 
 
 @form_router.message(F.chat.type == ChatType.PRIVATE)

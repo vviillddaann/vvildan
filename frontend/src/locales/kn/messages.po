@@ -35,6 +35,10 @@ msgstr "ಆಗಮನ ನಗರ"
 msgid "Arrival country"
 msgstr "ಆಗಮನದ ದೇಶ"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "ಫೋಟೋಗಳು ಅಥವಾ ವೀಡಿಯೊಗಳನ್ನು ಲಗತ್ತಿಸಿ"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "ಹಿಂದೆ"
@@ -151,6 +155,10 @@ msgstr "ಫಾರ್ಮ್ ಸಲ್ಲಿಸಲಾಗಿದೆ!"
 msgid "From date"
 msgstr "ದಿನಾಂಕದಿಂದ"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "ಸಹಾಯ"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "ನಾನು ಸಾಮಾನು ತೆಗೆದುಕೊಂಡು ಹೋಗುತ್ತೇನೆ"
@@ -263,6 +271,10 @@ msgstr "ತಿರಸ್ಕರಿಸಲಾಗಿದೆ"
 msgid "Remove"
 msgstr "ತೆಗೆದುಹಾಕಿ"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "ದೋಷವನ್ನು ವರದಿ ಮಾಡಿ"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "ಪುಟ ವಿನ್ಯಾಸವನ್ನು ವಿನಂತಿಸಿ"
@@ -282,6 +294,10 @@ msgstr "ಕಳುಹಿಸುವವರು"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "ಕಳುಹಿಸಲಾಗಿದೆ. ಬೆಂಬಲ ತಂಡವು Telegram ಬಾಟ್‌ನಲ್ಲಿ ಉತ್ತರಿಸುತ್ತದೆ."
 
 #: src/i18n.js:87
 msgid "Status"
@@ -306,6 +322,10 @@ msgstr "ಕೊನೆಯ ದಿನಾಂಕ (ಐಚ್ಛಿಕ)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "ಓದದ ಸಂದೇಶಗಳು"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "ಗರಿಷ್ಠ 5 ಫೈಲ್‌ಗಳು, ಒಟ್ಟು 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

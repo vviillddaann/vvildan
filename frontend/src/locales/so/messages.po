@@ -35,6 +35,10 @@ msgstr "Magaalada imaatinka"
 msgid "Arrival country"
 msgstr "Dalka iman"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "Ku lifaaq sawirro ama muuqaallo"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Dib u noqo"
@@ -151,6 +155,10 @@ msgstr "Foomka waa la gudbiyay!"
 msgid "From date"
 msgstr "Laga bilaabo taariikhda"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Caawimaad"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "Waxaan qaadi doonaa boorso"
@@ -263,6 +271,10 @@ msgstr "La diiday"
 msgid "Remove"
 msgstr "Ka saar"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "Soo sheeg khalad"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Codso bogga"
@@ -282,6 +294,10 @@ msgstr "Soodiraha"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "Waa la dirayaa..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Waa la diray. Kooxda taageeradu waxay ka jawaabi doonaan bot-ka Telegram."
 
 #: src/i18n.js:87
 msgid "Status"
@@ -306,6 +322,10 @@ msgstr "Taariikhda dhammaadka (ikhtiyaari)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Farriimaha aan la akhriyin"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Ilaa 5 fayl, wadar ahaan 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

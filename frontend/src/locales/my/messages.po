@@ -35,6 +35,10 @@ msgstr "ရောက်ရောက်ချင်းမြို့"
 msgid "Arrival country"
 msgstr "ဆိုက်ရောက်ဗီဇာ"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "ဓာတ်ပုံ သို့မဟုတ် ဗီဒီယို ပူးတွဲရန်"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "နောက်သို့"
@@ -151,6 +155,10 @@ msgstr "ဖောင်တင်ပြီးပါပြီ။"
 msgid "From date"
 msgstr "ရက်စွဲမှ"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "အကူအညီ"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "ခရီးဆောင်အိတ် ယူသွားမည်"
@@ -263,6 +271,10 @@ msgstr "ပယ်ချပြီး"
 msgid "Remove"
 msgstr "ဖယ်ရှားရန်"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "အမှားကို အကြောင်းကြားရန်"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "အမည်စာရင်းတောင်းဆိုပါ။"
@@ -282,6 +294,10 @@ msgstr "ပေးပို့သူ"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "ပို့နေသည်..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "ပို့ပြီးပါပြီ။ အကူအညီအဖွဲ့က Telegram bot တွင် ပြန်ကြားပါမည်။"
 
 #: src/i18n.js:87
 msgid "Status"
@@ -306,6 +322,10 @@ msgstr "နောက်ဆုံးရက် (ရွေးချယ်နို�
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "မဖတ်ရသေးသော မက်ဆေ့ချ်များ"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "ဖိုင် 5 ခုအထိ၊ စုစုပေါင်း 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

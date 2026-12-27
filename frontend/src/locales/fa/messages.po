@@ -35,6 +35,10 @@ msgstr "شهر ورود"
 msgid "Arrival country"
 msgstr "کشور ورود"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "پیوست کردن عکس یا ویدیو"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "بازگشت"
@@ -151,6 +155,10 @@ msgstr "فرم ارسال شد!"
 msgid "From date"
 msgstr "از تاریخ"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "راهنما"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "بار حمل می‌کنم"
@@ -263,6 +271,10 @@ msgstr "ردشده"
 msgid "Remove"
 msgstr "حذف"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "گزارش خطا"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "درخواست صفحه بندی"
@@ -282,6 +294,10 @@ msgstr "فرستنده"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "در حال ارسال..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "ارسال شد. پشتیبانی در ربات Telegram پاسخ می‌دهد."
 
 #: src/i18n.js:87
 msgid "Status"
@@ -306,6 +322,10 @@ msgstr "تا تاریخ (اختیاری)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "پیام‌های خوانده‌نشده"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "حداکثر ۵ فایل، در مجموع ۵۰ مگابایت"
 
 #: src/i18n.js:82
 msgid "Updating..."

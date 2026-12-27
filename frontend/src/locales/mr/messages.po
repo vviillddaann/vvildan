@@ -35,6 +35,10 @@ msgstr "आगमन शहर"
 msgid "Arrival country"
 msgstr "आगमन देश"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "फोटो किंवा व्हिडिओ जोडा"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "मागे"
@@ -151,6 +155,10 @@ msgstr "फॉर्म सबमिट केला!"
 msgid "From date"
 msgstr "तारखेपासून"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "मदत"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "मी सामान घेऊन जाईन"
@@ -263,6 +271,10 @@ msgstr "नाकारले"
 msgid "Remove"
 msgstr "काढून टाका"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "त्रुटी कळवा"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "पृष्ठांकनाची विनंती करा"
@@ -282,6 +294,10 @@ msgstr "पाठवणारा"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "पाठवत आहे..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "पाठवले. सपोर्ट टीम Telegram बॉटमध्ये उत्तर देईल."
 
 #: src/i18n.js:87
 msgid "Status"
@@ -306,6 +322,10 @@ msgstr "अंतिम तारीख (पर्यायी)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "न वाचलेले संदेश"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "जास्तीत जास्त 5 फाइल, एकूण 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

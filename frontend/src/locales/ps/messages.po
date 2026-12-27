@@ -35,6 +35,10 @@ msgstr "ښار ته رسیدل"
 msgid "Arrival country"
 msgstr "هیواد ته رسیدل"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "عکسونه یا ویډیوګانې ونښلوئ"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "شاته"
@@ -151,6 +155,10 @@ msgstr "فورمه وسپارل شوه!"
 msgid "From date"
 msgstr "له نیټې څخه"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "مرسته"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "زه به سامان یوسم"
@@ -263,6 +271,10 @@ msgstr "رد شوی"
 msgid "Remove"
 msgstr "لرې کول"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "د تېروتنې راپور ورکړئ"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "د صفحې غوښتنه وکړئ"
@@ -282,6 +294,10 @@ msgstr "لیږونکی"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "لېږل کېږي..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "ولېږل شو. ملاتړ ټیم به په Telegram بوټ کې ځواب درکړي."
 
 #: src/i18n.js:87
 msgid "Status"
@@ -306,6 +322,10 @@ msgstr "تر نېټې (اختیاري)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "نالوستل شوي پیغامونه"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "تر ۵ فایلونو پورې، ټول ۵۰ MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

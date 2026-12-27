@@ -10,6 +10,7 @@ from src.matches import matches_router
 from src.messages import messages_router
 from src.requests import requests_router
 from src.search import search_router
+from src.support.routers import support_router
 
 app = FastAPI()
 app.add_middleware(
@@ -31,6 +32,7 @@ app.include_router(requests_router)
 app.include_router(matches_router)
 app.include_router(messages_router)
 app.include_router(search_router)
+app.include_router(support_router)
 setup_admin(app)
 
 

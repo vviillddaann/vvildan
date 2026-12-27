@@ -35,6 +35,10 @@ msgstr "Kelish shahri"
 msgid "Arrival country"
 msgstr "Kelgan mamlakat"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "Foto yoki video biriktirish"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Orqaga"
@@ -151,6 +155,10 @@ msgstr "Shakl topshirildi!"
 msgid "From date"
 msgstr "Sanadan boshlab"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Yordam"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "Bagaj olib ketaman"
@@ -263,6 +271,10 @@ msgstr "Rad etildi"
 msgid "Remove"
 msgstr "Olib tashlash"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "Xato haqida xabar berish"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Sahifani so'rash"
@@ -282,6 +294,10 @@ msgstr "Yuboruvchi"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "Yuborilmoqda..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Yuborildi. Qo‘llab-quvvatlash xizmati Telegram botida javob beradi."
 
 #: src/i18n.js:87
 msgid "Status"
@@ -306,6 +322,10 @@ msgstr "Tugash sanasi (ixtiyoriy)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "O‘qilmagan xabarlar"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "5 tagacha fayl, jami 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

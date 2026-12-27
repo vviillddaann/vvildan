@@ -35,6 +35,10 @@ msgstr "Varış şehri"
 msgid "Arrival country"
 msgstr "Varış ülkesi"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "Fotoğraf veya video ekle"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Geri"
@@ -151,6 +155,10 @@ msgstr "Form gönderildi!"
 msgid "From date"
 msgstr "Tarihten itibaren"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Yardım"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "Bagaj alacağım"
@@ -263,6 +271,10 @@ msgstr "Reddedildi"
 msgid "Remove"
 msgstr "Kaldır"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "Hata bildir"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Sayfalandırma isteği"
@@ -282,6 +294,10 @@ msgstr "Gönderen"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "Gönderiliyor..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Gönderildi. Destek ekibi Telegram botunda yanıt verecek."
 
 #: src/i18n.js:87
 msgid "Status"
@@ -306,6 +322,10 @@ msgstr "Bitiş tarihi (isteğe bağlı)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Okunmamış mesajlar"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "En fazla 5 dosya, toplam 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

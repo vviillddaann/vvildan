@@ -22,6 +22,7 @@ dependencies = [
     "itsdangerous>=2.2.0",
     "openai>=1.66.0",
     "httpx>=0.28.1,<0.29.0",
+    "python-multipart>=0.0.32",
 ]
 
 [build-system]

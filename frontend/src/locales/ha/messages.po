@@ -35,6 +35,10 @@ msgstr "Garin isowa"
 msgid "Arrival country"
 msgstr "Ƙasar isowa"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "Haɗa hotuna ko bidiyoyi"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Baya"
@@ -151,6 +155,10 @@ msgstr "An ƙaddamar da fom!"
 msgid "From date"
 msgstr "Daga kwanan wata"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Taimako"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "Zan ɗauki kaya"
@@ -263,6 +271,10 @@ msgstr "An ƙi"
 msgid "Remove"
 msgstr "Cire"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "Ba da rahoton kuskure"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Neman shafi"
@@ -282,6 +294,10 @@ msgstr "Mai aikawa"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "Ana aikawa..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "An aika. Tawagar tallafi za ta ba da amsa a bot ɗin Telegram."
 
 #: src/i18n.js:87
 msgid "Status"
@@ -306,6 +322,10 @@ msgstr "Zuwa kwanan wata (na zaɓi)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Saƙonnin da ba a karanta ba"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Har fayiloli 5, jimilla 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

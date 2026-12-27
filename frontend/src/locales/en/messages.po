@@ -37,6 +37,10 @@ msgstr "Arrival city"
 msgid "Arrival country"
 msgstr "Arrival country"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "Attach photos or videos"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Back"
@@ -153,6 +157,10 @@ msgstr "Form submitted!"
 msgid "From date"
 msgstr "From date"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Help"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "I will take luggage"
@@ -265,6 +273,10 @@ msgstr "Rejected"
 msgid "Remove"
 msgstr "Remove"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "Report error"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Request pagination"
@@ -284,6 +296,10 @@ msgstr "Sender"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "Sending..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Sent. Support will reply in the Telegram bot."
 
 #: src/i18n.js:87
 msgid "Status"
@@ -308,6 +324,10 @@ msgstr "To date (optional)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Unread messages"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Up to 5 files, 50 MB in total"
 
 #: src/i18n.js:82
 msgid "Updating..."

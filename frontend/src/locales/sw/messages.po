@@ -35,6 +35,10 @@ msgstr "Mji wa kuwasili"
 msgid "Arrival country"
 msgstr "Nchi ya kuwasili"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "Ambatisha picha au video"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Rudi"
@@ -151,6 +155,10 @@ msgstr "Fomu imewasilishwa!"
 msgid "From date"
 msgstr "Kuanzia tarehe"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Msaada"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "Nitabeba mizigo"
@@ -263,6 +271,10 @@ msgstr "Imekataliwa"
 msgid "Remove"
 msgstr "Ondoa"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "Ripoti hitilafu"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Omba pagination"
@@ -282,6 +294,10 @@ msgstr "Mtumaji"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "Inatuma..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Imetumwa. Timu ya usaidizi itajibu kwenye boti ya Telegram."
 
 #: src/i18n.js:87
 msgid "Status"
@@ -306,6 +322,10 @@ msgstr "Hadi tarehe (si lazima)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Ujumbe ambao haujasomwa"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Hadi faili 5, jumla ya MB 50"
 
 #: src/i18n.js:82
 msgid "Updating..."

@@ -35,6 +35,10 @@ msgstr "Aankomst stad"
 msgid "Arrival country"
 msgstr "Land van aankomst"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "Foto’s of video’s bijvoegen"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Terug"
@@ -151,6 +155,10 @@ msgstr "Formulier ingediend!"
 msgid "From date"
 msgstr "Vanaf datum"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Help"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "Ik neem bagage mee"
@@ -263,6 +271,10 @@ msgstr "Afgewezen"
 msgid "Remove"
 msgstr "Verwijderen"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "Fout melden"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Vraag paginering aan"
@@ -282,6 +294,10 @@ msgstr "Afzender"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "Verzenden..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Verzonden. Support antwoordt in de Telegram-bot."
 
 #: src/i18n.js:87
 msgid "Status"
@@ -306,6 +322,10 @@ msgstr "Einddatum (optioneel)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Ongelezen berichten"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Maximaal 5 bestanden, in totaal 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

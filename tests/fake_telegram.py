@@ -1,6 +1,8 @@
 """A stand-in for Telegram's Bot API, and the bot pointed at it."""
 
 import asyncio
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from functools import partial
 from itertools import count
 from unittest.mock import AsyncMock
@@ -8,7 +10,7 @@ from unittest.mock import AsyncMock
 from aiogram import Bot, Dispatcher
 from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.client.telegram import TelegramAPIServer
-from aiohttp import web
+from aiohttp import test_utils, web
 
 from bot import main as bot_main
 from src.config import get_settings
@@ -79,7 +81,8 @@ class FakeTelegram:
             return _ok(dict(_BOT_USER))
         if method == "getFile":
             return _ok(dict(_VOICE_FILE))
-        form = dict(await request.post())
+        fields = await request.post()
+        form = {key: _read_upload(fields[key]) for key in fields}
         self._calls.put_nowait((method, form))
         if method == "createForumTopic":
             return _ok({"message_thread_id": TOPIC_ID, "name": form["name"], "icon_color": 1})
@@ -106,6 +109,22 @@ def start_bot(monkeypatch, api_url: str) -> tuple[Dispatcher, asyncio.Task]:
     # A router can be attached once; this is undone after the test.
     monkeypatch.setattr(bot_main.form_router, "_parent_router", None)
     return dispatcher, asyncio.create_task(bot_main.main())
+
+
+def _read_upload(field):
+    """Uploaded files are closed with the request, so their bytes are read now."""
+    if isinstance(field, web.FileField):
+        return field.filename, field.file.read()
+    return field
+
+
+@asynccontextmanager
+async def serve() -> AsyncIterator[tuple]:
+    """Serve a stand-in, with a replacement for `Bot` that talks to it."""
+    fake = FakeTelegram()
+    async with test_utils.TestServer(fake.app()) as server:
+        api = TelegramAPIServer.from_base(str(server.make_url("")))
+        yield fake, partial(Bot, session=AiohttpSession(api=api))
 
 
 def _ok(payload) -> web.Response:

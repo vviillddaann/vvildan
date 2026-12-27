@@ -35,6 +35,10 @@ msgstr "ទីក្រុងមកដល់"
 msgid "Arrival country"
 msgstr "ប្រទេសមកដល់"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "ភ្ជាប់រូបថត ឬវីដេអូ"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "ត្រឡប់ក្រោយ"
@@ -151,6 +155,10 @@ msgstr "ទម្រង់​បាន​ដាក់​ជូន​ហើយ!"
 msgid "From date"
 msgstr "ពីកាលបរិច្ឆេទ"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "ជំនួយ"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "ខ្ញុំនឹងយកអីវ៉ាន់"
@@ -263,6 +271,10 @@ msgstr "បានបដិសេធ"
 msgid "Remove"
 msgstr "លុបចេញ"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "រាយការណ៍បញ្ហា"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "ស្នើសុំ​ការ​ដាក់​ទំព័រ"
@@ -282,6 +294,10 @@ msgstr "អ្នកផ្ញើ"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "កំពុងផ្ញើ..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "បានផ្ញើ។ ផ្នែកគាំទ្រនឹងឆ្លើយតបនៅក្នុង Telegram bot។"
 
 #: src/i18n.js:87
 msgid "Status"
@@ -306,6 +322,10 @@ msgstr "ដល់កាលបរិច្ឆេទ (ស្រេចចិត្�
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "សារមិនទាន់អាន"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "រហូតដល់ 5 ឯកសារ សរុប 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

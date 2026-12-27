@@ -35,6 +35,10 @@ msgstr "আগমন শহর"
 msgid "Arrival country"
 msgstr "আগমনের দেশ"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "ছবি বা ভিডিও যুক্ত করুন"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "পেছনে"
@@ -151,6 +155,10 @@ msgstr "ফর্ম জমা!"
 msgid "From date"
 msgstr "তারিখ থেকে"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "সাহায্য"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "আমি লাগেজ নিয়ে যাব"
@@ -263,6 +271,10 @@ msgstr "প্রত্যাখ্যাত"
 msgid "Remove"
 msgstr "সরান"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "ত্রুটি জানান"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "পেজিনেশনের জন্য অনুরোধ করুন"
@@ -282,6 +294,10 @@ msgstr "প্রেরক"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "পাঠানো হচ্ছে..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "পাঠানো হয়েছে। সাপোর্ট টিম Telegram বটে উত্তর দেবে।"
 
 #: src/i18n.js:87
 msgid "Status"
@@ -306,6 +322,10 @@ msgstr "শেষ তারিখ (ঐচ্ছিক)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "অপঠিত বার্তা"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "সর্বোচ্চ ৫টি ফাইল, মোট ৫০ MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

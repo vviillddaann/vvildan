@@ -35,6 +35,10 @@ msgstr "రాక నగరం"
 msgid "Arrival country"
 msgstr "రాక దేశం"
 
+#: src/i18n.js:118
+msgid "Attach photos or videos"
+msgstr "ఫోటోలు లేదా వీడియోలను జత చేయండి"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "వెనుకకు"
@@ -151,6 +155,10 @@ msgstr "ఫారమ్ సమర్పించబడింది!"
 msgid "From date"
 msgstr "తేదీ నుండి"
 
+#: src/i18n.js:116
+msgid "Help"
+msgstr "సహాయం"
+
 #: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "నేను సామాను తీసుకెళ్తాను"
@@ -263,6 +271,10 @@ msgstr "తిరస్కరించబడింది"
 msgid "Remove"
 msgstr "తొలగించు"
 
+#: src/i18n.js:117
+msgid "Report error"
+msgstr "లోపాన్ని నివేదించండి"
+
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "పేజీని అభ్యర్థించండి"
@@ -282,6 +294,10 @@ msgstr "పంపినవారు"
 #: src/i18n.js:109
 msgid "Sending..."
 msgstr "పంపుతోంది..."
+
+#: src/i18n.js:120
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "పంపబడింది. సపోర్ట్ బృందం Telegram బాట్‌లో సమాధానం ఇస్తుంది."
 
 #: src/i18n.js:87
 msgid "Status"
@@ -306,6 +322,10 @@ msgstr "చివరి తేదీ (ఐచ్ఛికం)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "చదవని సందేశాలు"
+
+#: src/i18n.js:119
+msgid "Up to 5 files, 50 MB in total"
+msgstr "గరిష్ఠంగా 5 ఫైళ్లు, మొత్తం 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

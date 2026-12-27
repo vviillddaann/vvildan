@@ -9,7 +9,7 @@ from pydantic import SecretStr
 from sqlalchemy import select
 
 import bot.main as bot_main
-import bot.translation as translation
+from bot import topics, translation
 from bot.utils import create_customer_tg_topic, update_customer_topic_language
 from src.database import CustomerTgTopic, User, async_session_maker
 
@@ -57,12 +57,12 @@ async def test_start_saves_telegram_user_language(factory) -> None:
 @pytest.mark.asyncio
 async def test_new_customer_topic_uses_telegram_user_language(monkeypatch) -> None:
     monkeypatch.setattr(
-        bot_main,
+        topics,
         "get_topic_id_by_customer_chat_id",
         AsyncMock(return_value=None),
     )
     create_topic_record = AsyncMock(return_value=456)
-    monkeypatch.setattr(bot_main, "create_customer_tg_topic", create_topic_record)
+    monkeypatch.setattr(topics, "create_customer_tg_topic", create_topic_record)
 
     message = SimpleNamespace(
         chat=SimpleNamespace(id=123),
