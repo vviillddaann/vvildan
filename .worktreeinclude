@@ -1,3 +1,3 @@
 # Ignored files that Claude Code copies into a new git worktree.
-# Not frontend/.env: only `npm run dev` reads it, and the image build leaves it out.
+# Not frontend/.env: it is for running the web app outside Docker; the image build leaves it out.
 /.env
