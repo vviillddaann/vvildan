@@ -92,7 +92,7 @@ show() {
     # Masked before filtering, which could drop the line that a later one is masked by.
     printf '%s\n' "$3" |
         mask |
-        { grep -iE -A"$2" -e "error|exception|traceback|warning|critical|fatal|\" 5[0-9][0-9] $extra" ||
+        { grep -iE -A"$2" -e "error|exception|traceback|warning|critical|fatal|panic|\[(warn|crit|alert|emerg)\]|\" 5[0-9][0-9] $extra" ||
             echo "No matching lines since $since."; } |
         tail -n 150
 }

@@ -22,6 +22,10 @@ curl -sS -m 10 -o /dev/null -w 'web app: %{http_code}\n' https://labhealth.pro/w
 the web app must answer 200. A service that is missing, `Exited`, `Restarting` or `unhealthy` is
 down. One that has been `Up` for much less time than since it was `CREATED` has restarted.
 
+A deploy updates the checkout before it builds, then takes the services down for a moment. If
+services are missing or were only just created, check again in a few minutes before reporting
+a fault: another session may be deploying.
+
 ## 2. Recent errors
 
 ```sh
@@ -40,11 +44,12 @@ A deploy removes the containers and their Docker logs, so those of `api`, `bot`,
 start at the last deploy. Only the Nginx logs, which show requests and their status, go back further:
 
 ```sh
-sh .claude/skills/fix/logs.sh 7d '/api/requests'
+sh .claude/skills/fix/logs.sh 7d '/api/requests[^"]*" 4[0-9][0-9] '
 ```
 
-The regex adds matching lines to the errors. It is applied after masking, so search for a path, a
-status or a message, not for a name or an ID.
+The regex adds matching lines to the errors, within the same 150 lines, so keep it narrow and run it
+besides the plain run of step 2, not instead of it. It is applied after masking, so search for a
+path, a status or a message, not for a name or an ID.
 
 ## 3. Report
 

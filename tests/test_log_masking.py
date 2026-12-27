@@ -54,6 +54,20 @@ def read_logs(tmp_path):
 
 
 @pytest.mark.parametrize(
+    "line",
+    [
+        "2026/01/01 00:00:00 [warn] 1#1: an upstream response is buffered",
+        "2026/01/01 00:00:00 [crit] 1#1: open() failed",
+        "2026/01/01 00:00:00 [alert] 1#1: worker process exited",
+        "2026/01/01 00:00:00 [emerg] 1#1: bind() failed",
+        "2026-01-01 00:00:00.000 UTC [1] PANIC:  could not write to file",
+    ],
+)
+def test_a_severe_line_is_shown(read_logs, line):
+    assert line in read_logs(f"{line}\n")
+
+
+@pytest.mark.parametrize(
     ("line", "private"),
     [
         ("DETAIL:  Failing row contains (7, Jane Madeup, null).", "Jane Madeup"),
