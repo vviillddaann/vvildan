@@ -27,7 +27,7 @@ if [ -z "$back" ] && [ "$(git rev-parse "$target")" != "$previous" ] &&
     refuse "the server has a newer commit than $target"
 fi
 
-cat .git/deployed  # printed first: the commit to go back to
+echo "Go back to: $(cat .git/deployed)"
 git reset --hard "$target"
 # A failed build stops here, with the old containers running, and puts the checkout back.
 docker compose build || { git reset --hard "$previous"; exit 1; }

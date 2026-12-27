@@ -62,25 +62,33 @@ The details belong in the pull request. At any level, add only:
 7. Deploy without asking, whatever the change touches: the VPS runs `dev`. Deploy the commit whose
    CI run just passed, so that a newer merge still in CI does not ship with it:
    `uv run fab deploy-dev --commit=<sha>`, with the sha from `gh run view <id> --json headSha`.
-   The first line it prints is the commit to go back to: the last one that came up on the VPS.
-   "Refused: the server has a newer commit" means that a later merge is already deployed, with this
-   change in it: go on to step 8. A refused deploy prints no commit to go back to, so if a check
-   then fails, leave the VPS as it is and tell the user.
+   It prints `Go back to: <old sha>`, the last commit that came up on the VPS.
+
+   "Refused: the server has a newer commit" means that the VPS checkout is ahead of `<sha>`. Read
+   what came up there with `ssh hostkey 'cat /home/bikmetle/vvildan/.git/deployed'`. If that commit
+   has this one in it (`git fetch origin && git merge-base --is-ancestor <sha> <deployed sha>`), a
+   later merge is deployed: go on to step 8. If it does not, the later commit never came up. A
+   refused deploy names no commit to go back to, so then, or if a check fails, leave the VPS as it is
+   and tell the user.
 8. Verify: `docker compose ps` on the VPS shows every service up and `api` healthy,
    <https://labhealth.pro/webapp/> answers 200, and the logs since the deploy show no new errors
    (`sh .claude/skills/fix/logs.sh 10m`).
 
    If the deploy or a check fails, tell the user at once and read the logs
    (`sh .claude/skills/fix/logs.sh 10m`) before anything removes the containers. Then:
-   - The connection dropped: the VPS may still be deploying. Wait for it to finish with
-     `ssh hostkey 'flock /home/bikmetle/vvildan/.git/deploy.lock true'`, then run the checks above.
+   - The connection dropped: the VPS may still be deploying, or may have stopped in the build with
+     the old containers running, which pass the checks. Wait for it, then read what came up:
+     `ssh hostkey 'cd /home/bikmetle/vvildan && flock .git/deploy.lock cat .git/deployed'`. Only if it
+     is `<sha>` did the deploy finish: run the checks above. If it is not and the old containers still
+     run, deploy again; if they do not, it failed later.
    - It failed before `docker compose down` (connection, fetch or build): the old containers are
      still running. Run the checks above to confirm it.
-   - It failed later, and `git diff --name-only <old sha> <sha> -- alembic/versions` is empty:
+   - It failed later, and `git log --full-history --oneline <old sha>..<sha> -- alembic/versions` is
+     empty:
      `uv run fab deploy-dev --commit=<old sha> --back --replacing=<sha>`, then run the checks again.
      If it is refused because the server is no longer on `<sha>`, another session has deployed since:
      leave the VPS as it is and tell the user.
-   - It failed later and that lists a migration: the older code cannot start on the newer database.
+   - It failed later and that lists a commit: the older code may not start on the newer database.
      Leave the VPS as it is and ask the user how to go on.
 
    `dev` still holds the commit that failed: fix or revert it there before anything else is deployed.

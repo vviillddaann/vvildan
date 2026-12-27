@@ -228,8 +228,8 @@ asking. Do the same when asked to "deploy". In this order:
 3. Deploy with the fabfile (from the repo root, locally): `uv run fab deploy-dev --commit=<sha>`,
    the commit whose CI passed. Without `--commit` it takes the tip of `dev`.
    - It SSHes to the VPS and runs one script in `/home/bikmetle/vvildan`, under a lock there, so that deploys wait for each other: `git fetch && git reset --hard <sha>`, build the images, `docker compose down`, `docker compose up -d`, prune images. A failed build leaves the old containers running. A commit older than the deployed one is refused unless `--back` is given.
-   - It prints the commit to go back to: the last one whose `up` succeeded, recorded on the VPS in `.git/deployed`. The checkout can be ahead of it after a failed or interrupted deploy.
-   - Deploy through the fabfile; work by hand on the VPS only if the fabfile fails.
+   - It prints `Go back to: <sha>`: the last commit whose `up` succeeded, recorded on the VPS in `.git/deployed`. The checkout can be ahead of it after a failed or interrupted deploy.
+   - Deploy through the fabfile; work by hand on the VPS only if the fabfile fails. Once a deploy by hand is up, record it there: `git rev-parse HEAD >.git/deployed`.
 4. Check on the VPS (`ssh hostkey`) that `docker compose ps` shows every service up, read the logs
    with `sh .claude/skills/fix/logs.sh 10m`, and report the result.
    If the deploy or a check fails, follow step 8 of `ship.md`.

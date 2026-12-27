@@ -2,6 +2,7 @@
 
 import fcntl
 import os
+import re
 import subprocess
 import time
 from types import SimpleNamespace
@@ -10,11 +11,11 @@ import pytest
 
 from fabfile import APP_PATH, deploy_dev
 
-# Like `docker compose`, it reports on stderr. A build waits for the file named in $HOLD.
+# Like `docker compose`, it reports on stderr. `down` waits for the file named in $HOLD.
 STUB = """#!/bin/sh
 echo "$2" >> "{log}"
 echo "docker $*" >&2
-if [ "$2" = build ] && [ -n "$HOLD" ]; then
+if [ "$2" = down ] && [ -n "$HOLD" ]; then
     while [ ! -e "$HOLD" ]; do sleep 0.05; done
 fi
 [ "$2" != "$FAILING" ]
@@ -108,8 +109,9 @@ def recorded(server):
 
 
 def printed(server):
-    """The first line a deploy printed: the commit to go back to."""
-    return (server.output[0].splitlines() or [""])[0]
+    """The commit that a deploy named to go back to."""
+    found = re.search(r"^Go back to: (\S+)$", server.output[0], re.MULTILINE)
+    return found.group(1) if found else ""
 
 
 @pytest.fixture
@@ -126,7 +128,7 @@ def test_deploys_the_tip_of_dev_by_default(server):
     assert server.docker()[:3] == ["build", "down", "up"]
 
 
-def test_prints_first_the_commit_to_go_back_to(server):
+def test_names_the_commit_to_go_back_to(server):
     server.commit("new")
 
     server.deploy()
@@ -182,11 +184,11 @@ def test_a_failed_build_leaves_the_old_app_and_checkout(server):
     assert recorded(server) == server.old
 
 
-def test_a_lost_connection_does_not_stop_the_restart(server):
+def test_a_connection_lost_during_the_restart_does_not_stop_it(server):
     tip = server.commit("new")
     release = server.root / "release"
     process = start_deploy(server, HOLD=str(release))
-    while "build" not in server.docker():
+    while "down" not in server.docker():
         assert process.poll() is None
         time.sleep(0.05)
 
