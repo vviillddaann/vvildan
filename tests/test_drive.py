@@ -13,7 +13,8 @@ class FakeDrive:
     """Answer the Google requests, keeping the files of the backup folder in memory."""
 
     def __init__(self, names: tuple[str, ...] = (), fail_uploads: bool = False) -> None:
-        self.files = {f"id-{name}": name for name in names}
+        # Keyed by id: like Drive, the folder can hold several files with one name.
+        self.files = {f"id-{index}": name for index, name in enumerate(names)}
         self.uploaded: dict[str, bytes] = {}
         self.fail_uploads = fail_uploads
 
@@ -87,3 +88,12 @@ async def test_failed_upload_deletes_nothing(backup_dir) -> None:
         await sync(drive, backup_dir)
 
     assert sorted(drive.files.values()) == list(old)
+
+
+@pytest.mark.asyncio
+async def test_leaves_one_copy_per_date(backup_dir) -> None:
+    days = (1, 3, 3, 4, 5, 6, 6, 6, 7)
+    drive = FakeDrive(tuple(f"2000-01-0{day}.dump.age" for day in days))
+
+    assert await sync(drive, backup_dir) == []
+    assert sorted(drive.files.values()) == [f"2000-01-0{day}.dump.age" for day in range(3, 8)]

@@ -122,6 +122,8 @@ async def sync_to_drive(
                 params={
                     "q": f"'{folder_id}' in parents and trashed = false",
                     "fields": "files(id,name)",
+                    # Of two files with one name, the newer upload is the one kept.
+                    "orderBy": "createdTime desc",
                     "pageSize": 1000,
                 },
             )
@@ -138,8 +140,12 @@ async def sync_to_drive(
                 await upload(client, encrypted, name, folder_id)
 
         # Delete only after the uploads succeeded. Deleting skips the trash, which uses quota.
+        kept: set[str] = set()
         for old in remote:
-            if old["name"] not in newest:
+            # Drive allows several files with one name, so only one of each is kept.
+            if old["name"] in newest - kept:
+                kept.add(old["name"])
+            else:
                 check(await client.delete(f"{FILES_URL}/{old['id']}"))
 
     return uploaded
