@@ -253,6 +253,7 @@ async def test_translation_continues_from_the_last_response(database, monkeypatc
     assert [request.get("previous_response_id") for request in requests] == [None, "resp_1", None]
     assert requests[1]["instructions"] == translation.TRANSLATION_INSTRUCTIONS
     assert requests[1]["input"].endswith("Второе")
+    assert requests[1]["truncation"] == "auto"
     assert requests[1]["model"] == translation.get_settings().OPENAI_TRANSLATION_MODEL
     assert await _last_response_id() == "resp_3"
 

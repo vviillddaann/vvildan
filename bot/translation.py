@@ -60,6 +60,8 @@ def translate_text(
         ),
         # Reasoning would only slow a translation down.
         reasoning={"effort": "none"},
+        # A chain that outgrows the model drops its oldest turns instead of failing.
+        truncation="auto",
     )
     try:
         response = create_response(previous_response_id=previous_response_id)
