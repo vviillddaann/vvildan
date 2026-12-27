@@ -36,6 +36,7 @@ Defined in `compose.yaml`:
 uv run --env-file .env.test pytest           # backend tests (in-memory SQLite)
 uv run pre-commit run --files <changed files>  # black, ruff, wemake (flake8), whitespace
 docker compose up -d --build                 # full stack at http://localhost:8080
+sh scripts/ui_stack.sh up                    # stack for browser checks, without the bot
 uv run alembic revision --autogenerate -m "message"  # new migration (needs running DB)
 cd frontend && npm run lint && npm run build
 cd frontend && npm run i18n:extract          # after adding UI strings
@@ -90,6 +91,7 @@ tasks that touch different files.
   `.git` is a file only in a worktree, so the main checkout's `.env` stays as it is. Start the stack
   with `docker compose up -d --build frontend`, without `bot`, since only one bot can poll a token.
   Remove it with `COMPOSE_PROJECT_NAME=courier-<name> docker compose down -v`.
+  `scripts/ui_stack.sh` needs none of this: it names its own stack and takes a free port.
 - The VPS is shared. `fab deploy-dev` runs one deploy at a time on this machine.
 
 ## Tools
@@ -117,6 +119,32 @@ Limits:
 - Card text can be read only in `doing`.
 - Cards reach `done` through the git hook described below.
 - Notes are private and the repository is public: keep their details out of code and commits.
+
+### `playwright` MCP server
+
+A headless browser (`.mcp.json`, needs Google Chrome). After changing what users see in the web
+app, look at it there before finishing; use it too to reproduce a UI bug.
+
+1. `sh scripts/ui_stack.sh up` builds a stack from this checkout and prints its address. It has its
+   own database with city names and a dev user, no bot and no way to reach Telegram or OpenAI. Run
+   it again after a change.
+2. `browser_navigate` to the address. It opens on the login screen, where two console errors are
+   expected (Telegram login is blocked and not configured). Sign in with `browser_evaluate`, then
+   navigate to the address again.
+
+   ```js
+   async () => {
+     const response = await fetch('/api/auth/dev-login', { method: 'POST' })
+     localStorage.setItem('access_token', (await response.json()).access_token)
+   }
+   ```
+
+3. Check a phone width, as in the Mini App (`browser_resize` to 390×844), and a desktop one.
+   `browser_take_screenshot` without `filename` saves to `.playwright-mcp/`, which git ignores.
+4. `sh scripts/ui_stack.sh down` when done.
+
+Open only this local stack, never production. The server blocks requests to other sites, but that is
+a guard against mistakes, not a security boundary: it does not cover redirects.
 
 ### `google-drive` MCP server
 
