@@ -15,8 +15,10 @@ from tests import fake_telegram
 
 GROUP_ID = fake_telegram.cfg.SUPPORT_GROUP_ID
 TOPIC_ID = fake_telegram.TOPIC_ID
-PHOTO = ("files", ("photo.jpg", b"photo bytes", "image/jpeg"))
-VIDEO = ("files", ("clip.mp4", b"video bytes", "video/mp4"))
+PHOTO_BYTES = b"\xff\xd8\xff photo bytes"
+VIDEO_BYTES = b"\x00\x00\x00\x18ftypmp42 video bytes"
+PHOTO = ("files", ("holiday.jpg", PHOTO_BYTES, "image/jpeg"))
+VIDEO = ("files", ("clip.mp4", VIDEO_BYTES, "video/mp4"))
 
 
 @pytest_asyncio.fixture
@@ -89,9 +91,9 @@ async def test_photos_and_videos_follow_the_text(auth_ac, telegram) -> None:
     assert response.status_code == 202
     await _sent_to_support(telegram)
     photo = await _sent_to_support(telegram, "sendPhoto")
-    assert ("photo.jpg", b"photo bytes") in photo.values()
+    assert ("photo-1.jpg", PHOTO_BYTES) in photo.values()
     video = await _sent_to_support(telegram, "sendVideo")
-    assert ("clip.mp4", b"video bytes") in video.values()
+    assert ("video-2.mp4", VIDEO_BYTES) in video.values()
 
 
 @pytest.mark.asyncio

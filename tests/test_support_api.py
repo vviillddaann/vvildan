@@ -6,7 +6,8 @@ import pytest
 from src import background
 from src.support import schemas, service
 
-PHOTO = ("files", ("photo.jpg", b"photo bytes", "image/jpeg"))
+PHOTO_BYTES = b"\xff\xd8\xff photo bytes"
+PHOTO = ("files", ("photo.jpg", PHOTO_BYTES, "image/jpeg"))
 
 
 async def _send(client, body: str = "Hi", files=()):
@@ -55,7 +56,7 @@ async def test_unacceptable_message_is_refused(
     [
         # As long as the text field allows: there a line break counts once.
         ("\r\n".join("x" for _ in range(1000)), []),
-        ("Hi", [("files", ("IMG.HEIC", b"x", "application/octet-stream"))]),
+        ("Hi", [("files", ("IMG.HEIC", b"\x00\x00\x00\x18ftypheic", "application/octet-stream"))]),
     ],
 )
 async def test_message_the_app_allows_is_accepted(auth_ac, monkeypatch, body, files) -> None:
@@ -71,7 +72,7 @@ async def test_message_the_app_allows_is_accepted(auth_ac, monkeypatch, body, fi
 
 @pytest.mark.asyncio
 async def test_attachments_over_the_total_limit_are_refused(auth_ac, monkeypatch) -> None:
-    monkeypatch.setattr(schemas, "MAX_ATTACHMENTS_BYTES", len(b"photo bytes") * 2 - 1)
+    monkeypatch.setattr(schemas, "MAX_ATTACHMENTS_BYTES", len(PHOTO_BYTES) * 2 - 1)
 
     response = await _send(auth_ac.client, files=[PHOTO, PHOTO])
 
