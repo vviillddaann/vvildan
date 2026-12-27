@@ -35,7 +35,7 @@ msgstr "Πόλη άφιξης"
 msgid "Arrival country"
 msgstr "Χώρα άφιξης"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Attach photos or videos"
 msgstr "Επισύναψη φωτογραφιών ή βίντεο"
 
@@ -106,6 +106,10 @@ msgstr "Χώρα ή πόλη"
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "Μεταφορέας"
+
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Με επιφύλαξη παντός δικαιώματος."
 
 #: src/i18n.js:86
 msgid "Created"
@@ -271,10 +275,6 @@ msgstr "Απορρίφθηκε"
 msgid "Remove"
 msgstr "Αφαίρεση"
 
-#: src/i18n.js:117
-msgid "Report error"
-msgstr "Αναφορά σφάλματος"
-
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Ζητήστε σελιδοποίηση"
@@ -295,7 +295,7 @@ msgstr "Αποστολέας"
 msgid "Sending..."
 msgstr "Αποστολή..."
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Στάλθηκε. Η υποστήριξη θα απαντήσει στο bot του Telegram."
 
@@ -323,7 +323,7 @@ msgstr "Έως ημερομηνία (προαιρετικό)"
 msgid "Unread messages"
 msgstr "Μη αναγνωσμένα μηνύματα"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Έως 5 αρχεία, 50 MB συνολικά"
 

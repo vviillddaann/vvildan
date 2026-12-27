@@ -35,7 +35,7 @@ msgstr "ښار ته رسیدل"
 msgid "Arrival country"
 msgstr "هیواد ته رسیدل"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Attach photos or videos"
 msgstr "عکسونه یا ویډیوګانې ونښلوئ"
 
@@ -106,6 +106,10 @@ msgstr "هېواد یا ښار"
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "کوریر"
+
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. ټول حقونه خوندي دي."
 
 #: src/i18n.js:86
 msgid "Created"
@@ -271,10 +275,6 @@ msgstr "رد شوی"
 msgid "Remove"
 msgstr "لرې کول"
 
-#: src/i18n.js:117
-msgid "Report error"
-msgstr "د تېروتنې راپور ورکړئ"
-
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "د صفحې غوښتنه وکړئ"
@@ -295,7 +295,7 @@ msgstr "لیږونکی"
 msgid "Sending..."
 msgstr "لېږل کېږي..."
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "ولېږل شو. ملاتړ ټیم به په Telegram بوټ کې ځواب درکړي."
 
@@ -323,7 +323,7 @@ msgstr "تر نېټې (اختیاري)"
 msgid "Unread messages"
 msgstr "نالوستل شوي پیغامونه"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Up to 5 files, 50 MB in total"
 msgstr "تر ۵ فایلونو پورې، ټول ۵۰ MB"
 

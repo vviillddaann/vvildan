@@ -35,7 +35,7 @@ msgstr "வருகை நகரம்"
 msgid "Arrival country"
 msgstr "வருகை நாடு"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Attach photos or videos"
 msgstr "படங்கள் அல்லது வீடியோக்களை இணை"
 
@@ -106,6 +106,10 @@ msgstr "நாடு அல்லது நகரம்"
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "கூரியர்"
+
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
 
 #: src/i18n.js:86
 msgid "Created"
@@ -271,10 +275,6 @@ msgstr "நிராகரிக்கப்பட்டது"
 msgid "Remove"
 msgstr "அகற்று"
 
-#: src/i18n.js:117
-msgid "Report error"
-msgstr "பிழையைப் புகாரளி"
-
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "பேஜினேஷனைக் கோருங்கள்"
@@ -295,7 +295,7 @@ msgstr "அனுப்புபவர்"
 msgid "Sending..."
 msgstr "அனுப்புகிறது..."
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "அனுப்பப்பட்டது. ஆதரவுக் குழு Telegram போட்டில் பதிலளிக்கும்."
 
@@ -323,7 +323,7 @@ msgstr "முடிவு தேதி (விருப்பத்தேர்
 msgid "Unread messages"
 msgstr "படிக்காத செய்திகள்"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Up to 5 files, 50 MB in total"
 msgstr "அதிகபட்சம் 5 கோப்புகள், மொத்தம் 50 MB"
 

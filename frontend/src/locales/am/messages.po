@@ -35,7 +35,7 @@ msgstr "መድረሻ ከተማ"
 msgid "Arrival country"
 msgstr "መድረሻ ሀገር"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Attach photos or videos"
 msgstr "ፎቶዎች ወይም ቪዲዮዎች አያይዝ"
 
@@ -106,6 +106,10 @@ msgstr "አገር ወይም ከተማ"
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "መልእክተኛ"
+
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. መብቱ በሕግ የተጠበቀ ነው።"
 
 #: src/i18n.js:86
 msgid "Created"
@@ -271,10 +275,6 @@ msgstr "ውድቅ ተደርጓል"
 msgid "Remove"
 msgstr "አስወግድ"
 
-#: src/i18n.js:117
-msgid "Report error"
-msgstr "ስህተት ሪፖርት አድርግ"
-
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "የገጽ ገጽን ጠይቅ"
@@ -295,7 +295,7 @@ msgstr "ላኪ"
 msgid "Sending..."
 msgstr "በመላክ ላይ..."
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "ተልኳል። የድጋፍ ቡድኑ በTelegram ቦቱ ይመልሳል።"
 
@@ -323,7 +323,7 @@ msgstr "እስከ ቀን (አማራጭ)"
 msgid "Unread messages"
 msgstr "ያልተነበቡ መልዕክቶች"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Up to 5 files, 50 MB in total"
 msgstr "እስከ 5 ፋይሎች፣ በጠቅላላ 50 MB"
 

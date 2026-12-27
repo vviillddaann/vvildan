@@ -35,7 +35,7 @@ msgstr "Kutha rawuh"
 msgid "Arrival country"
 msgstr "Negara rawuh"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Attach photos or videos"
 msgstr "Lampirake foto utawa video"
 
@@ -106,6 +106,10 @@ msgstr "Negara utawa kutha"
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "Kurir"
+
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Kabeh hak dilindhungi."
 
 #: src/i18n.js:86
 msgid "Created"
@@ -271,10 +275,6 @@ msgstr "Ditolak"
 msgid "Remove"
 msgstr "Busak"
 
-#: src/i18n.js:117
-msgid "Report error"
-msgstr "Laporake kesalahan"
-
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Njaluk pagination"
@@ -295,7 +295,7 @@ msgstr "Pangirim"
 msgid "Sending..."
 msgstr "Lagi ngirim..."
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Wis dikirim. Tim dhukungan bakal mbales ing bot Telegram."
 
@@ -323,7 +323,7 @@ msgstr "Nganti tanggal (opsional)"
 msgid "Unread messages"
 msgstr "Pesen durung diwaca"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Paling akeh 5 berkas, gunggunge 50 MB"
 

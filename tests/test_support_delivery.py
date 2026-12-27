@@ -53,7 +53,7 @@ async def test_help_request_opens_a_topic_and_is_translated(auth_ac, telegram, m
 
     response = await auth_ac.client.post(
         "/api/support",
-        data={"kind": "help", "body": "  <Where> is it?  ", "device": "Phone"},
+        data={"body": "  <Where> is it?  "},
     )
 
     assert response.status_code == 202
@@ -67,7 +67,7 @@ async def test_help_request_opens_a_topic_and_is_translated(auth_ac, telegram, m
 
 @pytest.mark.asyncio
 async def test_first_message_opens_a_topic(auth_ac, telegram) -> None:
-    await auth_ac.client.post("/api/support", data={"kind": "help", "body": "Hi"})
+    await auth_ac.client.post("/api/support", data={"body": "Hi"})
 
     await telegram.sent("createForumTopic", GROUP_ID)
     header = await _sent_to_support(telegram)
@@ -79,26 +79,11 @@ async def test_first_message_opens_a_topic(auth_ac, telegram) -> None:
 
 
 @pytest.mark.asyncio
-async def test_error_report_carries_page_language_and_device(auth_ac, telegram) -> None:
-    await _set_language(auth_ac, "ru")
-    report = {"kind": "error", "body": "Broken", "page": "matches", "device": "Phone 390x844"}
-
-    response = await auth_ac.client.post("/api/support", data=report)
-
-    assert response.status_code == 202
-    message = await _sent_to_support(telegram)
-    assert message["text"] == (
-        "🐞 Error report (web app)\n\nBroken\n\n"
-        "Page: matches\nLanguage: ru\nDevice: Phone 390x844"
-    )
-
-
-@pytest.mark.asyncio
 async def test_photos_and_videos_follow_the_text(auth_ac, telegram) -> None:
     await _set_language(auth_ac, "ru")
 
     response = await auth_ac.client.post(
-        "/api/support", data={"kind": "help", "body": "Look"}, files=[PHOTO, VIDEO]
+        "/api/support", data={"body": "Look"}, files=[PHOTO, VIDEO]
     )
 
     assert response.status_code == 202
@@ -115,7 +100,7 @@ async def test_failed_translation_sends_the_original(auth_ac, telegram, monkeypa
     failure = AsyncMock(side_effect=RuntimeError)
     monkeypatch.setattr(translation, "translate_topic_text", failure)
 
-    await auth_ac.client.post("/api/support", data={"kind": "help", "body": "Hallo"})
+    await auth_ac.client.post("/api/support", data={"body": "Hallo"})
 
     message = await _sent_to_support(telegram)
     assert message["text"] == "🆘 Help request (web app)\n\nHallo"
@@ -126,7 +111,7 @@ async def test_lost_attachment_is_reported_in_the_topic(auth_ac, telegram, monke
     await _set_language(auth_ac, "ru")
     monkeypatch.setattr(delivery, "_send_attachment", AsyncMock(side_effect=RuntimeError))
 
-    form = {"kind": "help", "body": "Look"}
+    form = {"body": "Look"}
 
     await auth_ac.client.post("/api/support", data=form, files=[PHOTO])
 

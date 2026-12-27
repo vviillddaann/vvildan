@@ -11,10 +11,7 @@ from src.support import schemas
 from src.support.attachments import read_attachments
 from src.support.delivery import retry_after_flood_limit, send_attachments
 
-HEADINGS = (
-    (schemas.SupportKind.help, "🆘 Help request (web app)"),
-    (schemas.SupportKind.error, "🐞 Error report (web app)"),
-)
+HEADING = "🆘 Help request (web app)"
 # A large video takes much longer to upload than the other Telegram calls.
 DELIVERY_TIMEOUT_SECONDS = 600
 
@@ -48,21 +45,9 @@ async def _translate_body(topic_id: int, body: str) -> str | None:
         return None
 
 
-def _device_details(user: User, form: schemas.SupportForm) -> str:
-    page = form.page or "unknown"
-    language = user.language_code or "unknown"
-    device = form.device or "unknown"
-    return "\n".join((f"Page: {page}", f"Language: {language}", f"Device: {device}"))
-
-
-async def _compose_text(topic_id: int, user: User, form: schemas.SupportForm) -> str:
-    parts = [dict(HEADINGS)[form.kind], form.body]
-    translated = await _translate_body(topic_id, form.body)
-    if translated:
-        parts.append(translated)
-    if form.kind is schemas.SupportKind.error:
-        parts.append(_device_details(user, form))
-    return "\n\n".join(parts)
+async def _compose_text(topic_id: int, body: str) -> str:
+    translated = await _translate_body(topic_id, body)
+    return "\n\n".join(part for part in (HEADING, body, translated) if part)
 
 
 async def _topic_of(bot: Bot, user: User) -> int:
@@ -88,7 +73,7 @@ async def _post_to_topic(
     attachments: list[schemas.Attachment],
 ) -> None:
     topic_id = await _topic_of(bot, user)
-    text = await _compose_text(topic_id, user, form)
+    text = await _compose_text(topic_id, form.body)
     support_group_id = get_settings().SUPPORT_GROUP_ID
     await topics.send_plain_text(bot, support_group_id, text, message_thread_id=topic_id)
     await send_attachments(bot, topic_id, attachments)

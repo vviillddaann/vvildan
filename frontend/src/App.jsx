@@ -917,7 +917,7 @@ function App() {
         <DialogsList dialogs={dialogs} loading={dialogsLoading} error={dialogsError} onSelect={openDialog} t={t} language={language} />
       )}
       {/* An open conversation fills the screen, down to its reply field. */}
-      {!(activePage === 'messages' && selectedDialog) && <Support page={activePage} t={t} />}
+      {!(activePage === 'messages' && selectedDialog) && <Support t={t} />}
       </main>
       <RequestDetails request={selectedRequest} hideCreated={selectedRequestFromMatches} onClose={() => setSelectedRequest(null)} onStatusChange={selectedRequestFromMatches ? undefined : updateSelectedRequestStatus} statusUpdating={requestStatusUpdating} t={t} language={language} />
       {composingMatch && <MessageComposer match={composingMatch} sending={messageSending} onClose={() => setComposingMatch(null)} onSend={sendFromMatch} t={t} />}

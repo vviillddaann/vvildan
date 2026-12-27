@@ -35,7 +35,7 @@ msgstr "ilu dide"
 msgid "Arrival country"
 msgstr "Orilẹ-ede ti o de"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Attach photos or videos"
 msgstr "So àwọn fọ́tò tàbí fídíò mọ́ ọn"
 
@@ -106,6 +106,10 @@ msgstr "Orílẹ̀-èdè tàbí ìlú"
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "Oluranse"
+
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Gbogbo ẹ̀tọ́ wà ní ìpamọ́."
 
 #: src/i18n.js:86
 msgid "Created"
@@ -271,10 +275,6 @@ msgstr "Ti kọ̀"
 msgid "Remove"
 msgstr "Yọ kúrò"
 
-#: src/i18n.js:117
-msgid "Report error"
-msgstr "Fi àṣìṣe tó wa létí"
-
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Beere pagination"
@@ -295,7 +295,7 @@ msgstr "Olufiranṣẹ"
 msgid "Sending..."
 msgstr "Ń firanṣẹ́..."
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "A ti fi ránṣẹ́. Ẹgbẹ́ ìrànwọ́ yóò fèsì nínú bot Telegram."
 
@@ -323,7 +323,7 @@ msgstr "Dé ọjọ́ (àṣàyàn)"
 msgid "Unread messages"
 msgstr "Àwọn ìfiránṣẹ́ tí a kò tíì kà"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Títí dé fáìlì 5, 50 MB lápapọ̀"
 

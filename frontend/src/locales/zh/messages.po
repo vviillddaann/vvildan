@@ -35,7 +35,7 @@ msgstr "到达城市"
 msgid "Arrival country"
 msgstr "到达国家"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Attach photos or videos"
 msgstr "添加照片或视频"
 
@@ -106,6 +106,10 @@ msgstr "国家或城市"
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "导游"
+
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. 版权所有。"
 
 #: src/i18n.js:86
 msgid "Created"
@@ -271,10 +275,6 @@ msgstr "已拒绝"
 msgid "Remove"
 msgstr "移除"
 
-#: src/i18n.js:117
-msgid "Report error"
-msgstr "报告错误"
-
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "请求分页"
@@ -295,7 +295,7 @@ msgstr "发件人"
 msgid "Sending..."
 msgstr "正在发送..."
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "已发送。客服将在 Telegram 机器人中回复。"
 
@@ -323,7 +323,7 @@ msgstr "结束日期（可选）"
 msgid "Unread messages"
 msgstr "未读消息"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Up to 5 files, 50 MB in total"
 msgstr "最多 5 个文件，总计不超过 50 MB"
 

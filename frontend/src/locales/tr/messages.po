@@ -35,7 +35,7 @@ msgstr "Varış şehri"
 msgid "Arrival country"
 msgstr "Varış ülkesi"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Attach photos or videos"
 msgstr "Fotoğraf veya video ekle"
 
@@ -106,6 +106,10 @@ msgstr "Ülke veya şehir"
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "Kurye"
+
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Tüm hakları saklıdır."
 
 #: src/i18n.js:86
 msgid "Created"
@@ -271,10 +275,6 @@ msgstr "Reddedildi"
 msgid "Remove"
 msgstr "Kaldır"
 
-#: src/i18n.js:117
-msgid "Report error"
-msgstr "Hata bildir"
-
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Sayfalandırma isteği"
@@ -295,7 +295,7 @@ msgstr "Gönderen"
 msgid "Sending..."
 msgstr "Gönderiliyor..."
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Gönderildi. Destek ekibi Telegram botunda yanıt verecek."
 
@@ -323,7 +323,7 @@ msgstr "Bitiş tarihi (isteğe bağlı)"
 msgid "Unread messages"
 msgstr "Okunmamış mesajlar"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Up to 5 files, 50 MB in total"
 msgstr "En fazla 5 dosya, toplam 50 MB"
 

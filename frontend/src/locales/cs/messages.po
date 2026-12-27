@@ -35,7 +35,7 @@ msgstr "Příjezdové město"
 msgid "Arrival country"
 msgstr "Země příjezdu"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Attach photos or videos"
 msgstr "Přiložit fotky nebo videa"
 
@@ -106,6 +106,10 @@ msgstr "Země nebo město"
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "Kurýr"
+
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Všechna práva vyhrazena."
 
 #: src/i18n.js:86
 msgid "Created"
@@ -271,10 +275,6 @@ msgstr "Odmítnuto"
 msgid "Remove"
 msgstr "Odebrat"
 
-#: src/i18n.js:117
-msgid "Report error"
-msgstr "Nahlásit chybu"
-
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Vyžádejte si stránkování"
@@ -295,7 +295,7 @@ msgstr "Odesílatel"
 msgid "Sending..."
 msgstr "Odesílání..."
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Odesláno. Podpora odpoví v Telegram botovi."
 
@@ -323,7 +323,7 @@ msgstr "Datum do (volitelné)"
 msgid "Unread messages"
 msgstr "Nepřečtené zprávy"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Až 5 souborů, celkem 50 MB"
 

@@ -35,7 +35,7 @@ msgstr "Orașul de sosire"
 msgid "Arrival country"
 msgstr "Țara de sosire"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Attach photos or videos"
 msgstr "Atașează fotografii sau videoclipuri"
 
@@ -106,6 +106,10 @@ msgstr "Țară sau oraș"
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "Curier"
+
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Toate drepturile rezervate."
 
 #: src/i18n.js:86
 msgid "Created"
@@ -271,10 +275,6 @@ msgstr "Respins"
 msgid "Remove"
 msgstr "Elimină"
 
-#: src/i18n.js:117
-msgid "Report error"
-msgstr "Raportează o eroare"
-
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Solicitați paginarea"
@@ -295,7 +295,7 @@ msgstr "Expeditor"
 msgid "Sending..."
 msgstr "Se trimite..."
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Trimis. Echipa de asistență va răspunde în botul Telegram."
 
@@ -323,7 +323,7 @@ msgstr "Data de încheiere (opțional)"
 msgid "Unread messages"
 msgstr "Mesaje necitite"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Până la 5 fișiere, 50 MB în total"
 

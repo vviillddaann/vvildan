@@ -114,10 +114,10 @@ export const getMessages = (_) => ({
   failedToLoadMessages: _(msg`Could not load your messages.`),
   failedToSendMessage: _(msg`Could not send your message.`),
   help: _(msg`Help`),
-  reportError: _(msg`Report error`),
   attachFiles: _(msg`Attach photos or videos`),
   attachLimit: _(msg`Up to 5 files, 50 MB in total`),
   supportSent: _(msg`Sent. Support will reply in the Telegram bot.`),
+  rightsReserved: _(msg`Courier Bot. All rights reserved.`),
 })
 
 export { i18n }

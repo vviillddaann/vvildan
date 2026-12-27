@@ -4,17 +4,7 @@ import api from './api'
 const MAX_FILES = 5
 const MAX_FILES_BYTES = 50 * 1024 * 1024
 
-// Sent with error reports, to reproduce them.
-const deviceDetails = () => {
-  const webApp = window.Telegram?.WebApp
-  return [
-    navigator.userAgent,
-    `${window.innerWidth}x${window.innerHeight}`,
-    webApp?.initData && `Telegram ${webApp.platform} ${webApp.version}`,
-  ].filter(Boolean).join(', ').slice(0, 1000)
-}
-
-function SupportForm({ kind, page, onClose, t }) {
+function SupportForm({ onClose, t }) {
   const [body, setBody] = useState('')
   const [files, setFiles] = useState([])
   const [sending, setSending] = useState(false)
@@ -36,13 +26,8 @@ function SupportForm({ kind, page, onClose, t }) {
   const submit = async (event) => {
     event.preventDefault()
     const form = new FormData()
-    form.append('kind', kind)
     form.append('body', body.trim())
     files.forEach((file) => form.append('files', file))
-    if (kind === 'error') {
-      form.append('page', page)
-      form.append('device', deviceDetails())
-    }
     setSending(true)
     try {
       await api.post('/api/support', form)
@@ -61,7 +46,7 @@ function SupportForm({ kind, page, onClose, t }) {
     <div className="details-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
       <section className="message-composer" role="dialog" aria-modal="true" aria-labelledby="support-title">
         <div className="details-header">
-          <h2 id="support-title">{kind === 'error' ? t.reportError : t.help}</h2>
+          <h2 id="support-title">{t.help}</h2>
           <button type="button" onClick={onClose} aria-label={t.close}>×</button>
         </div>
         <form onSubmit={submit}>
@@ -88,15 +73,15 @@ function SupportForm({ kind, page, onClose, t }) {
   )
 }
 
-export default function Support({ page, t }) {
-  const [kind, setKind] = useState(null)
+export default function Support({ t }) {
+  const [open, setOpen] = useState(false)
   return (
     <>
-      <footer className="support-buttons">
-        <button type="button" onClick={() => setKind('help')}>{t.help}</button>
-        <button type="button" onClick={() => setKind('error')}>{t.reportError}</button>
+      <footer className="app-footer">
+        <span>{t.rightsReserved}</span>
+        <button type="button" onClick={() => setOpen(true)}>{t.help}</button>
       </footer>
-      {kind && <SupportForm kind={kind} page={page} onClose={() => setKind(null)} t={t} />}
+      {open && <SupportForm onClose={() => setOpen(false)} t={t} />}
     </>
   )
 }

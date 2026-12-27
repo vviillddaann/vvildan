@@ -35,7 +35,7 @@ msgstr "到着都市"
 msgid "Arrival country"
 msgstr "到着国"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Attach photos or videos"
 msgstr "写真または動画を添付"
 
@@ -106,6 +106,10 @@ msgstr "国または都市"
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "宅配便"
+
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. 無断転載を禁じます。"
 
 #: src/i18n.js:86
 msgid "Created"
@@ -271,10 +275,6 @@ msgstr "拒否済み"
 msgid "Remove"
 msgstr "削除"
 
-#: src/i18n.js:117
-msgid "Report error"
-msgstr "エラーを報告"
-
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "ページネーションのリクエスト"
@@ -295,7 +295,7 @@ msgstr "送信者"
 msgid "Sending..."
 msgstr "送信中..."
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "送信しました。サポートがTelegramボットで返信します。"
 
@@ -323,7 +323,7 @@ msgstr "終了日（任意）"
 msgid "Unread messages"
 msgstr "未読メッセージ"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Up to 5 files, 50 MB in total"
 msgstr "ファイルは5件まで、合計50 MBまで"
 

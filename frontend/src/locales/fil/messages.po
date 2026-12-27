@@ -35,7 +35,7 @@ msgstr "Lungsod ng pagdating"
 msgid "Arrival country"
 msgstr "Bansa ng pagdating"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Attach photos or videos"
 msgstr "Mag-attach ng mga larawan o video"
 
@@ -106,6 +106,10 @@ msgstr "Bansa o lungsod"
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "Courier"
+
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Nakalaan ang lahat ng karapatan."
 
 #: src/i18n.js:86
 msgid "Created"
@@ -271,10 +275,6 @@ msgstr "Tinanggihan"
 msgid "Remove"
 msgstr "Alisin"
 
-#: src/i18n.js:117
-msgid "Report error"
-msgstr "Mag-ulat ng error"
-
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Humiling ng pagination"
@@ -295,7 +295,7 @@ msgstr "Nagpadala"
 msgid "Sending..."
 msgstr "Ipinapadala..."
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Naipadala. Sasagot ang support sa Telegram bot."
 
@@ -323,7 +323,7 @@ msgstr "Hanggang petsa (opsyonal)"
 msgid "Unread messages"
 msgstr "Mga hindi pa nababasang mensahe"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Hanggang 5 file, 50 MB ang kabuuan"
 

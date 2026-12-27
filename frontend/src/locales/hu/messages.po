@@ -35,7 +35,7 @@ msgstr "Érkezés város"
 msgid "Arrival country"
 msgstr "Érkezési ország"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Attach photos or videos"
 msgstr "Fotók vagy videók csatolása"
 
@@ -106,6 +106,10 @@ msgstr "Ország vagy város"
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "Futár"
+
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Minden jog fenntartva."
 
 #: src/i18n.js:86
 msgid "Created"
@@ -271,10 +275,6 @@ msgstr "Elutasítva"
 msgid "Remove"
 msgstr "Eltávolítás"
 
-#: src/i18n.js:117
-msgid "Report error"
-msgstr "Hiba jelentése"
-
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Lapozás kérése"
@@ -295,7 +295,7 @@ msgstr "Feladó"
 msgid "Sending..."
 msgstr "Küldés..."
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Elküldve. Az ügyfélszolgálat a Telegram-botban válaszol."
 
@@ -323,7 +323,7 @@ msgstr "Befejező dátum (nem kötelező)"
 msgid "Unread messages"
 msgstr "Olvasatlan üzenetek"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Legfeljebb 5 fájl, összesen 50 MB"
 

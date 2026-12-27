@@ -35,7 +35,7 @@ msgstr "ရောက်ရောက်ချင်းမြို့"
 msgid "Arrival country"
 msgstr "ဆိုက်ရောက်ဗီဇာ"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Attach photos or videos"
 msgstr "ဓာတ်ပုံ သို့မဟုတ် ဗီဒီယို ပူးတွဲရန်"
 
@@ -106,6 +106,10 @@ msgstr "နိုင်ငံ သို့မဟုတ် မြို့"
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "ချော"
+
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. မူပိုင်ခွင့်များ ရယူထားသည်။"
 
 #: src/i18n.js:86
 msgid "Created"
@@ -271,10 +275,6 @@ msgstr "ပယ်ချပြီး"
 msgid "Remove"
 msgstr "ဖယ်ရှားရန်"
 
-#: src/i18n.js:117
-msgid "Report error"
-msgstr "အမှားကို အကြောင်းကြားရန်"
-
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "အမည်စာရင်းတောင်းဆိုပါ။"
@@ -295,7 +295,7 @@ msgstr "ပေးပို့သူ"
 msgid "Sending..."
 msgstr "ပို့နေသည်..."
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "ပို့ပြီးပါပြီ။ အကူအညီအဖွဲ့က Telegram bot တွင် ပြန်ကြားပါမည်။"
 
@@ -323,7 +323,7 @@ msgstr "နောက်ဆုံးရက် (ရွေးချယ်နို�
 msgid "Unread messages"
 msgstr "မဖတ်ရသေးသော မက်ဆေ့ချ်များ"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Up to 5 files, 50 MB in total"
 msgstr "ဖိုင် 5 ခုအထိ၊ စုစုပေါင်း 50 MB"
 

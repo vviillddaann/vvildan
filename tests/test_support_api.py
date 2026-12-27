@@ -9,14 +9,17 @@ from src.support import schemas, service
 PHOTO = ("files", ("photo.jpg", b"photo bytes", "image/jpeg"))
 
 
+async def _send(client, body: str = "Hi", files=()):
+    form = {"body": body}
+    return await client.post("/api/support", data=form, files=list(files) or None)
+
+
 @pytest.mark.asyncio
 async def test_answer_does_not_wait_for_telegram(auth_ac, monkeypatch) -> None:
     telegram_answers = asyncio.Event()
     monkeypatch.setattr(service, "deliver_support_message", lambda *args: telegram_answers.wait())
 
-    response = await asyncio.wait_for(
-        auth_ac.client.post("/api/support", data={"kind": "help", "body": "Hi"}), 5
-    )
+    response = await asyncio.wait_for(_send(auth_ac.client), 5)
 
     assert response.status_code == 202
     telegram_answers.set()
@@ -27,12 +30,11 @@ async def test_answer_does_not_wait_for_telegram(auth_ac, monkeypatch) -> None:
 @pytest.mark.parametrize(
     ("form", "files", "status_code"),
     [
-        ({"kind": "help", "body": "   "}, [], 422),
-        ({"kind": "help", "body": "x" * 2001}, [], 422),
-        ({"kind": "other", "body": "Hi"}, [], 422),
-        ({"kind": "help", "body": "Hi"}, [("files", ("a.exe", b"x", "application/exe"))], 415),
-        ({"kind": "help", "body": "Hi"}, [("files", ("a.jpg", b"", "image/jpeg"))], 422),
-        ({"kind": "help", "body": "Hi"}, [PHOTO for _ in range(6)], 422),
+        ({"body": "   "}, [], 422),
+        ({"body": "x" * 2001}, [], 422),
+        ({"body": "Hi"}, [("files", ("a.exe", b"x", "application/exe"))], 415),
+        ({"body": "Hi"}, [("files", ("a.jpg", b"", "image/jpeg"))], 422),
+        ({"body": "Hi"}, [PHOTO for _ in range(6)], 422),
     ],
 )
 async def test_unacceptable_message_is_refused(
@@ -60,9 +62,7 @@ async def test_message_the_app_allows_is_accepted(auth_ac, monkeypatch, body, fi
     deliver = AsyncMock()
     monkeypatch.setattr(service, "deliver_support_message", deliver)
 
-    response = await auth_ac.client.post(
-        "/api/support", data={"kind": "help", "body": body}, files=files or None
-    )
+    response = await _send(auth_ac.client, body, files)
 
     assert response.status_code == 202
     await asyncio.gather(*background._tasks)
@@ -73,15 +73,13 @@ async def test_message_the_app_allows_is_accepted(auth_ac, monkeypatch, body, fi
 async def test_attachments_over_the_total_limit_are_refused(auth_ac, monkeypatch) -> None:
     monkeypatch.setattr(schemas, "MAX_ATTACHMENTS_BYTES", len(b"photo bytes") * 2 - 1)
 
-    response = await auth_ac.client.post(
-        "/api/support", data={"kind": "help", "body": "Hi"}, files=[PHOTO, PHOTO]
-    )
+    response = await _send(auth_ac.client, files=[PHOTO, PHOTO])
 
     assert response.status_code == 413
 
 
 @pytest.mark.asyncio
 async def test_signed_out_user_cannot_write_to_support(client) -> None:
-    response = await client.post("/api/support", data={"kind": "help", "body": "Hi"})
+    response = await _send(client)
 
     assert response.status_code == 401

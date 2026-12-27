@@ -35,7 +35,7 @@ msgstr "आगमन सहर"
 msgid "Arrival country"
 msgstr "आगमन देश"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Attach photos or videos"
 msgstr "फोटो वा भिडियो संलग्न गर्नुहोस्"
 
@@ -106,6 +106,10 @@ msgstr "देश वा सहर"
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "कुरियर"
+
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. सर्वाधिकार सुरक्षित।"
 
 #: src/i18n.js:86
 msgid "Created"
@@ -271,10 +275,6 @@ msgstr "अस्वीकृत"
 msgid "Remove"
 msgstr "हटाउनुहोस्"
 
-#: src/i18n.js:117
-msgid "Report error"
-msgstr "त्रुटि रिपोर्ट गर्नुहोस्"
-
 #: src/i18n.js:88
 msgid "Request pagination"
 msgstr "पृष्ठांकन अनुरोध गर्नुहोस्"
@@ -295,7 +295,7 @@ msgstr "प्रेषक"
 msgid "Sending..."
 msgstr "पठाउँदै..."
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "पठाइयो। सहायता टोलीले Telegram बोटमा जवाफ दिनेछ।"
 
@@ -323,7 +323,7 @@ msgstr "अन्तिम मिति (वैकल्पिक)"
 msgid "Unread messages"
 msgstr "नपढिएका सन्देशहरू"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Up to 5 files, 50 MB in total"
 msgstr "बढीमा ५ फाइल, जम्मा ५० MB"
 
