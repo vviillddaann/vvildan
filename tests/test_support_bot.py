@@ -1,7 +1,10 @@
+import json
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
+import httpx
 import pytest
+from openai import BadRequestError, OpenAI
 from pydantic import SecretStr
 from sqlalchemy import select
 
@@ -193,49 +196,124 @@ async def test_admin_reply_is_translated_to_customer_language(monkeypatch) -> No
     message.send_copy.assert_not_awaited()
 
 
-@pytest.mark.asyncio
-async def test_translation_sends_earlier_turns_of_the_same_language(database, monkeypatch) -> None:
-    translation._history.clear()
-    await create_customer_tg_topic(123, 456, "id")
-    replies = iter(["Первое", "Kedua", "Third"])
+def _openai_stand_in(monkeypatch, *replies: tuple[str, str] | str) -> list[dict]:
+    """Answer translation requests in order: with an ID and text, or an error about a field."""
     requests = []
+    pending = iter(replies)
 
-    def create(*, model, messages):
-        requests.append(messages)
-        reply = SimpleNamespace(content=next(replies))
-        return SimpleNamespace(choices=[SimpleNamespace(message=reply)])
+    def answer(request: httpx.Request) -> httpx.Response:
+        requests.append(json.loads(request.content))
+        reply = next(pending)
+        if isinstance(reply, str):
+            return httpx.Response(400, json={"error": {"message": "rejected", "param": reply}})
+        response_id, text = reply
+        output = {"type": "output_text", "text": text, "annotations": []}
+        message = {"type": "message", "role": "assistant", "content": [output]}
+        return httpx.Response(200, json={"id": response_id, "output": [message]})
 
-    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
-    monkeypatch.setattr(translation, "get_translation_client", lambda: client)
+    client = OpenAI(
+        api_key="test-key",
+        http_client=httpx.Client(transport=httpx.MockTransport(answer)),
+    )
+    monkeypatch.setattr(translation, "get_openai_client", lambda: client)
+    return requests
 
-    async def translate(text: str, target_language: str) -> str:
-        return await translation.translate_topic_text(
-            456,
-            text,
-            source_language="ru",
-            target_language=target_language,
-            direction="support to customer",
-        )
 
-    assert await translate("Pertama", "id") == "Первое"
-    assert await translate("Второе", "id") == "Kedua"
+async def _translate_reply(text: str, target_language: str = "id") -> str:
+    return await translation.translate_topic_text(
+        456,
+        text,
+        source_language="ru",
+        target_language=target_language,
+        direction="support to customer",
+    )
+
+
+async def _last_response_id() -> str | None:
+    async with async_session_maker() as session:
+        return await session.scalar(select(CustomerTgTopic.last_openai_response_id))
+
+
+@pytest.mark.asyncio
+async def test_translation_continues_from_the_last_response(database, monkeypatch) -> None:
+    await create_customer_tg_topic(123, 456, "id")
+    requests = _openai_stand_in(
+        monkeypatch,
+        ("resp_1", "Pertama"),
+        ("resp_2", "Kedua"),
+        ("resp_3", "Third"),
+    )
+
+    assert await _translate_reply("Первое") == "Pertama"
+    assert await _translate_reply("Второе") == "Kedua"
+    assert await _last_response_id() == "resp_2"
     await update_customer_topic_language(456, "en")
-    assert await translate("Третье", "en") == "Third"
+    assert await _translate_reply("Третье", "en") == "Third"
 
-    assert [message["role"] for message in requests[0]] == ["system", "user"]
-    assert [message["role"] for message in requests[1]] == ["system", "user", "assistant", "user"]
-    assert requests[1][1]["content"].endswith("Pertama")
-    assert requests[1][2]["content"] == "Первое"
-    assert [message["role"] for message in requests[2]] == ["system", "user"]
+    assert [request.get("previous_response_id") for request in requests] == [None, "resp_1", None]
+    assert requests[1]["instructions"] == translation.TRANSLATION_INSTRUCTIONS
+    assert requests[1]["input"].endswith("Второе")
+    assert requests[1]["truncation"] == "auto"
+    assert requests[1]["model"] == translation.get_settings().OPENAI_TRANSLATION_MODEL
+    assert await _last_response_id() == "resp_3"
 
 
-def test_translation_needs_an_address(monkeypatch) -> None:
-    settings = SimpleNamespace(OPENAI_BASE_URL="", OPENAI_KEY=SecretStr("translation-key"))
+@pytest.mark.asyncio
+async def test_translation_starts_over_when_last_response_is_gone(database, monkeypatch) -> None:
+    await create_customer_tg_topic(123, 456, "id")
+    requests = _openai_stand_in(
+        monkeypatch,
+        ("resp_old", "Pertama"),
+        "previous_response_id",
+        ("resp_new", "Kedua"),
+    )
+
+    await _translate_reply("Первое")
+    assert await _translate_reply("Второе") == "Kedua"
+
+    assert [request.get("previous_response_id") for request in requests] == [None, "resp_old", None]
+    assert await _last_response_id() == "resp_new"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("reply", "error"),
+    [("model", BadRequestError), (("resp_empty", " "), RuntimeError)],
+)
+async def test_failed_translation_keeps_the_chain(database, monkeypatch, reply, error) -> None:
+    await create_customer_tg_topic(123, 456, "id")
+    requests = _openai_stand_in(monkeypatch, ("resp_1", "Pertama"), reply)
+    await _translate_reply("Первое")
+
+    with pytest.raises(error):
+        await _translate_reply("Второе")
+
+    assert len(requests) == 2
+    assert await _last_response_id() == "resp_1"
+
+
+def test_openai_client_ignores_a_leftover_address(monkeypatch) -> None:
+    monkeypatch.setenv("OPENAI_BASE_URL", "http://proxy.test/v1")
+    settings = SimpleNamespace(OPENAI_API_KEY=SecretStr("openai-key"))
     monkeypatch.setattr(translation, "get_settings", lambda: settings)
-    translation.get_translation_client.cache_clear()
+    translation.get_openai_client.cache_clear()
 
-    with pytest.raises(RuntimeError, match="OPENAI_BASE_URL"):
-        translation.get_translation_client()
+    try:
+        client = translation.get_openai_client()
+    finally:
+        translation.get_openai_client.cache_clear()
+
+    assert str(client.base_url) == "https://api.openai.com/v1/"
+    assert client.api_key == "openai-key"
+
+
+def test_openai_client_needs_a_key(monkeypatch) -> None:
+    settings = SimpleNamespace(OPENAI_API_KEY=None)
+    monkeypatch.setattr(translation, "get_settings", lambda: settings)
+    translation.get_openai_client.cache_clear()
+
+    with pytest.raises(RuntimeError, match="OPENAI_API_KEY"):
+        translation.get_openai_client()
 
 
 @pytest.mark.asyncio
@@ -292,29 +370,6 @@ async def test_admin_text_is_resent_when_translation_fails(monkeypatch) -> None:
 
     message.send_copy.assert_awaited_once_with(chat_id=123)
     bot.send_message.assert_not_awaited()
-
-
-def test_transcription_ignores_the_translation_address(monkeypatch) -> None:
-    monkeypatch.setenv("OPENAI_BASE_URL", "http://proxy.test/v1")
-    settings = SimpleNamespace(
-        OPENAI_BASE_URL="http://proxy.test/v1",
-        OPENAI_KEY=SecretStr("translation-key"),
-        OPENAI_TRANSCRIPTION_KEY=SecretStr("transcription-key"),
-    )
-    monkeypatch.setattr(translation, "get_settings", lambda: settings)
-    translation.get_translation_client.cache_clear()
-    translation.get_transcription_client.cache_clear()
-    try:
-        translating = translation.get_translation_client()
-        transcribing = translation.get_transcription_client()
-    finally:
-        translation.get_translation_client.cache_clear()
-        translation.get_transcription_client.cache_clear()
-
-    assert str(translating.base_url) == "http://proxy.test/v1/"
-    assert translating.api_key == "translation-key"
-    assert str(transcribing.base_url) == "https://api.openai.com/v1/"
-    assert transcribing.api_key == "transcription-key"
 
 
 @pytest.mark.asyncio
