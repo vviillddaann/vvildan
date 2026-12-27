@@ -72,6 +72,8 @@ async def test_first_message_opens_a_topic(auth_ac, telegram) -> None:
     await telegram.sent("createForumTopic", GROUP_ID)
     header = await _sent_to_support(telegram)
     assert "New support request" in header["text"]
+    # Telegram's username, not the admin page's login name.
+    assert "Username: @customer" in header["text"]
     topic_id = await utils.get_topic_id_by_customer_chat_id(auth_ac.current_user.tg_id)
     assert topic_id == TOPIC_ID
 
@@ -182,3 +184,18 @@ async def test_topic_that_the_bot_opened_meanwhile_is_used(monkeypatch) -> None:
     )
 
     assert topic_id == TOPIC_ID
+
+
+@pytest.mark.asyncio
+async def test_new_topic_takes_any_name(database) -> None:
+    created = SimpleNamespace(message_thread_id=TOPIC_ID)
+    bot = SimpleNamespace(
+        create_forum_topic=AsyncMock(return_value=created), send_message=AsyncMock()
+    )
+
+    await topics.get_or_create_topic(
+        bot, 1, display_name="<" * 300, username=None, language_code=None
+    )
+
+    assert len(bot.create_forum_topic.await_args.kwargs["name"]) <= 128
+    assert "Name: &lt;&lt;" in bot.send_message.await_args.kwargs["text"]

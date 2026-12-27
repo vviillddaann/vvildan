@@ -26,11 +26,30 @@ _BOT_USER = (
     ("first_name", "Bot"),
     ("username", "test_bot"),
 )
+_CUSTOMER_CHAT = (
+    ("id", CUSTOMER_ID),
+    ("type", "private"),
+    ("username", "customer"),
+    ("accent_color_id", 0),
+    ("max_reaction_count", 1),
+    (
+        "accepted_gift_types",
+        {
+            "unlimited_gifts": False,
+            "limited_gifts": False,
+            "unique_gifts": False,
+            "premium_subscription": False,
+            "gifts_from_channels": False,
+        },
+    ),
+)
 _VOICE_FILE = (
     ("file_id", "voice"),
     ("file_unique_id", "voice"),
     ("file_path", "voice.ogg"),
 )
+# Answered without being recorded as something the bot sent.
+_LOOKUPS = (("getMe", _BOT_USER), ("getFile", _VOICE_FILE), ("getChat", _CUSTOMER_CHAT))
 
 
 class FakeTelegram:
@@ -77,10 +96,9 @@ class FakeTelegram:
         method = request.match_info["method"]
         if method == "getUpdates":
             return _ok(await self._next_updates())
-        if method == "getMe":
-            return _ok(dict(_BOT_USER))
-        if method == "getFile":
-            return _ok(dict(_VOICE_FILE))
+        lookup = dict(_LOOKUPS).get(method)
+        if lookup:
+            return _ok(dict(lookup))
         fields = await request.post()
         form = {key: _read_upload(fields[key]) for key in fields}
         self._calls.put_nowait((method, form))

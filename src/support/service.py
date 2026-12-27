@@ -65,19 +65,29 @@ async def _compose_text(topic_id: int, user: User, form: schemas.SupportForm) ->
     return "\n\n".join(parts)
 
 
+async def _topic_of(bot: Bot, user: User) -> int:
+    topic_id = await utils.get_topic_id_by_customer_chat_id(user.tg_id)
+    if topic_id:
+        return topic_id
+
+    # `user.username` is a login name for the admin page, so Telegram is asked for its own.
+    chat = await bot.get_chat(user.tg_id)
+    return await topics.get_or_create_topic(
+        bot,
+        user.tg_id,
+        display_name=user.name,
+        username=chat.username,
+        language_code=user.language_code,
+    )
+
+
 async def _post_to_topic(
     bot: Bot,
     user: User,
     form: schemas.SupportForm,
     attachments: list[schemas.Attachment],
 ) -> None:
-    topic_id = await topics.get_or_create_topic(
-        bot,
-        user.tg_id,
-        display_name=user.name,
-        username=user.username,
-        language_code=user.language_code,
-    )
+    topic_id = await _topic_of(bot, user)
     text = await _compose_text(topic_id, user, form)
     support_group_id = get_settings().SUPPORT_GROUP_ID
     await topics.send_plain_text(bot, support_group_id, text, message_thread_id=topic_id)

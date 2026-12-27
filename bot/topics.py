@@ -11,6 +11,8 @@ from bot.utils import create_customer_tg_topic, get_topic_id_by_customer_chat_id
 from src.config import get_settings
 
 TELEGRAM_TEXT_LIMIT = 4096
+# Telegram allows 128 characters in a topic name, and the ID follows the person's name.
+TOPIC_DISPLAY_NAME_LIMIT = 100
 # Two messages from a new customer must not open two topics.
 _topic_lock = asyncio.Lock()
 
@@ -36,6 +38,11 @@ async def send_plain_text(
             )
 
 
+def _topic_name(display_name: str, customer_id: int) -> str:
+    short_name = display_name[:TOPIC_DISPLAY_NAME_LIMIT]
+    return f"{short_name} — {customer_id}"
+
+
 async def get_or_create_topic(
     bot: Bot,
     customer_id: int,
@@ -52,7 +59,7 @@ async def get_or_create_topic(
         support_group_id = get_settings().SUPPORT_GROUP_ID
         topic = await bot.create_forum_topic(
             chat_id=support_group_id,
-            name=f"{display_name} — {customer_id}",
+            name=_topic_name(display_name, customer_id),
         )
         topic_id = topic.message_thread_id
 
