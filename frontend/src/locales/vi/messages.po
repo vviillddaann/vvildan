@@ -35,6 +35,10 @@ msgstr "Thành phố đến"
 msgid "Arrival country"
 msgstr "Nước đến"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "Đính kèm ảnh hoặc video"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Quay lại"
@@ -103,6 +107,10 @@ msgstr "Quốc gia hoặc thành phố"
 msgid "Courier"
 msgstr "Chuyển phát nhanh"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Bảo lưu mọi quyền."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "Đã tạo"
@@ -150,6 +158,10 @@ msgstr "Đã gửi biểu mẫu!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "Từ ngày"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Trợ giúp"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "Chưa có tin nhắn nào."
 msgid "No requests with this status."
 msgstr "Không có yêu cầu nào có trạng thái này."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Chỉ có thể đính kèm ảnh và video"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Trang"
@@ -283,6 +299,10 @@ msgstr "Người gửi"
 msgid "Sending..."
 msgstr "Đang gửi..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Đã gửi. Bộ phận hỗ trợ sẽ trả lời trong bot Telegram."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "Trạng thái"
@@ -306,6 +326,10 @@ msgstr "Đến ngày (không bắt buộc)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Tin nhắn chưa đọc"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Tối đa 5 tệp, tổng cộng 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

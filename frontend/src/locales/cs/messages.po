@@ -35,6 +35,10 @@ msgstr "Příjezdové město"
 msgid "Arrival country"
 msgstr "Země příjezdu"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "Přiložit fotky nebo videa"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Zpět"
@@ -103,6 +107,10 @@ msgstr "Země nebo město"
 msgid "Courier"
 msgstr "Kurýr"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Všechna práva vyhrazena."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "Vytvořeno"
@@ -150,6 +158,10 @@ msgstr "Formulář odeslán!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "Od data"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Nápověda"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "Zatím žádné zprávy."
 msgid "No requests with this status."
 msgstr "Žádné žádosti s tímto stavem."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Přiložit lze jen fotky a videa"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "stránku"
@@ -283,6 +299,10 @@ msgstr "Odesílatel"
 msgid "Sending..."
 msgstr "Odesílání..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Odesláno. Podpora odpoví v Telegram botovi."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "Stav"
@@ -306,6 +326,10 @@ msgstr "Datum do (volitelné)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Nepřečtené zprávy"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Až 5 souborů, celkem 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

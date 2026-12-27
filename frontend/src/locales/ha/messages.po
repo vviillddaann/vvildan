@@ -35,6 +35,10 @@ msgstr "Garin isowa"
 msgid "Arrival country"
 msgstr "Ƙasar isowa"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "Haɗa hotuna ko bidiyoyi"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Baya"
@@ -103,6 +107,10 @@ msgstr "Ƙasa ko birni"
 msgid "Courier"
 msgstr "Courier"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Duk haƙƙoƙi an kiyaye su."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "Ƙirƙiri"
@@ -150,6 +158,10 @@ msgstr "An ƙaddamar da fom!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "Daga kwanan wata"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Taimako"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "Babu saƙonni tukuna."
 msgid "No requests with this status."
 msgstr "Babu buƙatun da wannan matsayi."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Hotuna da bidiyoyi kawai za a iya haɗawa"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Shafi"
@@ -283,6 +299,10 @@ msgstr "Mai aikawa"
 msgid "Sending..."
 msgstr "Ana aikawa..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "An aika. Tawagar tallafi za ta ba da amsa a bot ɗin Telegram."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "Matsayi"
@@ -306,6 +326,10 @@ msgstr "Zuwa kwanan wata (na zaɓi)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Saƙonnin da ba a karanta ba"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Har fayiloli 5, jimilla 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

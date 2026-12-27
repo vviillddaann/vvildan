@@ -35,6 +35,10 @@ msgstr "Kutha rawuh"
 msgid "Arrival country"
 msgstr "Negara rawuh"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "Lampirake foto utawa video"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Bali"
@@ -103,6 +107,10 @@ msgstr "Negara utawa kutha"
 msgid "Courier"
 msgstr "Kurir"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Kabeh hak dilindhungi."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "Digawe"
@@ -150,6 +158,10 @@ msgstr "Formulir dikirim!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "Saka tanggal"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Pitulung"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "Durung ana pesen."
 msgid "No requests with this status."
 msgstr "Ora ana panjaluk karo status iki."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Mung foto lan video sing bisa dilampirake"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "kaca"
@@ -283,6 +299,10 @@ msgstr "Pangirim"
 msgid "Sending..."
 msgstr "Lagi ngirim..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Wis dikirim. Tim dhukungan bakal mbales ing bot Telegram."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "Status"
@@ -306,6 +326,10 @@ msgstr "Nganti tanggal (opsional)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Pesen durung diwaca"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Paling akeh 5 berkas, gunggunge 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

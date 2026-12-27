@@ -35,6 +35,10 @@ msgstr "Πόλη άφιξης"
 msgid "Arrival country"
 msgstr "Χώρα άφιξης"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "Επισύναψη φωτογραφιών ή βίντεο"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Πίσω"
@@ -103,6 +107,10 @@ msgstr "Χώρα ή πόλη"
 msgid "Courier"
 msgstr "Μεταφορέας"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Με επιφύλαξη παντός δικαιώματος."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "Δημιουργήθηκε"
@@ -150,6 +158,10 @@ msgstr "Η φόρμα υποβλήθηκε!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "Από ημερομηνία"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Βοήθεια"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "Δεν υπάρχουν ακόμη μηνύματα."
 msgid "No requests with this status."
 msgstr "Δεν υπάρχουν αιτήματα με αυτήν την κατάσταση."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Μπορούν να επισυναφθούν μόνο φωτογραφίες και βίντεο"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Σελίδα"
@@ -283,6 +299,10 @@ msgstr "Αποστολέας"
 msgid "Sending..."
 msgstr "Αποστολή..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Στάλθηκε. Η υποστήριξη θα απαντήσει στο bot του Telegram."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "Κατάσταση"
@@ -306,6 +326,10 @@ msgstr "Έως ημερομηνία (προαιρετικό)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Μη αναγνωσμένα μηνύματα"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Έως 5 αρχεία, 50 MB συνολικά"
 
 #: src/i18n.js:82
 msgid "Updating..."

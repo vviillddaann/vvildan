@@ -35,6 +35,10 @@ msgstr "ទីក្រុងមកដល់"
 msgid "Arrival country"
 msgstr "ប្រទេសមកដល់"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "ភ្ជាប់រូបថត ឬវីដេអូ"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "ត្រឡប់ក្រោយ"
@@ -103,6 +107,10 @@ msgstr "ប្រទេស ឬទីក្រុង"
 msgid "Courier"
 msgstr "អ្នកនាំសំបុត្រ"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. រក្សាសិទ្ធិគ្រប់យ៉ាង។"
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "បានបង្កើត"
@@ -150,6 +158,10 @@ msgstr "ទម្រង់​បាន​ដាក់​ជូន​ហើយ!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "ពីកាលបរិច្ឆេទ"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "ជំនួយ"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "មិនទាន់មានសារទេ។"
 msgid "No requests with this status."
 msgstr "មិនមានសំណើជាមួយស្ថានភាពនេះទេ។"
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "អាចភ្ជាប់បានតែរូបថត និងវីដេអូប៉ុណ្ណោះ"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "ទំព័រ"
@@ -283,6 +299,10 @@ msgstr "អ្នកផ្ញើ"
 msgid "Sending..."
 msgstr "កំពុងផ្ញើ..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "បានផ្ញើ។ ផ្នែកគាំទ្រនឹងឆ្លើយតបនៅក្នុង Telegram bot។"
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "ស្ថានភាព"
@@ -306,6 +326,10 @@ msgstr "ដល់កាលបរិច្ឆេទ (ស្រេចចិត្�
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "សារមិនទាន់អាន"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "រហូតដល់ 5 ឯកសារ សរុប 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

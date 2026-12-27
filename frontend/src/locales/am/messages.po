@@ -35,6 +35,10 @@ msgstr "መድረሻ ከተማ"
 msgid "Arrival country"
 msgstr "መድረሻ ሀገር"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "ፎቶዎች ወይም ቪዲዮዎች አያይዝ"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "ተመለስ"
@@ -103,6 +107,10 @@ msgstr "አገር ወይም ከተማ"
 msgid "Courier"
 msgstr "መልእክተኛ"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. መብቱ በሕግ የተጠበቀ ነው።"
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "ተፈጠረ"
@@ -150,6 +158,10 @@ msgstr "ቅጽ ገብቷል!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "ከቀን"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "እገዛ"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "እስካሁን ምንም መልዕክት የለም።"
 msgid "No requests with this status."
 msgstr "በዚህ ሁኔታ ምንም ጥያቄዎች የሉም።"
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "ፎቶዎችን እና ቪዲዮዎችን ብቻ ማያያዝ ይቻላል"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "ገጽ"
@@ -283,6 +299,10 @@ msgstr "ላኪ"
 msgid "Sending..."
 msgstr "በመላክ ላይ..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "ተልኳል። የድጋፍ ቡድኑ በTelegram ቦቱ ይመልሳል።"
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "ሁኔታ"
@@ -306,6 +326,10 @@ msgstr "እስከ ቀን (አማራጭ)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "ያልተነበቡ መልዕክቶች"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "እስከ 5 ፋይሎች፣ በጠቅላላ 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

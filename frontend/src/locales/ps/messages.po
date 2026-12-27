@@ -35,6 +35,10 @@ msgstr "ښار ته رسیدل"
 msgid "Arrival country"
 msgstr "هیواد ته رسیدل"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "عکسونه یا ویډیوګانې ونښلوئ"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "شاته"
@@ -103,6 +107,10 @@ msgstr "هېواد یا ښار"
 msgid "Courier"
 msgstr "کوریر"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. ټول حقونه خوندي دي."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "جوړ کړی"
@@ -150,6 +158,10 @@ msgstr "فورمه وسپارل شوه!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "له نیټې څخه"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "مرسته"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "تر اوسه کوم پیغام نشته."
 msgid "No requests with this status."
 msgstr "د دې حالت سره هیڅ غوښتنه نشته."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "یوازې عکسونه او ویډیوګانې نښلول کېدای شي"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "پاڼه"
@@ -283,6 +299,10 @@ msgstr "لیږونکی"
 msgid "Sending..."
 msgstr "لېږل کېږي..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "ولېږل شو. ملاتړ ټیم به په Telegram بوټ کې ځواب درکړي."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "حالت"
@@ -306,6 +326,10 @@ msgstr "تر نېټې (اختیاري)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "نالوستل شوي پیغامونه"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "تر ۵ فایلونو پورې، ټول ۵۰ MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

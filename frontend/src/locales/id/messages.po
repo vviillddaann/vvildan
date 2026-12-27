@@ -35,6 +35,10 @@ msgstr "kota kedatangan"
 msgid "Arrival country"
 msgstr "Negara kedatangan"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "Lampirkan foto atau video"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Kembali"
@@ -103,6 +107,10 @@ msgstr "Negara atau kota"
 msgid "Courier"
 msgstr "Kurir"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Hak cipta dilindungi."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "Dibuat"
@@ -150,6 +158,10 @@ msgstr "Formulir telah diserahkan!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "Sejak tanggal"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Bantuan"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "Belum ada pesan."
 msgid "No requests with this status."
 msgstr "Tidak ada permintaan dengan status ini."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Hanya foto dan video yang dapat dilampirkan"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Halaman"
@@ -283,6 +299,10 @@ msgstr "Pengirim"
 msgid "Sending..."
 msgstr "Mengirim..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Terkirim. Tim dukungan akan membalas di bot Telegram."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "Status"
@@ -306,6 +326,10 @@ msgstr "Sampai tanggal (opsional)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Pesan belum dibaca"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Maksimal 5 file, total 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

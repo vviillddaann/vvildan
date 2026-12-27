@@ -35,6 +35,10 @@ msgstr "Lungsod ng pagdating"
 msgid "Arrival country"
 msgstr "Bansa ng pagdating"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "Mag-attach ng mga larawan o video"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Bumalik"
@@ -103,6 +107,10 @@ msgstr "Bansa o lungsod"
 msgid "Courier"
 msgstr "Courier"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Nakalaan ang lahat ng karapatan."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "Nilikha"
@@ -150,6 +158,10 @@ msgstr "Naisumite ang form!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "Mula sa petsa"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Tulong"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "Wala pang mga mensahe."
 msgid "No requests with this status."
 msgstr "Walang mga kahilingan na may ganitong katayuan."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Mga larawan at video lang ang maaaring i-attach"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Pahina"
@@ -283,6 +299,10 @@ msgstr "Nagpadala"
 msgid "Sending..."
 msgstr "Ipinapadala..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Naipadala. Sasagot ang support sa Telegram bot."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "Katayuan"
@@ -306,6 +326,10 @@ msgstr "Hanggang petsa (opsyonal)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Mga hindi pa nababasang mensahe"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Hanggang 5 file, 50 MB ang kabuuan"
 
 #: src/i18n.js:82
 msgid "Updating..."

@@ -35,6 +35,10 @@ msgstr "Varış şehri"
 msgid "Arrival country"
 msgstr "Varış ülkesi"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "Fotoğraf veya video ekle"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Geri"
@@ -103,6 +107,10 @@ msgstr "Ülke veya şehir"
 msgid "Courier"
 msgstr "Kurye"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Tüm hakları saklıdır."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "Oluşturuldu"
@@ -150,6 +158,10 @@ msgstr "Form gönderildi!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "Tarihten itibaren"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Yardım"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "Henüz mesaj yok."
 msgid "No requests with this status."
 msgstr "Bu durumdaki istek yok."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Yalnızca fotoğraf ve video eklenebilir"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Sayfa"
@@ -283,6 +299,10 @@ msgstr "Gönderen"
 msgid "Sending..."
 msgstr "Gönderiliyor..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Gönderildi. Destek ekibi Telegram botunda yanıt verecek."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "Durum"
@@ -306,6 +326,10 @@ msgstr "Bitiş tarihi (isteğe bağlı)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Okunmamış mesajlar"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "En fazla 5 dosya, toplam 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

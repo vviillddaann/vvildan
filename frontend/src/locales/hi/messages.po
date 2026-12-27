@@ -35,6 +35,10 @@ msgstr "आगमन शहर"
 msgid "Arrival country"
 msgstr "आगमन देश"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "फ़ोटो या वीडियो जोड़ें"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "वापस"
@@ -103,6 +107,10 @@ msgstr "देश या शहर"
 msgid "Courier"
 msgstr "संदेशवाहक"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. सर्वाधिकार सुरक्षित।"
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "बनाया गया"
@@ -150,6 +158,10 @@ msgstr "फॉर्म जमा हो गया!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "की तिथि से"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "सहायता"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "अभी तक कोई संदेश नहीं है।"
 msgid "No requests with this status."
 msgstr "इस स्थिति के साथ कोई अनुरोध नहीं."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "केवल फ़ोटो और वीडियो ही जोड़े जा सकते हैं"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "पेज"
@@ -283,6 +299,10 @@ msgstr "प्रेषक"
 msgid "Sending..."
 msgstr "भेजा जा रहा है..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "भेज दिया गया। सहायता टीम Telegram बॉट में जवाब देगी।"
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "स्थिति"
@@ -306,6 +326,10 @@ msgstr "अंतिम तारीख (वैकल्पिक)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "बिना पढ़े संदेश"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "अधिकतम 5 फ़ाइलें, कुल 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

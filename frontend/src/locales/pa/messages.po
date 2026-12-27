@@ -35,6 +35,10 @@ msgstr "ਆਗਮਨ ਸ਼ਹਿਰ"
 msgid "Arrival country"
 msgstr "ਆਗਮਨ ਦੇਸ਼"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "ਫੋਟੋਆਂ ਜਾਂ ਵੀਡੀਓ ਨੱਥੀ ਕਰੋ"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "ਪਿੱਛੇ"
@@ -103,6 +107,10 @@ msgstr "ਦੇਸ਼ ਜਾਂ ਸ਼ਹਿਰ"
 msgid "Courier"
 msgstr "ਕੋਰੀਅਰ"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. ਸਾਰੇ ਹੱਕ ਰਾਖਵੇਂ ਹਨ।"
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "ਬਣਾਇਆ"
@@ -150,6 +158,10 @@ msgstr "ਫਾਰਮ ਸਪੁਰਦ ਕੀਤਾ!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "ਮਿਤੀ ਤੋਂ"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "ਮਦਦ"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "ਹਾਲੇ ਕੋਈ ਸੁਨੇਹੇ ਨਹੀਂ ਹਨ।"
 msgid "No requests with this status."
 msgstr "ਇਸ ਸਥਿਤੀ ਨਾਲ ਕੋਈ ਬੇਨਤੀ ਨਹੀਂ।"
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "ਸਿਰਫ਼ ਫੋਟੋਆਂ ਅਤੇ ਵੀਡੀਓ ਨੱਥੀ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "ਪੰਨਾ"
@@ -283,6 +299,10 @@ msgstr "ਭੇਜਣ ਵਾਲਾ"
 msgid "Sending..."
 msgstr "ਭੇਜਿਆ ਜਾ ਰਿਹਾ ਹੈ..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "ਭੇਜ ਦਿੱਤਾ ਗਿਆ। ਸਹਾਇਤਾ ਟੀਮ Telegram ਬੋਟ ਵਿੱਚ ਜਵਾਬ ਦੇਵੇਗੀ।"
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "ਸਥਿਤੀ"
@@ -306,6 +326,10 @@ msgstr "ਅੰਤਿਮ ਮਿਤੀ (ਵਿਕਲਪਿਕ)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "ਨਾ-ਪੜ੍ਹੇ ਸੁਨੇਹੇ"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "ਵੱਧ ਤੋਂ ਵੱਧ 5 ਫਾਈਲਾਂ, ਕੁੱਲ 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

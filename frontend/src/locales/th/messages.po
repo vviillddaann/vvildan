@@ -35,6 +35,10 @@ msgstr "เมืองที่มาถึง"
 msgid "Arrival country"
 msgstr "ประเทศที่มาถึง"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "แนบรูปภาพหรือวิดีโอ"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "ย้อนกลับ"
@@ -103,6 +107,10 @@ msgstr "ประเทศหรือเมือง"
 msgid "Courier"
 msgstr "จัดส่ง"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. สงวนลิขสิทธิ์"
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "สร้างแล้ว"
@@ -150,6 +158,10 @@ msgstr "ส่งแบบฟอร์มแล้ว!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "จากวันที่"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "ช่วยเหลือ"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "ยังไม่มีข้อความ"
 msgid "No requests with this status."
 msgstr "ไม่มีการร้องขอที่มีสถานะนี้"
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "แนบได้เฉพาะรูปภาพและวิดีโอ"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "หน้า"
@@ -283,6 +299,10 @@ msgstr "ผู้ส่ง"
 msgid "Sending..."
 msgstr "กำลังส่ง..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "ส่งแล้ว ฝ่ายสนับสนุนจะตอบกลับในบอท Telegram"
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "สถานะ"
@@ -306,6 +326,10 @@ msgstr "ถึงวันที่ (ไม่บังคับ)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "ข้อความที่ยังไม่ได้อ่าน"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "สูงสุด 5 ไฟล์ รวมไม่เกิน 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

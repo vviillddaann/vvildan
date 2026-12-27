@@ -35,6 +35,10 @@ msgstr "පැමිණීමේ නගරය"
 msgid "Arrival country"
 msgstr "පැමිණීමේ රට"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "ඡායාරූප හෝ වීඩියෝ අමුණන්න"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "ආපසු"
@@ -103,6 +107,10 @@ msgstr "රට හෝ නගරය"
 msgid "Courier"
 msgstr "කුරියර්"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. සියලුම හිමිකම් ඇවිරිණි."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "නිර්මාණය කළා"
@@ -150,6 +158,10 @@ msgstr "පෝරමය ඉදිරිපත් කළා!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "දින සිට"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "උදව්"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "තවම පණිවිඩ නොමැත."
 msgid "No requests with this status."
 msgstr "මෙම තත්ත්වය සමඟ ඉල්ලීම් නැත."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "ඇමිණිය හැක්කේ ඡායාරූප සහ වීඩියෝ පමණි"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "පිටුව"
@@ -283,6 +299,10 @@ msgstr "යවන්නා"
 msgid "Sending..."
 msgstr "යවමින්..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "යවන ලදී. සහාය කණ්ඩායම Telegram බොට් තුළ පිළිතුරු දෙනු ඇත."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "තත්ත්වය"
@@ -306,6 +326,10 @@ msgstr "අවසන් දිනය (විකල්ප)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "නොකියවූ පණිවිඩ"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "ගොනු 5ක් දක්වා, මුළු එකතුව 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

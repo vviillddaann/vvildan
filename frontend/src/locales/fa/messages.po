@@ -35,6 +35,10 @@ msgstr "شهر ورود"
 msgid "Arrival country"
 msgstr "کشور ورود"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "پیوست کردن عکس یا ویدیو"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "بازگشت"
@@ -103,6 +107,10 @@ msgstr "کشور یا شهر"
 msgid "Courier"
 msgstr "پیک"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. کلیه حقوق محفوظ است."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "ایجاد شد"
@@ -150,6 +158,10 @@ msgstr "فرم ارسال شد!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "از تاریخ"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "راهنما"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "هنوز پیامی وجود ندارد."
 msgid "No requests with this status."
 msgstr "هیچ درخواستی با این وضعیت وجود ندارد."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "فقط می‌توان عکس و ویدیو پیوست کرد"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "صفحه"
@@ -283,6 +299,10 @@ msgstr "فرستنده"
 msgid "Sending..."
 msgstr "در حال ارسال..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "ارسال شد. پشتیبانی در ربات Telegram پاسخ می‌دهد."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "وضعیت"
@@ -306,6 +326,10 @@ msgstr "تا تاریخ (اختیاری)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "پیام‌های خوانده‌نشده"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "حداکثر ۵ فایل، در مجموع ۵۰ مگابایت"
 
 #: src/i18n.js:82
 msgid "Updating..."

@@ -98,6 +98,7 @@ async def translate_topic_text(
     source_language: str,
     target_language: str,
     direction: str,
+    in_thread: bool = False,
 ) -> str:
     """Serialize translation calls and response-chain updates across all topics."""
     async with _translation_lock:
@@ -111,6 +112,7 @@ async def translate_topic_text(
             source_language=source_language,
             target_language=target_language,
             direction=direction,
+            in_thread=in_thread,
         )
 
 
@@ -148,15 +150,19 @@ async def _translate_in_chain(
     source_language: str,
     target_language: str,
     direction: str,
+    in_thread: bool = False,
 ) -> str:
     """Translate after the topic's last response and remember the new one."""
-    translated, response_id = translate_text(
+    translate = partial(
+        translate_text,
         text,
         source_language=source_language,
         target_language=target_language,
         direction=direction,
         previous_response_id=topic.last_openai_response_id,
     )
+    # The client blocks, which the API cannot afford: it serves other requests meanwhile.
+    translated, response_id = await asyncio.to_thread(translate) if in_thread else translate()
     if not await update_customer_topic_response_id(topic.topic_id, response_id):
         raise LookupError(f"Customer topic {topic.topic_id} was not found")
     return translated

@@ -35,6 +35,10 @@ msgstr "Orașul de sosire"
 msgid "Arrival country"
 msgstr "Țara de sosire"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "Atașează fotografii sau videoclipuri"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Înapoi"
@@ -103,6 +107,10 @@ msgstr "Țară sau oraș"
 msgid "Courier"
 msgstr "Curier"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Toate drepturile rezervate."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "Creat"
@@ -150,6 +158,10 @@ msgstr "Formular trimis!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "De la data"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Ajutor"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "Încă nu există mesaje."
 msgid "No requests with this status."
 msgstr "Nu există solicitări cu acest statut."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Pot fi atașate doar fotografii și videoclipuri"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Pagina"
@@ -283,6 +299,10 @@ msgstr "Expeditor"
 msgid "Sending..."
 msgstr "Se trimite..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Trimis. Echipa de asistență va răspunde în botul Telegram."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "Stare"
@@ -306,6 +326,10 @@ msgstr "Data de încheiere (opțional)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Mesaje necitite"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Până la 5 fișiere, 50 MB în total"
 
 #: src/i18n.js:82
 msgid "Updating..."

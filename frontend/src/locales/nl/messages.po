@@ -35,6 +35,10 @@ msgstr "Aankomst stad"
 msgid "Arrival country"
 msgstr "Land van aankomst"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "Foto’s of video’s bijvoegen"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Terug"
@@ -103,6 +107,10 @@ msgstr "Land of stad"
 msgid "Courier"
 msgstr "Koerier"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Alle rechten voorbehouden."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "Gemaakt"
@@ -150,6 +158,10 @@ msgstr "Formulier ingediend!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "Vanaf datum"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Help"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "Nog geen berichten."
 msgid "No requests with this status."
 msgstr "Geen verzoeken met deze status."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Alleen foto’s en video’s kunnen worden bijgevoegd"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Pagina"
@@ -283,6 +299,10 @@ msgstr "Afzender"
 msgid "Sending..."
 msgstr "Verzenden..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Verzonden. Support antwoordt in de Telegram-bot."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "Status"
@@ -306,6 +326,10 @@ msgstr "Einddatum (optioneel)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Ongelezen berichten"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Maximaal 5 bestanden, in totaal 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

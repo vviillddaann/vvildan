@@ -35,6 +35,10 @@ msgstr "Érkezés város"
 msgid "Arrival country"
 msgstr "Érkezési ország"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "Fotók vagy videók csatolása"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Vissza"
@@ -103,6 +107,10 @@ msgstr "Ország vagy város"
 msgid "Courier"
 msgstr "Futár"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Minden jog fenntartva."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "Létrehozva"
@@ -150,6 +158,10 @@ msgstr "Űrlap beküldve!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "A dátumtól kezdve"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Segítség"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "Még nincsenek üzenetek."
 msgid "No requests with this status."
 msgstr "Nincsenek ilyen állapotú kérések."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Csak fotók és videók csatolhatók"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "oldal"
@@ -283,6 +299,10 @@ msgstr "Feladó"
 msgid "Sending..."
 msgstr "Küldés..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Elküldve. Az ügyfélszolgálat a Telegram-botban válaszol."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "Állapot"
@@ -306,6 +326,10 @@ msgstr "Befejező dátum (nem kötelező)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Olvasatlan üzenetek"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Legfeljebb 5 fájl, összesen 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

@@ -35,6 +35,10 @@ msgstr "రాక నగరం"
 msgid "Arrival country"
 msgstr "రాక దేశం"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "ఫోటోలు లేదా వీడియోలను జత చేయండి"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "వెనుకకు"
@@ -103,6 +107,10 @@ msgstr "దేశం లేదా నగరం"
 msgid "Courier"
 msgstr "కొరియర్"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. అన్ని హక్కులూ ప్రత్యేకించబడ్డాయి."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "సృష్టించబడింది"
@@ -150,6 +158,10 @@ msgstr "ఫారమ్ సమర్పించబడింది!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "తేదీ నుండి"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "సహాయం"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "ఇంకా సందేశాలు లేవు."
 msgid "No requests with this status."
 msgstr "ఈ స్థితితో అభ్యర్థనలు లేవు."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "ఫోటోలు మరియు వీడియోలు మాత్రమే జత చేయవచ్చు"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "పేజీ"
@@ -283,6 +299,10 @@ msgstr "పంపినవారు"
 msgid "Sending..."
 msgstr "పంపుతోంది..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "పంపబడింది. సపోర్ట్ బృందం Telegram బాట్‌లో సమాధానం ఇస్తుంది."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "స్థితి"
@@ -306,6 +326,10 @@ msgstr "చివరి తేదీ (ఐచ్ఛికం)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "చదవని సందేశాలు"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "గరిష్ఠంగా 5 ఫైళ్లు, మొత్తం 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

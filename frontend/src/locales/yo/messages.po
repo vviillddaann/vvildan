@@ -35,6 +35,10 @@ msgstr "ilu dide"
 msgid "Arrival country"
 msgstr "Orilẹ-ede ti o de"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "So àwọn fọ́tò tàbí fídíò mọ́ ọn"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Padà"
@@ -103,6 +107,10 @@ msgstr "Orílẹ̀-èdè tàbí ìlú"
 msgid "Courier"
 msgstr "Oluranse"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Gbogbo ẹ̀tọ́ wà ní ìpamọ́."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "Ti ṣẹda"
@@ -150,6 +158,10 @@ msgstr "Fọọmu silẹ!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "Lati ọjọ"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Ìrànwọ́"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "Kò tíì sí ìfiránṣẹ́ kankan."
 msgid "No requests with this status."
 msgstr "Ko si awọn ibeere pẹlu ipo yii."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Àwọn fọ́tò àti fídíò nìkan ni a lè so mọ́ ọn"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Oju-iwe"
@@ -283,6 +299,10 @@ msgstr "Olufiranṣẹ"
 msgid "Sending..."
 msgstr "Ń firanṣẹ́..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "A ti fi ránṣẹ́. Ẹgbẹ́ ìrànwọ́ yóò fèsì nínú bot Telegram."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "Ipo"
@@ -306,6 +326,10 @@ msgstr "Dé ọjọ́ (àṣàyàn)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Àwọn ìfiránṣẹ́ tí a kò tíì kà"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "Títí dé fáìlì 5, 50 MB lápapọ̀"
 
 #: src/i18n.js:82
 msgid "Updating..."

@@ -35,6 +35,10 @@ msgstr "آمد شهر"
 msgid "Arrival country"
 msgstr "آمد ملڪ"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "فوٽو يا وڊيو ڳنڍيو"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "پوئتي"
@@ -103,6 +107,10 @@ msgstr "ملڪ يا شهر"
 msgid "Courier"
 msgstr "ڪوريئر"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. سڀ حق ۽ واسطا محفوظ آهن."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "ٺاهيل"
@@ -150,6 +158,10 @@ msgstr "فارم جمع ڪرايو!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "تاريخ کان"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "مدد"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "اڃا تائين ڪوبه پيغام ناهي."
 msgid "No requests with this status."
 msgstr "هن اسٽيٽس سان ڪا به درخواست ناهي."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "صرف فوٽو ۽ وڊيو ڳنڍي سگهجن ٿا"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "صفحو"
@@ -283,6 +299,10 @@ msgstr "موڪليندڙ"
 msgid "Sending..."
 msgstr "موڪلي رهيو آهي..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "موڪليو ويو. سپورٽ ٽيم Telegram بوٽ ۾ جواب ڏيندي."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "حيثيت"
@@ -306,6 +326,10 @@ msgstr "آخري تاريخ (اختياري)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "اڻ پڙهيل پيغام"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "وڌ ۾ وڌ 5 فائلون، ڪل 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

@@ -35,6 +35,10 @@ msgstr "Город прибытия"
 msgid "Arrival country"
 msgstr "Страна прибытия"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "Прикрепить фото или видео"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "Назад"
@@ -103,6 +107,10 @@ msgstr "Страна или город"
 msgid "Courier"
 msgstr "Курьер"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. Все права защищены."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "Создано"
@@ -150,6 +158,10 @@ msgstr "Форма отправлена!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "В период с даты"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "Помощь"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "Сообщений пока нет."
 msgid "No requests with this status."
 msgstr "Нет запросов с таким статусом."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "Прикрепить можно только фото и видео"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "Страница"
@@ -283,6 +299,10 @@ msgstr "Отправитель"
 msgid "Sending..."
 msgstr "Отправка..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "Отправлено. Поддержка ответит в Telegram-боте."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "Статус"
@@ -306,6 +326,10 @@ msgstr "Дата окончания (необязательно)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "Непрочитанные сообщения"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "До 5 файлов, всего не больше 50 МБ"
 
 #: src/i18n.js:82
 msgid "Updating..."

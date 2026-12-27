@@ -35,6 +35,10 @@ msgstr "ရောက်ရောက်ချင်းမြို့"
 msgid "Arrival country"
 msgstr "ဆိုက်ရောက်ဗီဇာ"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "ဓာတ်ပုံ သို့မဟုတ် ဗီဒီယို ပူးတွဲရန်"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "နောက်သို့"
@@ -103,6 +107,10 @@ msgstr "နိုင်ငံ သို့မဟုတ် မြို့"
 msgid "Courier"
 msgstr "ချော"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. မူပိုင်ခွင့်များ ရယူထားသည်။"
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "ဖန်တီးခဲ့သည်။"
@@ -150,6 +158,10 @@ msgstr "ဖောင်တင်ပြီးပါပြီ။"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "ရက်စွဲမှ"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "အကူအညီ"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "မက်ဆေ့ချ် မရှိသေးပါ။"
 msgid "No requests with this status."
 msgstr "ဤအခြေအနေအတွက် တောင်းဆိုချက်မရှိပါ။"
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "ဓာတ်ပုံနှင့် ဗီဒီယိုများကိုသာ ပူးတွဲနိုင်သည်"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "စာမျက်နှာ"
@@ -283,6 +299,10 @@ msgstr "ပေးပို့သူ"
 msgid "Sending..."
 msgstr "ပို့နေသည်..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "ပို့ပြီးပါပြီ။ အကူအညီအဖွဲ့က Telegram bot တွင် ပြန်ကြားပါမည်။"
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "အဆင့်အတန်း"
@@ -306,6 +326,10 @@ msgstr "နောက်ဆုံးရက် (ရွေးချယ်နို�
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "မဖတ်ရသေးသော မက်ဆေ့ချ်များ"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "ဖိုင် 5 ခုအထိ၊ စုစုပေါင်း 50 MB"
 
 #: src/i18n.js:82
 msgid "Updating..."

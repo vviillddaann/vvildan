@@ -152,6 +152,7 @@ The frontend Nginx supports both preserved and stripped `/webapp/` proxy prefixe
 and serves the app at `/` as well. The public reverse proxy must route the homepage
 to this frontend instead of the default Nginx welcome page. See
 [`deploy/nginx/labhealth-locations.conf`](deploy/nginx/labhealth-locations.conf) for
-the location block to install in your existing HTTPS server configuration.
+the location blocks to install in your existing HTTPS server configuration. Without the
+`/api/support` block, attachments over 1 MB are refused.
 Do not use `Cross-Origin-Opener-Policy: same-origin`; Telegram's popup needs
 `same-origin-allow-popups` or no COOP header.

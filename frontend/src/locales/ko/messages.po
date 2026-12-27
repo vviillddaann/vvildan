@@ -35,6 +35,10 @@ msgstr "도착 도시"
 msgid "Arrival country"
 msgstr "도착 국가"
 
+#: src/i18n.js:117
+msgid "Attach photos or videos"
+msgstr "사진 또는 동영상 첨부"
+
 #: src/i18n.js:111
 msgid "Back"
 msgstr "뒤로"
@@ -103,6 +107,10 @@ msgstr "국가 또는 도시"
 msgid "Courier"
 msgstr "급사"
 
+#: src/i18n.js:120
+msgid "Courier Bot. All rights reserved."
+msgstr "Courier Bot. 모든 권리 보유."
+
 #: src/i18n.js:86
 msgid "Created"
 msgstr "생성됨"
@@ -150,6 +158,10 @@ msgstr "양식이 제출되었습니다!"
 #: src/i18n.js:37
 msgid "From date"
 msgstr "날짜부터"
+
+#: src/i18n.js:116
+msgid "Help"
+msgstr "도움말"
 
 #: src/i18n.js:77
 msgid "I will take luggage"
@@ -223,6 +235,10 @@ msgstr "아직 메시지가 없습니다."
 msgid "No requests with this status."
 msgstr "이 상태의 요청이 없습니다."
 
+#: src/i18n.js:121
+msgid "Only photos and videos can be attached"
+msgstr "사진과 동영상만 첨부할 수 있습니다"
+
 #: src/i18n.js:91
 msgid "Page"
 msgstr "페이지"
@@ -283,6 +299,10 @@ msgstr "보내는 사람"
 msgid "Sending..."
 msgstr "보내는 중..."
 
+#: src/i18n.js:119
+msgid "Sent. Support will reply in the Telegram bot."
+msgstr "전송되었습니다. 지원팀이 Telegram 봇에서 답변합니다."
+
 #: src/i18n.js:87
 msgid "Status"
 msgstr "상태"
@@ -306,6 +326,10 @@ msgstr "종료일(선택 사항)"
 #: src/i18n.js:112
 msgid "Unread messages"
 msgstr "읽지 않은 메시지"
+
+#: src/i18n.js:118
+msgid "Up to 5 files, 50 MB in total"
+msgstr "파일 최대 5개, 총 50MB"
 
 #: src/i18n.js:82
 msgid "Updating..."
