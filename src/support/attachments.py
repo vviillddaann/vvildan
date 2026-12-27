@@ -4,9 +4,16 @@ from fastapi import HTTPException, UploadFile, status
 
 from src.support import schemas
 
+# Phone and video formats that some browsers send without their type.
+UNTYPED_MEDIA_SUFFIXES = (".heic", ".heif", ".mkv")
+
 
 def _is_media(upload: UploadFile) -> bool:
-    return (upload.content_type or "").startswith(("image/", "video/"))
+    content_type = upload.content_type or ""
+    if content_type.startswith(("image/", "video/")):
+        return True
+    name = (upload.filename or "").lower()
+    return content_type == "application/octet-stream" and name.endswith(UNTYPED_MEDIA_SUFFIXES)
 
 
 def _check_uploads(uploads: list[UploadFile]) -> None:

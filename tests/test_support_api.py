@@ -48,6 +48,28 @@ async def test_unacceptable_message_is_refused(
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("body", "files"),
+    [
+        # As long as the text field allows: there a line break counts once.
+        ("\r\n".join("x" for _ in range(1000)), []),
+        ("Hi", [("files", ("IMG.HEIC", b"x", "application/octet-stream"))]),
+    ],
+)
+async def test_message_the_app_allows_is_accepted(auth_ac, monkeypatch, body, files) -> None:
+    deliver = AsyncMock()
+    monkeypatch.setattr(service, "deliver_support_message", deliver)
+
+    response = await auth_ac.client.post(
+        "/api/support", data={"kind": "help", "body": body}, files=files or None
+    )
+
+    assert response.status_code == 202
+    await asyncio.gather(*background._tasks)
+    assert "\r" not in deliver.await_args.args[1].body
+
+
+@pytest.mark.asyncio
 async def test_attachments_over_the_total_limit_are_refused(auth_ac, monkeypatch) -> None:
     monkeypatch.setattr(schemas, "MAX_ATTACHMENTS_BYTES", len(b"photo bytes") * 2 - 1)
 

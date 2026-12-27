@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import api from './api'
 
 const MAX_FILES = 5
@@ -18,6 +18,11 @@ function SupportForm({ kind, page, onClose, t }) {
   const [body, setBody] = useState('')
   const [files, setFiles] = useState([])
   const [sending, setSending] = useState(false)
+  const openRef = useRef(false)
+  useEffect(() => {
+    openRef.current = true
+    return () => { openRef.current = false }
+  }, [])
   const overLimit = files.length > MAX_FILES
     || files.reduce((total, file) => total + file.size, 0) > MAX_FILES_BYTES
 
@@ -42,7 +47,8 @@ function SupportForm({ kind, page, onClose, t }) {
     try {
       await api.post('/api/support', form)
       alert(t.supportSent)
-      onClose()
+      // If this window was closed while sending, another may be open by now.
+      if (openRef.current) onClose()
     } catch (error) {
       console.error('Failed to write to support:', error)
       alert(error.response?.status === 413 ? t.attachLimit : t.failedToSendMessage)

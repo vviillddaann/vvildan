@@ -1,8 +1,9 @@
+import asyncio
 import logging
 from functools import partial
 
 from aiogram import Bot
-from aiogram.exceptions import TelegramBadRequest
+from aiogram.exceptions import TelegramBadRequest, TelegramRetryAfter
 from aiogram.types import BufferedInputFile
 
 from bot import topics
@@ -14,13 +15,25 @@ UPLOAD_TIMEOUT_SECONDS = 180
 MAX_PHOTO_BYTES = 10_485_760
 
 
+async def retry_after_flood_limit(make_request, bot: Bot, method):
+    """Request middleware: a report is several posts, which can reach Telegram's limit."""
+    try:
+        return await make_request(bot, method)
+    except TelegramRetryAfter as error:
+        await asyncio.sleep(error.retry_after)
+        return await make_request(bot, method)
+
+
 async def _send_attachment(bot: Bot, topic_id: int, attachment: schemas.Attachment) -> None:
     document = BufferedInputFile(attachment.file_bytes, filename=attachment.name)
     send_file = partial(bot.send_document, document=document)
     send = send_file
     if attachment.content_type.startswith("video/"):
         send = partial(bot.send_video, video=document)
-    elif len(attachment.file_bytes) <= MAX_PHOTO_BYTES:
+    elif (
+        attachment.content_type.startswith("image/")
+        and len(attachment.file_bytes) <= MAX_PHOTO_BYTES
+    ):
         send = partial(bot.send_photo, photo=document)
 
     target = {

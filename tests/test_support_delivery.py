@@ -5,9 +5,10 @@ from unittest.mock import AsyncMock
 
 import pytest
 import pytest_asyncio
-from aiogram.exceptions import TelegramBadRequest
+from aiogram.exceptions import TelegramBadRequest, TelegramRetryAfter
+from sqlalchemy.exc import IntegrityError
 
-from bot import translation, utils
+from bot import topics, translation, utils
 from src import background, database
 from src.support import delivery, schemas, service
 from tests import fake_telegram
@@ -152,3 +153,32 @@ async def test_large_photo_goes_as_a_file(monkeypatch) -> None:
 
     bot.send_photo.assert_not_awaited()
     bot.send_document.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_request_over_the_flood_limit_is_repeated(monkeypatch) -> None:
+    pause = AsyncMock()
+    monkeypatch.setattr(delivery.asyncio, "sleep", pause)
+    flood = TelegramRetryAfter(method=None, message="Too Many Requests", retry_after=7)
+    make_request = AsyncMock(side_effect=[flood, "sent"])
+
+    assert await delivery.retry_after_flood_limit(make_request, None, None) == "sent"
+
+    pause.assert_awaited_once_with(7)
+
+
+@pytest.mark.asyncio
+async def test_topic_that_the_bot_opened_meanwhile_is_used(monkeypatch) -> None:
+    taken = IntegrityError("insert", None, Exception())
+    monkeypatch.setattr(topics, "create_customer_tg_topic", AsyncMock(side_effect=taken))
+    monkeypatch.setattr(
+        topics, "get_topic_id_by_customer_chat_id", AsyncMock(side_effect=[None, TOPIC_ID])
+    )
+    created = SimpleNamespace(message_thread_id=TOPIC_ID + 1)
+    bot = SimpleNamespace(create_forum_topic=AsyncMock(return_value=created))
+
+    topic_id = await topics.get_or_create_topic(
+        bot, 1, display_name="User", username=None, language_code=None
+    )
+
+    assert topic_id == TOPIC_ID

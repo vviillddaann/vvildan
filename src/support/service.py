@@ -9,7 +9,7 @@ from src.config import get_settings
 from src.database import User
 from src.support import schemas
 from src.support.attachments import read_attachments
-from src.support.delivery import send_attachments
+from src.support.delivery import retry_after_flood_limit, send_attachments
 
 HEADINGS = (
     (schemas.SupportKind.help, "🆘 Help request (web app)"),
@@ -91,4 +91,5 @@ async def deliver_support_message(
 ) -> None:
     """Post a web app user's message in their topic, where support can reply to it."""
     async with Bot(token=get_settings().BOT_TOKEN.get_secret_value()).context() as bot:
+        bot.session.middleware(retry_after_flood_limit)
         await _post_to_topic(bot, user, form, attachments)
