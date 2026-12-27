@@ -365,6 +365,7 @@
 
 .app-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -372,6 +373,13 @@
   padding-top: 24px;
   color: #737b85;
   font-size: 12px;
+}
+
+/* The line above the footer. Drawn inside it, to keep the space over the line. */
+.app-footer::before {
+  content: '';
+  flex-basis: 100%;
+  border-top: 1px solid #e3e6ea;
 }
 
 .app-footer button,
