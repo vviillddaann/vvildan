@@ -206,3 +206,18 @@ async def test_message_survives_a_failed_topic_header(database) -> None:
     )
 
     assert topic_id == TOPIC_ID
+
+
+@pytest.mark.asyncio
+@pytest.mark.usefixtures("database")
+async def test_failed_username_lookup_still_opens_a_topic() -> None:
+    unknown = TelegramBadRequest(method=None, message="chat not found")
+    bot = SimpleNamespace(
+        get_chat=AsyncMock(side_effect=unknown),
+        create_forum_topic=AsyncMock(return_value=SimpleNamespace(message_thread_id=TOPIC_ID)),
+        send_message=AsyncMock(),
+    )
+    user = database.User(tg_id=1, name="User")
+
+    assert await service._topic_of(bot, user) == TOPIC_ID
+    assert "Username: none" in bot.send_message.await_args.kwargs["text"]

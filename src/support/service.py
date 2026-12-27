@@ -1,7 +1,8 @@
-import asyncio
 import logging
+from contextlib import suppress
 
 from aiogram import Bot
+from aiogram.exceptions import TelegramAPIError
 from fastapi import HTTPException, status
 
 from bot import topics, translation, utils
@@ -13,8 +14,8 @@ from src.support.attachments import read_attachments
 from src.support.delivery import retry_after_flood_limit, send_attachments
 
 HEADING = "🆘 Help request (web app)"
-# A large video takes much longer to upload than the other Telegram calls.
-DELIVERY_TIMEOUT_SECONDS = 1200
+# Longer than five uploads that each time out, are refused and are sent again as files.
+DELIVERY_TIMEOUT_SECONDS = 2100
 
 
 async def send_support_message(user: User, form: schemas.SupportForm) -> None:
@@ -31,7 +32,7 @@ async def send_support_message(user: User, form: schemas.SupportForm) -> None:
     delivery.add_done_callback(lambda _: limits.release(user.id))
 
 
-async def _start_delivery(user: User, form: schemas.SupportForm) -> asyncio.Task:
+async def _start_delivery(user: User, form: schemas.SupportForm):
     attachments = await read_attachments(form.files)
     return run_in_background(
         deliver_support_message(user, form, attachments),
@@ -68,12 +69,15 @@ async def _topic_of(bot: Bot, user: User) -> int:
         return topic_id
 
     # `user.username` is a login name for the admin page, so Telegram is asked for its own.
-    chat = await bot.get_chat(user.tg_id)
+    username = None
+    # It is only shown in the topic header, so the message goes on without it.
+    with suppress(TelegramAPIError):
+        username = (await bot.get_chat(user.tg_id)).username
     return await topics.get_or_create_topic(
         bot,
         user.tg_id,
         display_name=user.name,
-        username=chat.username,
+        username=username,
         language_code=user.language_code,
     )
 
