@@ -23,4 +23,5 @@ from what its author says about it. Only read: the author makes the fixes and me
    - `changes needed`: the findings that block it;
    - `human review`: you cannot tell whether it is safe, or it should be rated `high` and is not.
 
-   A `high` rating is no reason for `human review` by itself, as the user reviews those anyway.
+   The user approves every `medium` and `high` change before it is merged, so a `high` rating is
+   no reason for `human review` by itself.

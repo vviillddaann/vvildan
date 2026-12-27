@@ -1,16 +1,31 @@
 """Run the deploy commands in a local checkout, with real git and a `docker` that only records."""
 
+import fcntl
 import os
+import re
 import subprocess
+import time
+from types import SimpleNamespace
 
 import pytest
 
 from fabfile import APP_PATH, deploy_dev
 
+# Like `docker compose`, it reports on stderr. `down` waits for the file named in $HOLD.
 STUB = """#!/bin/sh
 echo "$2" >> "{log}"
+echo "docker $*" >&2
+if [ "$2" = down ] && [ -n "$HOLD" ]; then
+    while [ ! -e "$HOLD" ]; do sleep 0.05; done
+fi
 [ "$2" != "$FAILING" ]
 """
+
+
+def localize(server, command):
+    """Turn a command for the VPS into one for the local checkout."""
+    assert APP_PATH in command
+    return command.replace(APP_PATH, str(server.root / "app"))
 
 
 class Server:
@@ -57,9 +72,11 @@ class Server:
 
     def run(self, command):
         """What Fabric's connection does: run the command, and raise if it fails."""
-        assert APP_PATH in command
-        local = command.replace(APP_PATH, str(self.root / "app"))
-        self.output.append(self.sh(local))
+        try:
+            self.output.append(self.sh(localize(self, command)))
+        except subprocess.CalledProcessError as error:
+            self.output.append(error.stdout.strip())
+            raise
 
     def deploy(self, failing="", **options):
         self.env["FAILING"] = failing
@@ -70,6 +87,31 @@ class Server:
 
     def docker(self):
         return self.log.read_text().split() if self.log.exists() else []
+
+
+def start_deploy(server, **env):
+    """Start a deploy as a separate process, for a test to interfere with."""
+    sent = []
+    deploy_dev.body(SimpleNamespace(run=sent.append))
+    return subprocess.Popen(
+        ["sh", "-c", localize(server, sent[0])],
+        cwd=server.root,
+        env={**server.env, "FAILING": "", **env},
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+
+
+def recorded(server):
+    """The last commit the server notes as having come up."""
+    return (server.root / "app" / ".git" / "deployed").read_text().strip()
+
+
+def printed(server):
+    """The commit that a deploy named to go back to."""
+    found = re.search(r"^Go back to: (\S+)$", server.output[0], re.MULTILINE)
+    return found.group(1) if found else ""
 
 
 @pytest.fixture
@@ -86,12 +128,49 @@ def test_deploys_the_tip_of_dev_by_default(server):
     assert server.docker()[:3] == ["build", "down", "up"]
 
 
-def test_prints_first_the_commit_to_go_back_to(server):
+def test_names_the_commit_to_go_back_to(server):
     server.commit("new")
 
     server.deploy()
 
-    assert server.output[0] == server.old
+    assert printed(server) == server.old
+
+
+def test_a_failed_up_keeps_the_commit_to_go_back_to(server):
+    server.commit("broken")
+    with pytest.raises(subprocess.CalledProcessError):
+        server.deploy(failing="up")
+    server.output.clear()
+
+    with pytest.raises(subprocess.CalledProcessError):
+        server.deploy(failing="up")
+
+    assert printed(server) == server.old
+
+
+def test_an_interrupted_deploy_keeps_the_commit_to_go_back_to(server):
+    good = server.commit("good")
+    server.deploy()
+    unbuilt = server.commit("unbuilt")
+    # What a connection lost during the build leaves behind.
+    server.sh(f"git fetch -q && git reset -q --hard {unbuilt}", server.root / "app")
+    server.output.clear()
+
+    server.deploy()
+
+    assert printed(server) == good
+
+
+def test_a_refused_deploy_prints_no_commit_to_go_back_to(server):
+    older = server.commit("older")
+    server.commit("newer")
+    server.deploy()
+    server.output.clear()
+
+    with pytest.raises(subprocess.CalledProcessError):
+        server.deploy(commit=older)
+
+    assert printed(server) == ""
 
 
 def test_a_failed_build_leaves_the_old_app_and_checkout(server):
@@ -102,6 +181,40 @@ def test_a_failed_build_leaves_the_old_app_and_checkout(server):
 
     assert server.docker() == ["build"]
     assert server.head() == server.old
+    assert recorded(server) == server.old
+
+
+def test_a_connection_lost_during_the_restart_does_not_stop_it(server):
+    tip = server.commit("new")
+    release = server.root / "release"
+    process = start_deploy(server, HOLD=str(release))
+    while "down" not in server.docker():
+        assert process.poll() is None
+        time.sleep(0.05)
+
+    process.stdout.close()
+    process.stderr.close()
+    release.touch()
+    process.wait(timeout=30)
+
+    assert server.docker()[:3] == ["build", "down", "up"]
+    assert recorded(server) == tip
+
+
+def test_a_deploy_waits_for_the_one_running_on_the_server(server):
+    tip = server.commit("new")
+    with (server.root / "app" / ".git" / "deploy.lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        process = start_deploy(server)
+
+        assert "Waiting" in process.stderr.readline()
+        assert server.head() == server.old
+        assert server.docker() == []
+
+    process.communicate(timeout=30)
+
+    assert process.returncode == 0
+    assert server.head() == tip
 
 
 def test_deploys_the_given_commit(server):
@@ -139,3 +252,4 @@ def test_goes_back_when_asked(server):
     server.deploy(commit=server.old, back=True)
 
     assert server.head() == server.old
+    assert recorded(server) == server.old

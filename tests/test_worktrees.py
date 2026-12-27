@@ -5,7 +5,6 @@ import os
 import shutil
 import subprocess
 import sys
-import threading
 from pathlib import Path
 
 import pytest
@@ -124,29 +123,6 @@ def test_task_is_finished_from_a_worktree(worktree, env):
     moved = calls(worktree)[-1]
     assert moved["name"] == "move_doing"
     assert "Do the work" in moved["arguments"]["comment"]
-
-
-def deploy(order, name):
-    with fabfile.deploy_lock():
-        order.append(name)
-
-
-def test_second_deploy_waits_for_the_first(worktree, monkeypatch):
-    main = worktree.parents[2]
-    order = []
-    waiting = threading.Event()
-    monkeypatch.setattr(fabfile.logging, "warning", lambda message: waiting.set())
-
-    monkeypatch.chdir(worktree)
-    with fabfile.deploy_lock():
-        monkeypatch.chdir(main)
-        thread = threading.Thread(target=deploy, args=(order, "second"))
-        thread.start()
-        assert waiting.wait(timeout=30)
-        order.append("first")
-    thread.join(timeout=10)
-
-    assert order == ["first", "second"]
 
 
 class LocalServer:
