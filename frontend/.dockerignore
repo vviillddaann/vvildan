@@ -1,3 +1,6 @@
+# Local settings for `npm run dev`: Vite would compile them into the built app.
+.env
+.env.*
 node_modules
 dist
 .git

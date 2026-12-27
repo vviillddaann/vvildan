@@ -1,0 +1,14 @@
+# Changes to compose.yaml for checking the UI in a browser. Compose reads this file only when it
+# is named, so deploys never use it. Start and stop the stack with scripts/ui_stack.sh.
+name: courier-ui
+
+services:
+  api:
+    environment:
+      MODE: DEV
+      # Not real credentials, so this stack cannot reach Telegram or spend on OpenAI.
+      BOT_TOKEN: "1:ui-check"
+      SUPPORT_GROUP_ID: "-1"
+      OPENAI_API_KEY: ""
+      # The user that /api/auth/dev-login signs in; scripts/ui_stack.sh creates it.
+      DEV_CHAT_ID: "1000000001"

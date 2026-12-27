@@ -6,6 +6,17 @@
         "${CLAUDE_PROJECT_DIR:-.}/.claude/courier-mcp.sh"
       ]
     },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.88",
+        "--headless",
+        "--isolated",
+        "--allowed-origins",
+        "http://localhost:*;http://127.0.0.1:*"
+      ]
+    },
     "google-drive": {
       "type": "http",
       "url": "https://drivemcp.googleapis.com/mcp/v1",

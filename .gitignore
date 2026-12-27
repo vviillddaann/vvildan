@@ -19,5 +19,7 @@ backups/**/*.sql
 
 # Local-only notes
 .local/
+# Screenshots and logs of the Playwright MCP browser
+.playwright-mcp/
 # Git worktrees of parallel Claude Code sessions
 .claude/worktrees/
