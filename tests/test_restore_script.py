@@ -17,7 +17,9 @@ esac
 """
 
 
-def restore(tmp_path: Path, answer: str) -> tuple[subprocess.CompletedProcess[str], Path]:
+def restore(
+    tmp_path: Path, answer: str, *, with_path: bool = True
+) -> tuple[subprocess.CompletedProcess[str], Path]:
     docker = tmp_path / "docker"
     docker.write_text(FAKE_DOCKER)
     docker.chmod(0o700)
@@ -26,8 +28,11 @@ def restore(tmp_path: Path, answer: str) -> tuple[subprocess.CompletedProcess[st
     restored = tmp_path / "restored"
     search_path = os.pathsep.join((str(tmp_path), os.environ["PATH"]))
     env = {"PATH": search_path, "RESTORED": str(restored)}
+    command = ["sh", str(SCRIPT)]
+    if with_path:
+        command.append(str(dump))
     process = subprocess.run(
-        ["sh", str(SCRIPT), str(dump)],
+        command,
         input=answer,
         capture_output=True,
         text=True,
@@ -49,4 +54,12 @@ def test_piped_confirmation_restores_the_backup(tmp_path: Path) -> None:
 def test_nothing_is_restored_without_a_yes(tmp_path: Path, answer: str) -> None:
     _, restored = restore(tmp_path, answer)
 
+    assert not restored.exists()
+
+
+def test_without_a_path_it_prints_the_usage(tmp_path: Path) -> None:
+    process, restored = restore(tmp_path, "y\n", with_path=False)
+
+    assert process.returncode != 0
+    assert "Usage:" in process.stderr
     assert not restored.exists()
