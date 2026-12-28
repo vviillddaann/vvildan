@@ -231,8 +231,9 @@ installed version and need `uv sync` first.
 - The project on the VPS is located at `/home/bikmetle/vvildan`
 - Logs hold users' data. Read the VPS logs only with `sh .claude/skills/fix/logs.sh`, which masks
   it: not with `docker compose logs`, `journalctl` or from the files on the VPS.
-- The services log to journald, which keeps their lines across deploys. The script reads them
-  there with sudo, or with `--running` only those of the running containers.
+- The services log to journald, which keeps their lines across deploys, for about 14 days
+  (`deploy/journald/retention.conf`, installed on the VPS by hand as in `README.md`). The script
+  reads them there with sudo, or with `--running` only those of the running containers.
 - `/logs` reports the state of each service and the recent errors, changing nothing.
 
 ## Deploy to VPS
