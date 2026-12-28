@@ -94,7 +94,8 @@ def worktree(tmp_path, env):
 
 def calls(worktree):
     log = worktree.parents[3] / "obsidian-vps" / "mcp" / "calls.jsonl"
-    return [json.loads(line) for line in log.read_text().splitlines()]
+    lines = log.read_text().splitlines() if log.exists() else []
+    return [json.loads(line) for line in lines]
 
 
 def test_courier_mcp_finds_the_notes_repo_from_a_worktree(worktree, env):
@@ -102,6 +103,15 @@ def test_courier_mcp_finds_the_notes_repo_from_a_worktree(worktree, env):
     run(env, worktree, "sh", ".claude/courier-mcp.sh", stdin=f"{request}\n")
 
     assert calls(worktree) == [{"name": "list_todo"}]
+
+
+def make_task_branch(env, checkout):
+    """Start the card's task, commit on its branch and push it, as for a pull request."""
+    run(env, checkout, sys.executable, ".claude/task.py", "start", CARD)
+    (checkout / "work.txt").write_text("done")
+    run(env, checkout, "git", "add", ".")
+    run(env, checkout, "git", "commit", "-m", "Do the work")
+    run(env, checkout, "git", "push", "origin", BRANCH)
 
 
 def test_task_is_finished_from_a_worktree(worktree, env):
@@ -123,6 +133,48 @@ def test_task_is_finished_from_a_worktree(worktree, env):
     moved = calls(worktree)[-1]
     assert moved["name"] == "move_doing"
     assert "Do the work" in moved["arguments"]["comment"]
+
+
+@pytest.mark.parametrize("merge", ["--no-ff", "--ff-only"])
+def test_local_merge_keeps_the_branch_until_origin_has_it(worktree, env, merge):
+    """Deleting it on GitHub earlier would close its pull request as unmerged."""
+    main = worktree.parents[2]
+    make_task_branch(env, main)
+    run(env, main, "git", "switch", "dev")
+    run(env, main, "git", "merge", merge, BRANCH)
+
+    output = run(env, main, sys.executable, ".claude/task.py", "done")
+
+    assert f"Kept {BRANCH}: it is merged into dev here but not on GitHub" in output
+    assert run(env, main, "git", "branch", "--list", BRANCH) != ""
+    assert run(env, main, "git", "ls-remote", "--heads", "origin", BRANCH) != ""
+    assert calls(worktree) == []
+
+    # Stands for the commits reaching origin/dev.
+    run(env, main, "git", "push", "origin", "dev")
+    output = run(env, main, sys.executable, ".claude/task.py", "done")
+
+    assert f"Deleted {BRANCH} here and on origin" in output
+    assert run(env, main, "git", "ls-remote", "--heads", "origin", BRANCH) == ""
+    assert calls(worktree)[-1]["name"] == "move_doing"
+
+
+def test_pulling_a_merge_made_on_github_finishes_the_task(worktree, env):
+    """The `post-merge` hook needs no extra step: the pull updates origin/dev before it runs."""
+    main = worktree.parents[2]
+    make_task_branch(env, main)
+    run(env, main, "git", "push", "origin", f"{BRANCH}:dev")
+    # As before the pull: this checkout has not seen the merge on origin yet.
+    run(env, main, "git", "update-ref", "refs/remotes/origin/dev", "dev")
+    run(env, main, "git", "switch", "dev")
+    hook = main / ".git" / "hooks" / "post-merge"
+    hook.write_text(f"#!/bin/sh\nexec {sys.executable} .claude/task.py done\n")
+    hook.chmod(0o755)
+
+    run(env, main, "git", "pull", "--ff-only", "origin", "dev")
+
+    assert run(env, main, "git", "branch", "--list", BRANCH) == ""
+    assert calls(worktree)[-1]["name"] == "move_doing"
 
 
 class LocalServer:

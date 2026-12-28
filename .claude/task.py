@@ -2,8 +2,9 @@
 """Tie the courier task board to git branches.
 
 python3 .claude/task.py start "<note file name>"   switch to the card's branch, creating it
-python3 .claude/task.py done                       for merged branches: move the card to done
-                                                   with what was done, and delete the branch
+python3 .claude/task.py done                       for branches merged into origin/dev: move the
+                                                   card to done with what was done, and delete
+                                                   the branch
 """
 
 import fcntl
@@ -14,7 +15,9 @@ import sys
 from pathlib import Path
 
 MCP = Path(__file__).with_name("courier-mcp.sh")
-DEV_REFS = ("dev", "origin/dev")
+# What GitHub has. A merge into the local `dev` alone does not finish a task: deleting its branch
+# then would close its pull request as unmerged.
+DEV = "origin/dev"
 
 
 def branch_name(note: str) -> str:
@@ -76,23 +79,37 @@ def is_ancestor(commit: str, ref: str) -> bool:
     return subprocess.run(command, capture_output=True).returncode == 0
 
 
-def in_dev(commit: str) -> bool:
-    return any(is_ancestor(commit, dev) for dev in DEV_REFS)
+def has_commits(branch: str) -> bool:
+    """True if commits were made on the branch.
 
-
-def is_merged(branch: str) -> bool:
-    """True if commits were made on the branch and it is now part of dev.
-
-    A branch that was only just created is also part of dev, so ancestry alone is not enough:
-    the branch's reflog must show a commit.
+    A branch that was only just created is also part of dev, so ancestry alone does not show
+    that it was merged.
     """
     log = git("reflog", "show", "--format=%gs", f"refs/heads/{branch}")
-    return any(line.startswith("commit") for line in log.splitlines()) and in_dev(branch)
+    return any(line.startswith("commit") for line in log.splitlines())
 
 
-def branch_base(tip: str, dev: str, reflog: list[list[str]]) -> str:
+def merged_branches() -> list[str]:
+    """Task branches that are part of origin/dev. Says why one merged only here is kept."""
+    merged = []
+    for branch in git("for-each-ref", "--format=%(refname:short)", "refs/heads/task/").split():
+        if not has_commits(branch):
+            continue
+        if is_ancestor(branch, DEV):
+            merged.append(branch)
+        elif is_ancestor(branch, "dev"):
+            print(
+                f"Kept {branch}: it is merged into dev here but not on GitHub, which takes "
+                "changes to dev only through a pull request. Undo the local merge (on dev: "
+                "git reset --keep origin/dev, which drops every commit that only the local dev "
+                "has), push the branch, merge its pull request on GitHub, then git pull."
+            )
+    return merged
+
+
+def branch_base(tip: str, reflog: list[list[str]]) -> str:
     """The dev commit that the branch's own work starts from. `reflog` is newest first."""
-    for line in git("log", "--merges", "--format=%H %P", f"{tip}..{dev}").splitlines():
+    for line in git("log", "--merges", "--format=%H %P", f"{tip}..{DEV}").splitlines():
         _, first, *others = line.split()
         if tip in others:
             return git("merge-base", first, tip)
@@ -111,10 +128,9 @@ def github_url() -> str:
 def describe(branch: str) -> str:
     """Markdown for the done card: the branch, its dates and what its commits did."""
     tip = git("rev-parse", branch)
-    dev = next(ref for ref in DEV_REFS if is_ancestor(tip, ref))
     log = git("reflog", "show", "--date=short", "--format=%H%x09%gd%x09%gs", f"refs/heads/{branch}")
     reflog = [line.split("\t", 2) for line in log.splitlines()]
-    base = branch_base(tip, dev, reflog)
+    base = branch_base(tip, reflog)
     url = github_url()
 
     records = git(
@@ -158,8 +174,7 @@ def done() -> None:
 
 
 def finish_merged() -> None:
-    branches = git("for-each-ref", "--format=%(refname:short)", "refs/heads/task/").split()
-    merged = [branch for branch in branches if is_merged(branch)]
+    merged = merged_branches()
     if not merged:
         return  # nothing to do, so no network calls on an ordinary merge
 
@@ -176,7 +191,7 @@ def finish_merged() -> None:
             print(f"Kept {branch}: {len(matching)} cards in doing match it, expected 1.")
         elif path := git("for-each-ref", "--format=%(worktreepath)", f"refs/heads/{branch}"):
             print(f"Kept {branch}: it is checked out in {path}. Switch away there and run again.")
-        elif remote and not in_dev(remote):
+        elif remote and not is_ancestor(remote, DEV):
             print(f"Kept {branch}: origin/{branch} has commits that are not in dev.")
         else:
             # Each step can be repeated, so a failure is fixed by running `done` again.

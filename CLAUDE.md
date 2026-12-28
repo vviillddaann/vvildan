@@ -213,10 +213,12 @@ installed version and need `uv sync` first.
 - Run `/task <title or description>` to start a task: it takes the matching card from `doing` or
   `todo`, or creates it, creates its branch and continues with the `fix`, `feature` or `other`
   workflow.
-- Merging a task branch into `dev` moves its card to `done`, adds the commits, dates and a GitHub
-  link to it, and deletes the branch. This is a `post-merge` hook, enabled once per clone with
-  `uv run pre-commit install`. To run it by hand, as a git worktree has to
-  (`.claude/skills/task/ship.md`): `python3 .claude/task.py done`.
+- Once a task branch is part of `origin/dev`, its card moves to `done`, gets the commits, dates and
+  a GitHub link, and the branch is deleted. This is a `post-merge` hook, so pulling `dev` after the
+  pull request is merged does it; enable the hook once per clone with `uv run pre-commit install`.
+  To run it by hand, as a git worktree has to (`.claude/skills/task/ship.md`):
+  `python3 .claude/task.py done`. A merge made only in the local `dev` keeps the branch, so that
+  its pull request is not closed unmerged.
 - After merging any other branch into `dev`, delete it, here and on GitHub. `dev` and `main` stay.
 
 ## VPS
