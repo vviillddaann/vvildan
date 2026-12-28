@@ -11,15 +11,15 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Accepted"
 msgstr "បានទទួលយក"
 
-#: src/i18n.js:72
+#: src/i18n.js:71
 msgid "Active"
 msgstr "សកម្ម"
 
-#: src/i18n.js:71
+#: src/i18n.js:70
 msgid "All statuses"
 msgstr "ស្ថានភាពទាំងអស់។"
 
@@ -27,91 +27,91 @@ msgstr "ស្ថានភាពទាំងអស់។"
 msgid "Arrival"
 msgstr "ការមកដល់"
 
-#: src/i18n.js:53
+#: src/i18n.js:52
 msgid "Arrival city"
 msgstr "ទីក្រុងមកដល់"
 
-#: src/i18n.js:52
+#: src/i18n.js:51
 msgid "Arrival country"
 msgstr "ប្រទេសមកដល់"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Attach photos or videos"
 msgstr "ភ្ជាប់រូបថត ឬវីដេអូ"
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "Back"
 msgstr "ត្រឡប់ក្រោយ"
 
-#: src/i18n.js:60
+#: src/i18n.js:59
 msgid "Baggage comments"
 msgstr "មតិយោបល់លើឥវ៉ាន់"
 
-#: src/i18n.js:80
+#: src/i18n.js:79
 msgid "Cancel request"
 msgstr "បោះបង់សំណើ"
 
-#: src/i18n.js:73
+#: src/i18n.js:72
 msgid "Cancelled"
 msgstr "បានលុបចោល"
 
-#: src/i18n.js:58
+#: src/i18n.js:57
 msgid "Choose a city first"
 msgstr "ជ្រើសរើសទីក្រុងជាមុនសិន"
 
-#: src/i18n.js:55
+#: src/i18n.js:54
 msgid "Choose a country first"
 msgstr "ជ្រើសរើសប្រទេសជាមុនសិន"
 
-#: src/i18n.js:84
+#: src/i18n.js:83
 msgid "Close"
 msgstr "បិទ"
 
-#: src/i18n.js:85
+#: src/i18n.js:84
 msgid "Comment"
 msgstr "មតិយោបល់"
 
-#: src/i18n.js:74
+#: src/i18n.js:73
 msgid "Completed"
 msgstr "បានបញ្ចប់"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Contacted"
 msgstr "បានទាក់ទង"
 
-#: src/i18n.js:96
+#: src/i18n.js:95
 msgid "Could not load your matches."
 msgstr "មិនអាចផ្ទុកការផ្គូផ្គងរបស់អ្នកបានទេ។"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "Could not load your messages."
 msgstr "មិនអាចផ្ទុកសាររបស់អ្នកបានទេ។"
 
-#: src/i18n.js:79
+#: src/i18n.js:78
 msgid "Could not load your requests."
 msgstr "មិនអាចផ្ទុកសំណើរបស់អ្នកបានទេ។"
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not send your message."
 msgstr "មិនអាចផ្ញើសាររបស់អ្នកបានទេ។"
 
-#: src/i18n.js:83
+#: src/i18n.js:82
 msgid "Could not update this request."
 msgstr "មិនអាចធ្វើបច្ចុប្បន្នភាពសំណើនេះបានទេ។"
 
 #: src/i18n.js:46
-msgid "Country or city"
-msgstr "ប្រទេស ឬទីក្រុង"
+#~ msgid "Country or city"
+#~ msgstr "ប្រទេស ឬទីក្រុង"
 
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "អ្នកនាំសំបុត្រ"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. រក្សាសិទ្ធិគ្រប់យ៉ាង។"
 
-#: src/i18n.js:86
+#: src/i18n.js:85
 msgid "Created"
 msgstr "បានបង្កើត"
 
@@ -123,35 +123,35 @@ msgstr "កាលបរិច្ឆេទ"
 msgid "Departure"
 msgstr "ការចេញដំណើរ"
 
-#: src/i18n.js:51
+#: src/i18n.js:50
 msgid "Departure city"
 msgstr "ទីក្រុងចេញដំណើរ"
 
-#: src/i18n.js:50
+#: src/i18n.js:49
 msgid "Departure country"
 msgstr "ប្រទេសចាកចេញ"
 
-#: src/i18n.js:57
+#: src/i18n.js:56
 msgid "Enter a city"
 msgstr "ចូលទីក្រុង"
 
-#: src/i18n.js:54
+#: src/i18n.js:53
 msgid "Enter a country"
 msgstr "ចូលប្រទេសមួយ។"
 
-#: src/i18n.js:56
+#: src/i18n.js:55
 msgid "Enter or choose a city"
 msgstr "បញ្ចូល ឬជ្រើសរើសទីក្រុង"
 
-#: src/i18n.js:75
+#: src/i18n.js:74
 msgid "Expired"
 msgstr "ផុតកំណត់"
 
-#: src/i18n.js:61
+#: src/i18n.js:60
 msgid "For example: Clothes 5 kg, documents, electronics"
 msgstr "ឧទាហរណ៍ៈ សំលៀកបំពាក់ 5 គីឡូក្រាម ឯកសារ គ្រឿងអេឡិចត្រូនិច"
 
-#: src/i18n.js:67
+#: src/i18n.js:66
 msgid "Form submitted!"
 msgstr "ទម្រង់​បាន​ដាក់​ជូន​ហើយ!"
 
@@ -159,31 +159,31 @@ msgstr "ទម្រង់​បាន​ដាក់​ជូន​ហើយ!"
 msgid "From date"
 msgstr "ពីកាលបរិច្ឆេទ"
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Help"
 msgstr "ជំនួយ"
 
-#: src/i18n.js:77
+#: src/i18n.js:76
 msgid "I will take luggage"
 msgstr "ខ្ញុំនឹងយកអីវ៉ាន់"
 
-#: src/i18n.js:59
+#: src/i18n.js:58
 msgid "Loading..."
 msgstr "កំពុង​ផ្ទុក..."
 
-#: src/i18n.js:76
+#: src/i18n.js:75
 msgid "Looking for courier"
 msgstr "កំពុងស្វែងរកអ្នកដឹកជញ្ជូន"
 
-#: src/i18n.js:93
+#: src/i18n.js:92
 msgid "Matches"
 msgstr "ការផ្គូផ្គង"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Message to"
 msgstr "សារទៅកាន់"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Messages"
 msgstr "សារ"
 
@@ -195,19 +195,19 @@ msgstr "dd/mm/yyyy"
 msgid "MM/dd/yyyy"
 msgstr "dd/MM/yyyy"
 
-#: src/i18n.js:70
+#: src/i18n.js:69
 msgid "My Requests"
 msgstr "សំណើរបស់ខ្ញុំ"
 
-#: src/i18n.js:92
+#: src/i18n.js:91
 msgid "New"
 msgstr "ថ្មី។"
 
-#: src/i18n.js:94
+#: src/i18n.js:93
 msgid "New matches"
 msgstr "ការផ្គូផ្គងថ្មី"
 
-#: src/i18n.js:90
+#: src/i18n.js:89
 msgid "Next"
 msgstr "បន្ទាប់"
 
@@ -215,75 +215,75 @@ msgstr "បន្ទាប់"
 msgid "No end date"
 msgstr "គ្មានកាលបរិច្ឆេទបញ្ចប់"
 
-#: src/i18n.js:95
+#: src/i18n.js:94
 msgid "No matches yet."
 msgstr "មិនទាន់មានការផ្គូផ្គងទេ។"
 
-#: src/i18n.js:47
+#: src/i18n.js:46
 msgid "no matching cities found, try to write in english"
 msgstr "រកមិនឃើញទីក្រុងដែលត្រូវគ្នាទេ សូមសាកល្បងសរសេរជាភាសាអង់គ្លេស"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "No messages yet."
 msgstr "មិនទាន់មានសារទេ។"
 
-#: src/i18n.js:78
+#: src/i18n.js:77
 msgid "No requests with this status."
 msgstr "មិនមានសំណើជាមួយស្ថានភាពនេះទេ។"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Only photos and videos can be attached"
 msgstr "អាចភ្ជាប់បានតែរូបថត និងវីដេអូប៉ុណ្ណោះ"
 
-#: src/i18n.js:91
+#: src/i18n.js:90
 msgid "Page"
 msgstr "ទំព័រ"
 
-#: src/i18n.js:66
+#: src/i18n.js:65
 msgid "Please select a date"
 msgstr "សូមជ្រើសរើសកាលបរិច្ឆេទ"
 
-#: src/i18n.js:63
+#: src/i18n.js:62
 msgid "Please select a start date"
 msgstr "សូមជ្រើសរើសកាលបរិច្ឆេទចាប់ផ្តើម"
 
-#: src/i18n.js:64
+#: src/i18n.js:63
 msgid "Please select an end date"
 msgstr "សូមជ្រើសរើសកាលបរិច្ឆេទបញ្ចប់"
 
-#: src/i18n.js:48
+#: src/i18n.js:47
 msgid "Please select departure and arrival cities from the list"
 msgstr "សូមជ្រើសរើសទីក្រុងចេញដំណើរ និងទីក្រុងមកដល់ពីបញ្ជី"
 
-#: src/i18n.js:89
+#: src/i18n.js:88
 msgid "Previous"
 msgstr "មុន"
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Proposed"
 msgstr "បានស្នើ"
 
-#: src/i18n.js:81
+#: src/i18n.js:80
 msgid "Reactivate request"
 msgstr "ដំណើរការសំណើឡើងវិញ"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Rejected"
 msgstr "បានបដិសេធ"
 
-#: src/i18n.js:49
+#: src/i18n.js:48
 msgid "Remove"
 msgstr "លុបចេញ"
 
-#: src/i18n.js:88
+#: src/i18n.js:87
 msgid "Request pagination"
 msgstr "ស្នើសុំ​ការ​ដាក់​ទំព័រ"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Role"
 msgstr "តួនាទី"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Send"
 msgstr "ផ្ញើ"
 
@@ -291,23 +291,23 @@ msgstr "ផ្ញើ"
 msgid "Sender"
 msgstr "អ្នកផ្ញើ"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Sending..."
 msgstr "កំពុងផ្ញើ..."
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "បានផ្ញើ។ ផ្នែកគាំទ្រនឹងឆ្លើយតបនៅក្នុង Telegram bot។"
 
-#: src/i18n.js:87
+#: src/i18n.js:86
 msgid "Status"
 msgstr "ស្ថានភាព"
 
-#: src/i18n.js:62
+#: src/i18n.js:61
 msgid "Submit request"
 msgstr "ដាក់ស្នើសំណើ"
 
-#: src/i18n.js:65
+#: src/i18n.js:64
 msgid "The start date cannot be after the end date"
 msgstr "កាលបរិច្ឆេទចាប់ផ្តើមមិនអាចបន្ទាប់ពីកាលបរិច្ឆេទបញ្ចប់បានទេ។"
 
@@ -319,38 +319,38 @@ msgstr "មកដល់បច្ចុប្បន្ន"
 msgid "To date (optional)"
 msgstr "ដល់កាលបរិច្ឆេទ (ស្រេចចិត្ត)"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Unread messages"
 msgstr "សារមិនទាន់អាន"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Up to 5 files, 50 MB in total"
 msgstr "រហូតដល់ 5 ឯកសារ សរុប 50 MB"
 
-#: src/i18n.js:82
+#: src/i18n.js:81
 msgid "Updating..."
 msgstr "កំពុងធ្វើបច្ចុប្បន្នភាព..."
 
-#: src/i18n.js:68
+#: src/i18n.js:67
 msgid "User Not Found"
 msgstr "រកមិនឃើញអ្នកប្រើប្រាស់"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Write message"
 msgstr "សរសេរសារ"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Write your message..."
 msgstr "សរសេរសាររបស់អ្នក..."
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "You"
 msgstr "អ្នក"
 
-#: src/i18n.js:69
+#: src/i18n.js:68
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "អ្នកមិនត្រូវបានចុះឈ្មោះនៅក្នុងប្រព័ន្ធទេ។ សូមចុះឈ្មោះតាមរយៈ Telegram bot ជាមុនសិន។"
 
-#: src/i18n.js:97
+#: src/i18n.js:96
 msgid "Your request"
 msgstr "សំណើរបស់អ្នក"

@@ -27,7 +27,7 @@ async function enterDate(user, field, date) {
   await user.keyboard('{Escape}')
 }
 
-const addAnother = (field) => screen.queryByRole('button', { name: `${field}: Country or city` })
+const addAnother = (field) => screen.queryByRole('button', { name: `${field}: Enter a city` })
 
 const submit = (user) => user.click(screen.getByRole('button', { name: 'Submit request' }))
 
@@ -46,11 +46,11 @@ describe('new request', () => {
 
     await enterDate(user, 'From date', inTenDays)
     await enterDate(user, 'To date', inTwelveDays)
-    await chooseCity(user, 'Departure', kazan)
-    await chooseCity(user, 'Arrival', dubai)
+    await chooseCity(user, 'Departure city', kazan)
+    await chooseCity(user, 'Arrival city', dubai)
     expect(calls.find((call) => call.route === 'GET /api/search').params)
       .toEqual({ q: 'Kaz', language: 'en' })
-    expect(addAnother('Departure')).toBeInTheDocument()
+    expect(addAnother('Departure city')).toBeInTheDocument()
     await user.type(screen.getByLabelText('Baggage comments'), 'Documents')
     await submit(user)
 
@@ -82,10 +82,10 @@ describe('new request', () => {
 
     await user.selectOptions(await screen.findByLabelText('Role'), 'courier')
     await enterDate(user, 'Date', inTenDays)
-    await chooseCity(user, 'Departure', kazan)
-    await chooseCity(user, 'Arrival', dubai)
-    expect(addAnother('Departure')).not.toBeInTheDocument()
-    expect(addAnother('Arrival')).not.toBeInTheDocument()
+    await chooseCity(user, 'Departure city', kazan)
+    await chooseCity(user, 'Arrival city', dubai)
+    expect(addAnother('Departure city')).not.toBeInTheDocument()
+    expect(addAnother('Arrival city')).not.toBeInTheDocument()
     await submit(user)
 
     await waitFor(() => expect(creations(calls)).toHaveLength(1))
@@ -102,8 +102,8 @@ describe('new request', () => {
     const calls = fakeBackend({ 'GET /api/search': search })
     const user = renderApp()
 
-    await chooseCity(user, 'Departure', kazan)
-    await chooseCity(user, 'Arrival', dubai)
+    await chooseCity(user, 'Departure city', kazan)
+    await chooseCity(user, 'Arrival city', dubai)
     await submit(user)
 
     expect(window.alert).toHaveBeenCalledWith('Please select a start date / Please select an end date')
@@ -118,8 +118,8 @@ describe('new request', () => {
     const user = renderApp()
 
     await enterDate(user, 'From date', inTenDays)
-    await chooseCity(user, 'Departure', kazan)
-    await chooseCity(user, 'Arrival', dubai)
+    await chooseCity(user, 'Departure city', kazan)
+    await chooseCity(user, 'Arrival city', dubai)
     await submit(user)
 
     await waitFor(() => expect(window.alert).toHaveBeenCalledWith('Too many active requests'))
