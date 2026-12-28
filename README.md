@@ -103,11 +103,13 @@ app's list of languages. The image holds the scripts as of the last build.
 A new database gets its countries and cities from `backups/cities.dump`:
 [restore](#database-restore) it before the API starts for the first time. The repository is public,
 so this dump and `backups/airports.dump` hold rows of location tables only, and a test fails on any
-other. To make one again, give `pg_dump -Fc` an `--exclude-table-data` for every other table. The
-scripts below add cities, translated names (GeoNames and Wikidata) and populations
-([GeoNames](https://www.geonames.org/), CC BY 4.0, and Wikidata). GeoNames downloads are cached in
-`data/geonames/` (ignored by git) and Wikidata ones in `data/wikidata/` (committed). `--dry-run`
-rolls back the database changes, but still writes the downloads and caches.
+other. To make one again, restore it into a throwaway database, load the new data, empty every other
+table with `TRUNCATE ... RESTART IDENTITY`, so that no id counter tells how many rows it had, and
+run `pg_dump -Fc` with an `--exclude-table-data` for each of them. The scripts below add cities,
+translated names (GeoNames and Wikidata) and populations ([GeoNames](https://www.geonames.org/), CC
+BY 4.0, and Wikidata). GeoNames downloads are cached in `data/geonames/` (ignored by git) and
+Wikidata ones in `data/wikidata/` (committed). `--dry-run` rolls back the database changes, but
+still writes the downloads and caches.
 
 **`import_cities.py`** adds the countries and cities of the large and international airports listed
 by [OurAirports](https://ourairports.com/data/), and gives countries their OurAirports names and ISO
