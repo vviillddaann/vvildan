@@ -225,8 +225,8 @@ installed version and need `uv sync` first.
 The VPS runs the `dev` branch. After every merge into `dev`, pull it there and restart, without
 asking. Do the same when asked to "deploy". In this order:
 
-1. Merge the branch into `dev` through a pull request (`.claude/skills/task/ship.md`);
-   `dev` accepts a pull request only once its CI checks pass.
+1. Merge the branch into `dev` through a pull request (`.claude/skills/task/ship.md`). `dev` and
+   `main` reject direct pushes, and `dev` accepts a pull request only once its CI checks pass.
 2. Wait for CI on `dev` to pass after the merge.
 3. Deploy with the fabfile (from the repo root, locally): `uv run fab deploy-dev --commit=<sha>`,
    the commit whose CI passed. Without `--commit` it takes the tip of `dev`.
