@@ -1,3 +1,7 @@
+import asyncio
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager, suppress
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi_pagination import add_pagination
@@ -6,9 +10,24 @@ from starlette.middleware.sessions import SessionMiddleware
 from src.admin import setup_admin
 from src.alerts.service import api_lifespan
 from src.config import get_settings
+from src.requests.service import run_request_expiry
 from src.routers import api_router
 
-app = FastAPI(lifespan=api_lifespan)
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    """Run what `api` does beside serving requests, from server start to stop."""
+    async with api_lifespan(app):
+        expiry = asyncio.create_task(run_request_expiry())
+        try:
+            yield
+        finally:
+            expiry.cancel()
+            with suppress(asyncio.CancelledError):
+                await expiry
+
+
+app = FastAPI(lifespan=lifespan)
 app.add_middleware(
     SessionMiddleware,
     secret_key=get_settings().SECRET_KEY,
