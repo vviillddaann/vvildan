@@ -22,10 +22,18 @@ case "$since" in
     *d) minutes=$((number * 1440)) ;;
 esac
 
-# Some database errors quote raw values, line breaks included. Such a value is masked up to a line
-# that starts like the next log record or the next part of a Python traceback. A level counts only
-# as a logger writes it: padded by uvicorn, or followed by the logger's name. In a PostgreSQL log
-# the further lines of a value start with a tab, so a value cannot end its own masking there.
+# Some database errors and statements quote raw values, line breaks included. Such a value is masked
+# up to a line that starts like the next log record or the next part of a Python traceback. A level
+# counts only as a logger writes it: padded by uvicorn, or followed by the logger's name. In a
+# PostgreSQL log the further lines of a value start with a tab, so a value cannot end its own masking
+# there. In a statement, only a literal that does not close on its line is such a value.
+#
+# Left unmasked on purpose:
+# - An unquoted value, as in first_name=Jane: it has no end, and tracebacks are full of name=value.
+# - A line of user text in a logger's exact form ends the masking of a value in the api and bot
+#   logs: a traceback has nothing that tells them apart.
+# Masked although harmless: an exception group, a uvicorn CRITICAL line or an Alembic line of a
+# logger without a dot that follows a value. Ending there would let user text end it more easily.
 mask_values() {
     LC_ALL=C awk '
         in_value && (/^([A-Za-z0-9_.-]+ +[|] )?(\[SQL: |INFO:     |WARNING:  |(DEBUG|ERROR):    |(DEBUG|INFO|WARNING|ERROR|CRITICAL):[A-Za-z0-9_.]+:)/ ||
@@ -39,20 +47,33 @@ mask_values() {
             print prefix "<masked>"
             next
         }
-        match($0, /Failing row contains [(]|(invalid input (syntax|value) for [^:]*|value out of range): "/) {
-            head = substr($0, 1, RSTART + RLENGTH - 1)
-            print head "<masked>" (head ~ /[(]$/ ? ")." : "\"")
-            in_value = 1
-            next
+        {
+            # PostgreSQL starts the further lines of a statement with a tab.
+            line = $0
+            sub(/^[A-Za-z0-9_.-]+ +[|] /, "", line)
+            in_statement = /STATEMENT:/ || (in_statement && line ~ /^\t/)
+            # Literals that close on their line are set aside, so a quote that is left opens a value.
+            if (in_statement) gsub(/\047[^\047]*\047/, "\001")
+            opens = match($0, /Failing row contains [(]|(invalid input (syntax|value) for [^:]*|value out of range): "/)
+            if (!opens && in_statement) opens = match($0, /\047/)
+            # The key of a row, when its values do not close on the line.
+            if (!opens && match($0, /DETAIL: +Key [(][^)]*[)]=[(]/))
+                opens = !index(substr($0, RSTART + RLENGTH), ")")
+            if (opens) {
+                $0 = substr($0, 1, RSTART + RLENGTH - 1)
+                $0 = $0 "<masked>" (/[(]$/ ? ")." : /\047$/ ? "\047" : "\"")
+                in_value = 1
+            }
+            gsub(/\001/, "\047<masked>\047")
+            print
         }
-        { print }
     '
 }
 # Phone numbers written in groups without a plus or brackets, such as 8 999 123-45-67.
 groups='[0-9]{3}[ -]([0-9]{3}[ -][0-9]{2}[ -]?[0-9]{2}|[0-9]{3}[ -][0-9]{4}|([0-9]{2}[ -]){2}[0-9]{2})'
 groups="$groups|[0-9]{2}[ -][0-9]{3}[ -][0-9]{2}[ -]?[0-9]{2}"
 # Fields that hold what users typed, as printed objects, dicts and JSON name them.
-fields='password_hash|first_name|last_name|full_name|display_name|username|name|phone_number|phone|title|text|caption|comment|body'
+fields='password_hash|first_name|last_name|full_name|display_name|username|file_name|name|phone_number|phone|title|text|caption|comment|body|bio|description'
 # Public IPv6 addresses, which start with 2 or 3: in full, or shortened with "::".
 hex='[0-9A-Fa-f]{1,4}'
 ipv6="[23][0-9A-Fa-f]{3}((:$hex){7}|(:$hex){0,5}::($hex(:$hex){0,5})?)"
@@ -66,17 +87,19 @@ mask() {
         -e 's#(://)[^/@ ]+:[^/@ ]+@#\1<credentials>@#g' \
         -e 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<email>/g' \
         -e 's/(^|[^A-Za-z0-9_])@[A-Za-z][A-Za-z0-9_]{3,31}/\1<username>/g' \
-        -e 's#\<(t\.me|telegram\.me)/[A-Za-z0-9_+-]+#\1/<username>#g' \
+        -e 's#\<(t\.me|telegram\.me|telegram\.dog)/(joinchat/)?[A-Za-z0-9_+-]+#\1/\2<username>#g' \
+        -e 's#\<[A-Za-z][A-Za-z0-9_]{3,31}\.t\.me\>#<username>.t.me#g' \
         -e 's/\?[^ "]+/?<query>/g' \
         -e 's/\[parameters: .*/[parameters: <masked>]/' \
         -e 's/(DETAIL: +Key \([^)]*\)=)\(.*\)/\1(<masked>)/' \
-        -e "/STATEMENT:/s/'[^']*'/'<masked>'/g" \
         -e 's/(invalid input for query argument \$[0-9]+: ).*/\1<masked>/' \
         -e 's/input_value=.*(, input_type=)/input_value=<masked>\1/' \
         -e '/input_value=<masked>, input_type=/!s/input_value=.*/input_value=<masked>/' \
         -e 's/(Content: ).*/\1<masked>/' \
         -e "s/([\"']input[\"']: ).*/\1<masked>/" \
-        -e "s/(\<($fields)[\"']?(=|: ?))('([^'\\\\]|\\\\.)*'|\"([^\"\\\\]|\\\\.)*\")/\1<masked>/g" \
+        -e "s/(\<($fields)[\"']?(=| ?: ?))('([^'\\\\]|\\\\.)*'|\"([^\"\\\\]|\\\\.)*\")/\1<masked>/g" \
+        -e "s/(\<($fields)[\"']?(=| ?: ?))[\"'].*/\1<masked>/" \
+        -e "s/(\<($fields)\\\\+[\"'] ?: ?\\\\+[\"']).*/\1<masked>/" \
         -e 's/\+ ?[0-9]([ ().-]{0,2}[0-9]){6,14}/<number>/g' \
         -e 's/([0-9][ -]?)?\([0-9]{3,5}\)[ -]?[0-9]{2,4}([ -]?[0-9]{2,4}){1,2}/<number>/g' \
         -e "s/(^|[^0-9A-Za-z.-])([0-9][ -])?($groups)([^0-9]|\$)/\1<number>\6/g" \
