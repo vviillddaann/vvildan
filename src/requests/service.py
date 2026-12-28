@@ -1,9 +1,11 @@
+import asyncio
+import logging
 from datetime import datetime, timezone
 
 from fastapi import HTTPException, status
 from fastapi_pagination import Page
 from fastapi_pagination.ext.sqlalchemy import apaginate
-from sqlalchemy import case, func, or_, select
+from sqlalchemy import case, func, or_, select, update
 from sqlalchemy.orm import selectinload
 
 from src.background import run_in_background
@@ -20,6 +22,33 @@ from src.database import Request as TravelRequest
 from src.requests.schemas import RequestCitySchema, RequestCreateSchema, RequestSchema
 
 cfg: Settings = get_settings()
+
+EXPIRY_INTERVAL_SECONDS = 60 * 60
+
+
+async def expire_past_requests() -> None:
+    """Expire the active requests whose closing date has passed. Open-ended ones stay."""
+    today = datetime.now(timezone.utc).date()
+    async with async_session_maker() as session:
+        await session.execute(
+            update(TravelRequest)
+            .where(
+                TravelRequest.status == RequestStatus.active,
+                TravelRequest.date_to < today,
+            )
+            .values(status=RequestStatus.expired)
+        )
+        await session.commit()
+
+
+async def run_request_expiry() -> None:
+    """Expire past requests now and then hourly, so a failed run is retried the same day."""
+    while True:
+        try:
+            await expire_past_requests()
+        except Exception:
+            logging.exception("Could not expire past requests, retrying later")
+        await asyncio.sleep(EXPIRY_INTERVAL_SECONDS)
 
 
 def _city_relationships():

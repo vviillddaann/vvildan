@@ -62,7 +62,8 @@ age --decrypt -i ~/vvildan-backup.key -o backups/drive.dump 2026-12-24.dump.age
 ## Database restore
 
 Start PostgreSQL, then give the restore helper a custom-format dump, such as a daily
-backup. It asks for confirmation before replacing existing database objects:
+backup. Without a path it only prints the usage. It asks for confirmation before replacing
+existing database objects:
 
 ```sh
 docker compose up -d db
