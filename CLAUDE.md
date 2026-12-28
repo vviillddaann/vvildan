@@ -211,8 +211,8 @@ installed version and need `uv sync` first.
   (`sh .claude/skills/security/install.sh` sets the timer up). It opens a pull request labelled
   `security` and leaves the merge and deploy to you.
 - Run `/task <title or description>` to start a task: it takes the matching card from `doing` or
-  `todo`, or creates it, creates its branch and continues with the `fix`, `feature` or `other`
-  workflow.
+  `todo`, or creates it unless `blocked` has it, creates its branch and continues with the `fix`,
+  `feature` or `other` workflow.
 - Merging a task branch into `dev` moves its card to `done`, adds the commits, dates and a GitHub
   link to it, and deletes the branch. This is a `post-merge` hook, enabled once per clone with
   `uv run pre-commit install`. To run it by hand, as a git worktree has to

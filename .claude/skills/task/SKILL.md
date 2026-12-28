@@ -11,9 +11,11 @@ The input is `$ARGUMENTS`: a card title, part of one, or a description of the wo
 1. Find the card on the `courier` MCP server. A card matches when its title names the same work as
    the input; a shared word or area is not enough.
    - Call `list_doing`. One card matches: take it.
-   - Else call `list_todo`. One card matches: move it with `start_todo`. If that is refused because
-     `blocked` or `done` has the title, go on as for a match there. An empty card can be a copy left
-     behind when the card moved on.
+   - Else call `list_todo`. One card matches: move it with `start_todo`. That is refused when
+     `blocked` or `done` has the title. Then look at the card's size in `list_todo`:
+     - It has text: ask the user to rename or delete one of the two cards in Obsidian, and stop.
+     - It is empty: it is a copy left behind when the card moved on. Tell the user to delete it, and
+       go on as for a match in `blocked` or `done`.
    - Before creating a card, call `list_blocked` and `list_done`:
      - A card in `blocked` matches: its work is waiting. Tell the user and stop. To go on with it,
        they move it back to `todo` in Obsidian; if it is other work, create a card with another title.
@@ -25,7 +27,7 @@ The input is `$ARGUMENTS`: a card title, part of one, or a description of the wo
      `feature` skill, leave this to that skill.
    - Several cards match, or you cannot tell whether one is the same work: show them and ask which
      one, or whether to create a new one. Stop until the user answers.
-   - No input: take the only card in `doing`. Otherwise show the cards in both columns and ask.
+   - No input: take the only card in `doing`. Otherwise show the cards in `doing` and `todo` and ask.
 2. Call `read_doing` for that note.
 3. Run `python3 .claude/task.py start "<note file name>"`. If it reports uncommitted changes, show them and ask the user what to do.
    If the branch already exists for a card you have just created, stop and tell the user: a card

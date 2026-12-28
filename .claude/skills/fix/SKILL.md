@@ -34,7 +34,8 @@ for the evidence: nothing on the VPS shows what happened there.
 
 ## 4. Card and branch
 
-If there is no card yet, offer one titled `Fix - <symptom>` with the cause in the body, which starts
+First look for an existing card as in step 1 of the [task skill](../task/SKILL.md), `blocked` and
+`done` included. If there is none, offer one titled `Fix - <symptom>` with the cause in the body, which starts
 with the frontmatter `type: fix` and an empty `risk:`. On yes, add it with `add_todo` and take it with the `task` skill. On no, create `fix/<short-name>` from
 `origin/dev`.
 
