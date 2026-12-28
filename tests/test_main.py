@@ -1,5 +1,3 @@
-from datetime import datetime, timedelta
-
 import pytest
 from httpx import AsyncClient
 from sqlalchemy import select
@@ -18,31 +16,26 @@ async def test_get_my_requests_returns_real_paginated_rows(
     user = auth_ac.current_user
     other_user = await factory.User()
     city = await factory.City()
-    now = datetime(2026, 8, 22, 12, 0)
 
     oldest = await factory.Request(
         user=user,
         departure_cities=[city],
         arrival_cities=[city],
-        created_at=now - timedelta(days=2),
     )
     middle = await factory.Request(
         user=user,
         departure_cities=[city],
         arrival_cities=[city],
-        created_at=now - timedelta(days=1),
     )
     newest = await factory.Request(
         user=user,
         departure_cities=[city],
         arrival_cities=[city],
-        created_at=now,
     )
     await factory.Request(
         user=other_user,
         departure_cities=[city],
         arrival_cities=[city],
-        created_at=now + timedelta(days=1),
     )
 
     first_page = await auth_ac.client.get(
@@ -81,20 +74,17 @@ async def test_get_my_requests_filters_real_rows_by_status(
 ) -> None:
     user = auth_ac.current_user
     city = await factory.City()
-    now = datetime(2026, 8, 22, 12, 0)
     active = await factory.Request(
         user=user,
         departure_cities=[city],
         arrival_cities=[city],
         status=RequestStatus.active,
-        created_at=now,
     )
     completed = await factory.Request(
         user=user,
         departure_cities=[city],
         arrival_cities=[city],
         status=RequestStatus.completed,
-        created_at=now + timedelta(minutes=1),
     )
 
     response = await auth_ac.client.get(
