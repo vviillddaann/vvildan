@@ -244,6 +244,66 @@ def test_the_extra_regex_still_adds_lines(read_logs):
     assert "other" not in output
 
 
+@pytest.mark.parametrize("filler", ["a", "ф"])
+def test_a_long_line_is_cut_in_the_middle(read_logs, filler):
+    start = 'frontend-1  | "GET /api/x'
+    end = ' HTTP/1.1" 500 1234 "-" "scanner"'
+
+    output = read_logs("".join((start, filler * 5000, end, "\n")))
+
+    line = output.strip()
+    assert line.startswith(start)
+    assert line.endswith(end)
+    assert "bytes cut>" in line
+    assert len(line.encode()) < 600
+
+
+def test_a_match_in_the_cut_part_still_shows_the_line(read_logs):
+    before = "a " * 400
+    after = " b" * 400
+
+    output = read_logs(f"api-1  | start {before}error{after} end\n")
+
+    assert "api-1  | start" in output
+    assert "b b end" in output
+
+
+@pytest.mark.parametrize("padding", range(260, 301, 4))
+def test_a_line_is_masked_before_it_is_cut(read_logs, padding):
+    before = "." * padding
+    after = "." * 600
+
+    output = read_logs(f"api-1  | ERROR {before}jane.madeup@example.com {after}\n")
+
+    assert "jane" not in output
+    assert "bytes cut>" in output
+
+
+def test_separators_are_left_out(read_logs):
+    # Further apart than the 25 lines of context, so grep would put a separator between them.
+    context = "api-1  | INFO ok\n" * 30
+    group = f"api-1  | ERROR failed\n{context}"
+
+    output = read_logs(group * 3)
+
+    assert output.count("ERROR failed") == 3
+    assert "--" not in output.splitlines()
+
+
+@pytest.mark.parametrize(("lines", "cut"), [(150, False), (151, True)])
+def test_a_cut_section_says_so(read_logs, lines, cut):
+    log = "".join(f"api-1  | ERROR number {index}.\n" for index in range(lines))
+
+    output = read_logs(log).strip().splitlines()
+
+    notice = f"Section cut: only the last 150 of {lines} lines are shown."
+    assert (notice in output) is cut
+    assert len(output) == 150 + cut
+    first, last = lines - 150, lines - 1
+    assert output[-150] == f"api-1  | ERROR number {first}."
+    assert output[-1] == f"api-1  | ERROR number {last}."
+
+
 @pytest.mark.asyncio
 async def test_database_errors_leave_out_parameters(factory: FactoryNamespace):
     await factory.User(tg_id=1)

@@ -86,15 +86,36 @@ mask() {
         -e "s/(^|[^0-9A-Za-z\$])$ipv6/\1<ip>/g"
 }
 
+# Cuts the middle out of long lines, keeping the end of a request line, which has its status. Keeps
+# the last 150 lines and says so when earlier ones are left out. It reads masked lines only: a value
+# cut in two could slip past its pattern.
+shorten() {
+    LC_ALL=C awk '
+        length($0) > 500 {
+            head = substr($0, 1, 300)
+            tail = substr($0, length($0) - 199)
+            # Never half of a UTF-8 character.
+            sub(/[\300-\367][\200-\277]*$/, "", head)
+            sub(/^[\200-\277]+/, "", tail)
+            $0 = head " <" length($0) - length(head) - length(tail) " bytes cut> " tail
+        }
+        { last[NR % 150] = $0 }
+        END {
+            if (NR > 150) print "Section cut: only the last 150 of " NR " lines are shown."
+            for (i = NR > 150 ? NR - 149 : 1; i <= NR; i++) print last[i % 150]
+        }
+    '
+}
+
 # show <title> <lines of context after a match> <text>
 show() {
     echo "=== $1"
     # Masked before filtering, which could drop the line that a later one is masked by.
     printf '%s\n' "$3" |
         mask |
-        { grep -iE -A"$2" -e "error|exception|traceback|warning|critical|fatal|panic|\[(warn|crit|alert|emerg)\]|\" 5[0-9][0-9] $extra" ||
+        { grep -iE --no-group-separator -A"$2" -e "error|exception|traceback|warning|critical|fatal|panic|\[(warn|crit|alert|emerg)\]|\" 5[0-9][0-9] $extra" ||
             echo "No matching lines since $since."; } |
-        tail -n 150
+        shorten
 }
 
 # Nginx on the VPS. Its logs are readable only with sudo, and are shared with other sites.
