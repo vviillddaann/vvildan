@@ -128,8 +128,8 @@ run_script scripts/populate_wikidata_city_names.py
 ```
 
 **`populate_city_populations.py`** sets city populations from the GeoNames files in
-`data/geonames/`. It does not download them: `populate_wikidata_city_names.py --refresh` downloads
-those of the cities it looks up. Options: `--country TR`, `--dry-run`.
+`data/geonames/`. It does not download them: `populate_location_names.py`, or
+`populate_wikidata_city_names.py --refresh`, downloads those of the countries it processes. Options: `--country TR`, `--dry-run`.
 
 ```sh
 run_script scripts/populate_city_populations.py
@@ -302,6 +302,8 @@ works on a database that got its cities from `backups/cities.dump` or `backups/a
    done
    git show a99bbe0:data/wikidata/airport_labels.json >data/wikidata/airport_labels.json
    ```
+
+   To commit them, copy their lines back into `.flake8` from the same commit, or lint fails.
 
    `populate_location_names.py` and `import_location_names.py` also handled airports. Copy those
    parts back by hand from the same commit: other scripts need the current versions.
