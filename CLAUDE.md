@@ -119,7 +119,7 @@ configured in `.mcp.json` and needs `../obsidian-vps` with its `.env`.
 | Need | Tools | When to use |
 | --- | --- | --- |
 | Project docs | `list_docs`, `read_doc` | The code and this file leave a question open |
-| Look at the board | `list_todo`, `list_doing`, `read_doing` | The user asks about tasks |
+| Look at the board | `list_todo`, `list_doing`, `list_blocked`, `list_done`, `read_doing` | The user asks about tasks; before creating a card |
 | Start a card | `start_todo` | The user asks for that task |
 | Mark a card's risk | `set_risk` | Before a task is finished (`.claude/skills/task/ship.md`) |
 | New card | `add_todo` | The user asks for one, `/task` finds no card for its argument, or a task turns up something that needs their action or work that does not belong on the current branch: add it without asking (see the `task` skill) |
@@ -211,8 +211,8 @@ installed version and need `uv sync` first.
   (`sh .claude/skills/security/install.sh` sets the timer up). It opens a pull request labelled
   `security` and leaves the merge and deploy to you.
 - Run `/task <title or description>` to start a task: it takes the matching card from `doing` or
-  `todo`, or creates it, creates its branch and continues with the `fix`, `feature` or `other`
-  workflow.
+  `todo`, or creates it unless `blocked` has it, creates its branch and continues with the `fix`,
+  `feature` or `other` workflow.
 - Once a task branch is part of `origin/dev`, its card moves to `done`, gets the commits, dates and
   a GitHub link, and the branch is deleted. This is a `post-merge` hook, so pulling `dev` after the
   pull request is merged does it; enable the hook once per clone with `uv run pre-commit install`.
