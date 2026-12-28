@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "បានទទួលយក"
 
@@ -35,11 +35,11 @@ msgstr "ទីក្រុងមកដល់"
 msgid "Arrival country"
 msgstr "ប្រទេសមកដល់"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "ភ្ជាប់រូបថត ឬវីដេអូ"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "ត្រឡប់ក្រោយ"
 
@@ -75,7 +75,7 @@ msgstr "មតិយោបល់"
 msgid "Completed"
 msgstr "បានបញ្ចប់"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "បានទាក់ទង"
 
@@ -83,7 +83,7 @@ msgstr "បានទាក់ទង"
 msgid "Could not load your matches."
 msgstr "មិនអាចផ្ទុកការផ្គូផ្គងរបស់អ្នកបានទេ។"
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "មិនអាចផ្ទុកសាររបស់អ្នកបានទេ។"
 
@@ -91,7 +91,7 @@ msgstr "មិនអាចផ្ទុកសាររបស់អ្នកបា
 msgid "Could not load your requests."
 msgstr "មិនអាចផ្ទុកសំណើរបស់អ្នកបានទេ។"
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "មិនអាចផ្ញើសាររបស់អ្នកបានទេ។"
 
@@ -107,7 +107,7 @@ msgstr "ប្រទេស ឬទីក្រុង"
 msgid "Courier"
 msgstr "អ្នកនាំសំបុត្រ"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. រក្សាសិទ្ធិគ្រប់យ៉ាង។"
 
@@ -159,7 +159,7 @@ msgstr "ទម្រង់​បាន​ដាក់​ជូន​ហើយ!"
 msgid "From date"
 msgstr "ពីកាលបរិច្ឆេទ"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "ជំនួយ"
 
@@ -175,19 +175,15 @@ msgstr "កំពុង​ផ្ទុក..."
 msgid "Looking for courier"
 msgstr "កំពុងស្វែងរកអ្នកដឹកជញ្ជូន"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "ផ្គូផ្គងជាមួយ"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "ការផ្គូផ្គង"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "សារទៅកាន់"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "សារ"
 
@@ -227,7 +223,7 @@ msgstr "មិនទាន់មានការផ្គូផ្គងទេ។
 msgid "no matching cities found, try to write in english"
 msgstr "រកមិនឃើញទីក្រុងដែលត្រូវគ្នាទេ សូមសាកល្បងសរសេរជាភាសាអង់គ្លេស"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "មិនទាន់មានសារទេ។"
 
@@ -235,7 +231,7 @@ msgstr "មិនទាន់មានសារទេ។"
 msgid "No requests with this status."
 msgstr "មិនមានសំណើជាមួយស្ថានភាពនេះទេ។"
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "អាចភ្ជាប់បានតែរូបថត និងវីដេអូប៉ុណ្ណោះ"
 
@@ -263,7 +259,7 @@ msgstr "សូមជ្រើសរើសទីក្រុងចេញដំណ
 msgid "Previous"
 msgstr "មុន"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "បានស្នើ"
 
@@ -271,7 +267,7 @@ msgstr "បានស្នើ"
 msgid "Reactivate request"
 msgstr "ដំណើរការសំណើឡើងវិញ"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "បានបដិសេធ"
 
@@ -283,11 +279,11 @@ msgstr "លុបចេញ"
 msgid "Request pagination"
 msgstr "ស្នើសុំ​ការ​ដាក់​ទំព័រ"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "តួនាទី"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "ផ្ញើ"
 
@@ -295,11 +291,11 @@ msgstr "ផ្ញើ"
 msgid "Sender"
 msgstr "អ្នកផ្ញើ"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "កំពុងផ្ញើ..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "បានផ្ញើ។ ផ្នែកគាំទ្រនឹងឆ្លើយតបនៅក្នុង Telegram bot។"
 
@@ -323,11 +319,11 @@ msgstr "មកដល់បច្ចុប្បន្ន"
 msgid "To date (optional)"
 msgstr "ដល់កាលបរិច្ឆេទ (ស្រេចចិត្ត)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "សារមិនទាន់អាន"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "រហូតដល់ 5 ឯកសារ សរុប 50 MB"
 
@@ -339,15 +335,15 @@ msgstr "កំពុងធ្វើបច្ចុប្បន្នភាព...
 msgid "User Not Found"
 msgstr "រកមិនឃើញអ្នកប្រើប្រាស់"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "សរសេរសារ"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "សរសេរសាររបស់អ្នក..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "អ្នក"
 
@@ -355,6 +351,6 @@ msgstr "អ្នក"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "អ្នកមិនត្រូវបានចុះឈ្មោះនៅក្នុងប្រព័ន្ធទេ។ សូមចុះឈ្មោះតាមរយៈ Telegram bot ជាមុនសិន។"
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "សំណើរបស់អ្នក"

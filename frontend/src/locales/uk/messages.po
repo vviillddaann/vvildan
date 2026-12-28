@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "Прийнято"
 
@@ -35,11 +35,11 @@ msgstr "Місто прибуття"
 msgid "Arrival country"
 msgstr "Країна прибуття"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "Прикріпити фото або відео"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "Назад"
 
@@ -75,7 +75,7 @@ msgstr "коментар"
 msgid "Completed"
 msgstr "Виконано"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "Зв’язалися"
 
@@ -83,7 +83,7 @@ msgstr "Зв’язалися"
 msgid "Could not load your matches."
 msgstr "Не вдалося завантажити ваші збіги."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "Не вдалося завантажити ваші повідомлення."
 
@@ -91,7 +91,7 @@ msgstr "Не вдалося завантажити ваші повідомлен
 msgid "Could not load your requests."
 msgstr "Не вдалося завантажити ваші запити."
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "Не вдалося надіслати ваше повідомлення."
 
@@ -107,7 +107,7 @@ msgstr "Країна або місто"
 msgid "Courier"
 msgstr "Кур'єр"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. Усі права захищено."
 
@@ -159,7 +159,7 @@ msgstr "Форма подана!"
 msgid "From date"
 msgstr "Від дати"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "Допомога"
 
@@ -175,19 +175,15 @@ msgstr "Завантаження..."
 msgid "Looking for courier"
 msgstr "Шукаю кур’єра"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "Збіг із"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "Збіги"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "Повідомлення для"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "Повідомлення"
 
@@ -227,7 +223,7 @@ msgstr "Збігів поки немає."
 msgid "no matching cities found, try to write in english"
 msgstr "Відповідних міст не знайдено, спробуйте написати англійською"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "Повідомлень ще немає."
 
@@ -235,7 +231,7 @@ msgstr "Повідомлень ще немає."
 msgid "No requests with this status."
 msgstr "Немає запитів із таким статусом."
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "Прикріпити можна лише фото та відео"
 
@@ -263,7 +259,7 @@ msgstr "Виберіть міста відправлення та прибутт
 msgid "Previous"
 msgstr "Попередній"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "Запропоновано"
 
@@ -271,7 +267,7 @@ msgstr "Запропоновано"
 msgid "Reactivate request"
 msgstr "Повторно активувати заявку"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "Відхилено"
 
@@ -283,11 +279,11 @@ msgstr "Видалити"
 msgid "Request pagination"
 msgstr "Запит на сторінки"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "Роль"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "Надіслати"
 
@@ -295,11 +291,11 @@ msgstr "Надіслати"
 msgid "Sender"
 msgstr "Відправник"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "Надсилання..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Надіслано. Підтримка відповість у Telegram-боті."
 
@@ -323,11 +319,11 @@ msgstr "На сьогоднішній день"
 msgid "To date (optional)"
 msgstr "Дата завершення (необов’язково)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "Непрочитані повідомлення"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "До 5 файлів, загалом не більше 50 МБ"
 
@@ -339,15 +335,15 @@ msgstr "Оновлення..."
 msgid "User Not Found"
 msgstr "Користувача не знайдено"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "Написати повідомлення"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "Напишіть повідомлення..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "Ви"
 
@@ -355,6 +351,6 @@ msgstr "Ви"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "Ви не зареєстровані в системі. Будь ласка, спочатку зареєструйтеся через бот Telegram."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "Ваш запит"

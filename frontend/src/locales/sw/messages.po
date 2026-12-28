@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "Imekubaliwa"
 
@@ -35,11 +35,11 @@ msgstr "Mji wa kuwasili"
 msgid "Arrival country"
 msgstr "Nchi ya kuwasili"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "Ambatisha picha au video"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "Rudi"
 
@@ -75,7 +75,7 @@ msgstr "Maoni"
 msgid "Completed"
 msgstr "Imekamilika"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "Imewasiliana"
 
@@ -83,7 +83,7 @@ msgstr "Imewasiliana"
 msgid "Could not load your matches."
 msgstr "Imeshindikana kupakia zinazolingana nawe."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "Imeshindikana kupakia ujumbe wako."
 
@@ -91,7 +91,7 @@ msgstr "Imeshindikana kupakia ujumbe wako."
 msgid "Could not load your requests."
 msgstr "Haikuweza kupakia maombi yako."
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "Imeshindikana kutuma ujumbe wako."
 
@@ -107,7 +107,7 @@ msgstr "Nchi au jiji"
 msgid "Courier"
 msgstr "Courier"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. Haki zote zimehifadhiwa."
 
@@ -159,7 +159,7 @@ msgstr "Fomu imewasilishwa!"
 msgid "From date"
 msgstr "Kuanzia tarehe"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "Msaada"
 
@@ -175,19 +175,15 @@ msgstr "Inapakia..."
 msgid "Looking for courier"
 msgstr "Inatafuta msafirishaji"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "Imelinganishwa na"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "Zinazolingana"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "Ujumbe kwa"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "Ujumbe"
 
@@ -227,7 +223,7 @@ msgstr "Bado hakuna zinazolingana."
 msgid "no matching cities found, try to write in english"
 msgstr "Hakuna miji inayolingana iliyopatikana, jaribu kuandika kwa Kiingereza"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "Bado hakuna ujumbe."
 
@@ -235,7 +231,7 @@ msgstr "Bado hakuna ujumbe."
 msgid "No requests with this status."
 msgstr "Hakuna maombi yenye hali hii."
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "Picha na video pekee ndizo zinaweza kuambatishwa"
 
@@ -263,7 +259,7 @@ msgstr "Tafadhali chagua miji ya kuondoka na kuwasili kutoka kwenye orodha"
 msgid "Previous"
 msgstr "Iliyotangulia"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "Imependekezwa"
 
@@ -271,7 +267,7 @@ msgstr "Imependekezwa"
 msgid "Reactivate request"
 msgstr "Washa ombi tena"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "Imekataliwa"
 
@@ -283,11 +279,11 @@ msgstr "Ondoa"
 msgid "Request pagination"
 msgstr "Omba pagination"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "Jukumu"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "Tuma"
 
@@ -295,11 +291,11 @@ msgstr "Tuma"
 msgid "Sender"
 msgstr "Mtumaji"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "Inatuma..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Imetumwa. Timu ya usaidizi itajibu kwenye boti ya Telegram."
 
@@ -323,11 +319,11 @@ msgstr "Hadi sasa"
 msgid "To date (optional)"
 msgstr "Hadi tarehe (si lazima)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "Ujumbe ambao haujasomwa"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Hadi faili 5, jumla ya MB 50"
 
@@ -339,15 +335,15 @@ msgstr "Inasasisha..."
 msgid "User Not Found"
 msgstr "Mtumiaji Hajapatikana"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "Andika ujumbe"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "Andika ujumbe wako..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "Wewe"
 
@@ -355,6 +351,6 @@ msgstr "Wewe"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "Hujasajiliwa kwenye mfumo. Tafadhali jisajili kupitia boti ya Telegram kwanza."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "Ombi lako"

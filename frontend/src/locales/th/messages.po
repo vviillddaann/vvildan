@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "ยอมรับแล้ว"
 
@@ -35,11 +35,11 @@ msgstr "เมืองที่มาถึง"
 msgid "Arrival country"
 msgstr "ประเทศที่มาถึง"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "แนบรูปภาพหรือวิดีโอ"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "ย้อนกลับ"
 
@@ -75,7 +75,7 @@ msgstr "ความคิดเห็น"
 msgid "Completed"
 msgstr "เสร็จสิ้น"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "ติดต่อแล้ว"
 
@@ -83,7 +83,7 @@ msgstr "ติดต่อแล้ว"
 msgid "Could not load your matches."
 msgstr "ไม่สามารถโหลดรายการที่ตรงกันของคุณได้"
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "ไม่สามารถโหลดข้อความของคุณได้"
 
@@ -91,7 +91,7 @@ msgstr "ไม่สามารถโหลดข้อความของค
 msgid "Could not load your requests."
 msgstr "ไม่สามารถโหลดคำขอของคุณได้"
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "ไม่สามารถส่งข้อความของคุณได้"
 
@@ -107,7 +107,7 @@ msgstr "ประเทศหรือเมือง"
 msgid "Courier"
 msgstr "จัดส่ง"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. สงวนลิขสิทธิ์"
 
@@ -159,7 +159,7 @@ msgstr "ส่งแบบฟอร์มแล้ว!"
 msgid "From date"
 msgstr "จากวันที่"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "ช่วยเหลือ"
 
@@ -175,19 +175,15 @@ msgstr "กำลังโหลด..."
 msgid "Looking for courier"
 msgstr "กำลังมองหาผู้จัดส่ง"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "ตรงกับ"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "รายการที่ตรงกัน"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "ข้อความถึง"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "ข้อความ"
 
@@ -227,7 +223,7 @@ msgstr "ยังไม่มีรายการที่ตรงกัน"
 msgid "no matching cities found, try to write in english"
 msgstr "ไม่พบเมืองที่ตรงกัน ลองเขียนเป็นภาษาอังกฤษ"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "ยังไม่มีข้อความ"
 
@@ -235,7 +231,7 @@ msgstr "ยังไม่มีข้อความ"
 msgid "No requests with this status."
 msgstr "ไม่มีการร้องขอที่มีสถานะนี้"
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "แนบได้เฉพาะรูปภาพและวิดีโอ"
 
@@ -263,7 +259,7 @@ msgstr "โปรดเลือกเมืองต้นทางและป
 msgid "Previous"
 msgstr "ก่อนหน้า"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "เสนอแล้ว"
 
@@ -271,7 +267,7 @@ msgstr "เสนอแล้ว"
 msgid "Reactivate request"
 msgstr "เปิดใช้งานคำขออีกครั้ง"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "ปฏิเสธแล้ว"
 
@@ -283,11 +279,11 @@ msgstr "ลบ"
 msgid "Request pagination"
 msgstr "ขอแบ่งหน้า"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "บทบาท"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "ส่ง"
 
@@ -295,11 +291,11 @@ msgstr "ส่ง"
 msgid "Sender"
 msgstr "ผู้ส่ง"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "กำลังส่ง..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "ส่งแล้ว ฝ่ายสนับสนุนจะตอบกลับในบอท Telegram"
 
@@ -323,11 +319,11 @@ msgstr "จนถึงปัจจุบัน"
 msgid "To date (optional)"
 msgstr "ถึงวันที่ (ไม่บังคับ)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "ข้อความที่ยังไม่ได้อ่าน"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "สูงสุด 5 ไฟล์ รวมไม่เกิน 50 MB"
 
@@ -339,15 +335,15 @@ msgstr "กำลังอัปเดต..."
 msgid "User Not Found"
 msgstr "ไม่พบผู้ใช้"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "เขียนข้อความ"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "เขียนข้อความของคุณ..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "คุณ"
 
@@ -355,6 +351,6 @@ msgstr "คุณ"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "คุณไม่ได้ลงทะเบียนในระบบ กรุณาลงทะเบียนผ่านบอท Telegram ก่อน"
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "คำขอของคุณ"

@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "Kabul edildi"
 
@@ -35,11 +35,11 @@ msgstr "Varış şehri"
 msgid "Arrival country"
 msgstr "Varış ülkesi"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "Fotoğraf veya video ekle"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "Geri"
 
@@ -75,7 +75,7 @@ msgstr "Yorum"
 msgid "Completed"
 msgstr "Tamamlandı"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "İletişime geçildi"
 
@@ -83,7 +83,7 @@ msgstr "İletişime geçildi"
 msgid "Could not load your matches."
 msgstr "Eşleşmeleriniz yüklenemedi."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "Mesajlarınız yüklenemedi."
 
@@ -91,7 +91,7 @@ msgstr "Mesajlarınız yüklenemedi."
 msgid "Could not load your requests."
 msgstr "İstekleriniz yüklenemedi."
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "Mesajınız gönderilemedi."
 
@@ -107,7 +107,7 @@ msgstr "Ülke veya şehir"
 msgid "Courier"
 msgstr "Kurye"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. Tüm hakları saklıdır."
 
@@ -159,7 +159,7 @@ msgstr "Form gönderildi!"
 msgid "From date"
 msgstr "Tarihten itibaren"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "Yardım"
 
@@ -175,19 +175,15 @@ msgstr "Yükleniyor..."
 msgid "Looking for courier"
 msgstr "Kurye aranıyor"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "Eşleşilen kişi"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "Eşleşmeler"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "Şuna mesaj:"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "Mesajlar"
 
@@ -227,7 +223,7 @@ msgstr "Henüz eşleşme yok."
 msgid "no matching cities found, try to write in english"
 msgstr "Eşleşen şehir bulunamadı, İngilizce yazmayı deneyin"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "Henüz mesaj yok."
 
@@ -235,7 +231,7 @@ msgstr "Henüz mesaj yok."
 msgid "No requests with this status."
 msgstr "Bu durumdaki istek yok."
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "Yalnızca fotoğraf ve video eklenebilir"
 
@@ -263,7 +259,7 @@ msgstr "Lütfen listeden kalkış ve varış şehirlerini seçin"
 msgid "Previous"
 msgstr "Önceki"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "Önerildi"
 
@@ -271,7 +267,7 @@ msgstr "Önerildi"
 msgid "Reactivate request"
 msgstr "Talebi yeniden etkinleştir"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "Reddedildi"
 
@@ -283,11 +279,11 @@ msgstr "Kaldır"
 msgid "Request pagination"
 msgstr "Sayfalandırma isteği"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "Rol"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "Gönder"
 
@@ -295,11 +291,11 @@ msgstr "Gönder"
 msgid "Sender"
 msgstr "Gönderen"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "Gönderiliyor..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Gönderildi. Destek ekibi Telegram botunda yanıt verecek."
 
@@ -323,11 +319,11 @@ msgstr "Bugüne kadar"
 msgid "To date (optional)"
 msgstr "Bitiş tarihi (isteğe bağlı)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "Okunmamış mesajlar"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "En fazla 5 dosya, toplam 50 MB"
 
@@ -339,15 +335,15 @@ msgstr "Güncelleniyor..."
 msgid "User Not Found"
 msgstr "Kullanıcı Bulunamadı"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "Mesaj yaz"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "Mesajınızı yazın..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "Siz"
 
@@ -355,6 +351,6 @@ msgstr "Siz"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "Sisteme kayıtlı değilsiniz. Lütfen önce Telegram botu aracılığıyla kaydolun."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "Talebiniz"

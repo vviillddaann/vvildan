@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "Elfogadva"
 
@@ -35,11 +35,11 @@ msgstr "Érkezés város"
 msgid "Arrival country"
 msgstr "Érkezési ország"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "Fotók vagy videók csatolása"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "Vissza"
 
@@ -75,7 +75,7 @@ msgstr "Megjegyzés"
 msgid "Completed"
 msgstr "Befejezve"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "Kapcsolatfelvétel megtörtént"
 
@@ -83,7 +83,7 @@ msgstr "Kapcsolatfelvétel megtörtént"
 msgid "Could not load your matches."
 msgstr "Nem sikerült betölteni a találataidat."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "Nem sikerült betölteni az üzeneteidet."
 
@@ -91,7 +91,7 @@ msgstr "Nem sikerült betölteni az üzeneteidet."
 msgid "Could not load your requests."
 msgstr "Nem sikerült betölteni a kéréseket."
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "Nem sikerült elküldeni az üzenetedet."
 
@@ -107,7 +107,7 @@ msgstr "Ország vagy város"
 msgid "Courier"
 msgstr "Futár"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. Minden jog fenntartva."
 
@@ -159,7 +159,7 @@ msgstr "Űrlap beküldve!"
 msgid "From date"
 msgstr "A dátumtól kezdve"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "Segítség"
 
@@ -175,19 +175,15 @@ msgstr "Terhelés..."
 msgid "Looking for courier"
 msgstr "Futárt keres"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "Párosítva vele"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "Találatok"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "Üzenet neki:"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "Üzenetek"
 
@@ -227,7 +223,7 @@ msgstr "Még nincsenek találatok."
 msgid "no matching cities found, try to write in english"
 msgstr "Nem található megfelelő város, próbálj angolul írni"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "Még nincsenek üzenetek."
 
@@ -235,7 +231,7 @@ msgstr "Még nincsenek üzenetek."
 msgid "No requests with this status."
 msgstr "Nincsenek ilyen állapotú kérések."
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "Csak fotók és videók csatolhatók"
 
@@ -263,7 +259,7 @@ msgstr "Válaszd ki az indulási és érkezési várost a listából"
 msgid "Previous"
 msgstr "Előző"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "Javasolt"
 
@@ -271,7 +267,7 @@ msgstr "Javasolt"
 msgid "Reactivate request"
 msgstr "Kérés újraaktiválása"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "Elutasítva"
 
@@ -283,11 +279,11 @@ msgstr "Eltávolítás"
 msgid "Request pagination"
 msgstr "Lapozás kérése"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "Szerep"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "Küldés"
 
@@ -295,11 +291,11 @@ msgstr "Küldés"
 msgid "Sender"
 msgstr "Feladó"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "Küldés..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Elküldve. Az ügyfélszolgálat a Telegram-botban válaszol."
 
@@ -323,11 +319,11 @@ msgstr "A mai napig"
 msgid "To date (optional)"
 msgstr "Befejező dátum (nem kötelező)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "Olvasatlan üzenetek"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Legfeljebb 5 fájl, összesen 50 MB"
 
@@ -339,15 +335,15 @@ msgstr "Frissítés..."
 msgid "User Not Found"
 msgstr "Felhasználó nem található"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "Üzenet írása"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "Írd meg az üzeneted..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "Te"
 
@@ -355,6 +351,6 @@ msgstr "Te"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "Nem vagy regisztrálva a rendszerben. Kérjük, először regisztráljon a Telegram roboton keresztül."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "A kérésed"

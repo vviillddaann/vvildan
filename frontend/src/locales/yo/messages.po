@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "Ti gba"
 
@@ -35,11 +35,11 @@ msgstr "ilu dide"
 msgid "Arrival country"
 msgstr "Orilẹ-ede ti o de"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "So àwọn fọ́tò tàbí fídíò mọ́ ọn"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "Padà"
 
@@ -75,7 +75,7 @@ msgstr "Ọrọìwòye"
 msgid "Completed"
 msgstr "Ti pari"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "Ti kan si"
 
@@ -83,7 +83,7 @@ msgstr "Ti kan si"
 msgid "Could not load your matches."
 msgstr "A kò lè ṣàkójọpọ̀ àwọn ìbámu rẹ."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "A kò lè ṣàkójọpọ̀ àwọn ìfiránṣẹ́ rẹ."
 
@@ -91,7 +91,7 @@ msgstr "A kò lè ṣàkójọpọ̀ àwọn ìfiránṣẹ́ rẹ."
 msgid "Could not load your requests."
 msgstr "Ko le gbe awọn ibeere rẹ silẹ."
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "A kò lè fi ìfiránṣẹ́ rẹ ránṣẹ́."
 
@@ -107,7 +107,7 @@ msgstr "Orílẹ̀-èdè tàbí ìlú"
 msgid "Courier"
 msgstr "Oluranse"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. Gbogbo ẹ̀tọ́ wà ní ìpamọ́."
 
@@ -159,7 +159,7 @@ msgstr "Fọọmu silẹ!"
 msgid "From date"
 msgstr "Lati ọjọ"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "Ìrànwọ́"
 
@@ -175,19 +175,15 @@ msgstr "Nkojọpọ..."
 msgid "Looking for courier"
 msgstr "Ń wá olùgbé ẹrù"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "Bá ẹni yìí mu"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "Àwọn ìbámu"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "Ìfiránṣẹ́ sí"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "Àwọn ìfiránṣẹ́"
 
@@ -227,7 +223,7 @@ msgstr "Kò tíì sí ìbámu kankan."
 msgid "no matching cities found, try to write in english"
 msgstr "A kò rí ìlú tó bá mu, gbìyànjú láti kọ ní Gẹ̀ẹ́sì"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "Kò tíì sí ìfiránṣẹ́ kankan."
 
@@ -235,7 +231,7 @@ msgstr "Kò tíì sí ìfiránṣẹ́ kankan."
 msgid "No requests with this status."
 msgstr "Ko si awọn ibeere pẹlu ipo yii."
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "Àwọn fọ́tò àti fídíò nìkan ni a lè so mọ́ ọn"
 
@@ -263,7 +259,7 @@ msgstr "Jọ̀wọ́ yan ìlú ìbẹ̀rẹ̀ àti ìlú ìdé láti inú àtòj
 msgid "Previous"
 msgstr "Ti tẹlẹ"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "Ti dabaa"
 
@@ -271,7 +267,7 @@ msgstr "Ti dabaa"
 msgid "Reactivate request"
 msgstr "Mú ìbéèrè ṣiṣẹ́ padà"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "Ti kọ̀"
 
@@ -283,11 +279,11 @@ msgstr "Yọ kúrò"
 msgid "Request pagination"
 msgstr "Beere pagination"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "Ipa"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "Firanṣẹ́"
 
@@ -295,11 +291,11 @@ msgstr "Firanṣẹ́"
 msgid "Sender"
 msgstr "Olufiranṣẹ"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "Ń firanṣẹ́..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "A ti fi ránṣẹ́. Ẹgbẹ́ ìrànwọ́ yóò fèsì nínú bot Telegram."
 
@@ -323,11 +319,11 @@ msgstr "Titi di akoko yi"
 msgid "To date (optional)"
 msgstr "Dé ọjọ́ (àṣàyàn)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "Àwọn ìfiránṣẹ́ tí a kò tíì kà"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Títí dé fáìlì 5, 50 MB lápapọ̀"
 
@@ -339,15 +335,15 @@ msgstr "Ń ṣe àfikún..."
 msgid "User Not Found"
 msgstr "A ko ri olumulo"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "Kọ ìfiránṣẹ́"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "Kọ ìfiránṣẹ́ rẹ..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "Ìwọ"
 
@@ -355,6 +351,6 @@ msgstr "Ìwọ"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "O ko forukọsilẹ ninu eto naa. Jọwọ forukọsilẹ nipasẹ Telegram bot akọkọ."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "Ìbéèrè rẹ"

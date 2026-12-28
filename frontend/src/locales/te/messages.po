@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "ఆమోదించబడింది"
 
@@ -35,11 +35,11 @@ msgstr "రాక నగరం"
 msgid "Arrival country"
 msgstr "రాక దేశం"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "ఫోటోలు లేదా వీడియోలను జత చేయండి"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "వెనుకకు"
 
@@ -75,7 +75,7 @@ msgstr "వ్యాఖ్యానించండి"
 msgid "Completed"
 msgstr "పూర్తయింది"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "సంప్రదించబడింది"
 
@@ -83,7 +83,7 @@ msgstr "సంప్రదించబడింది"
 msgid "Could not load your matches."
 msgstr "మీ సరిపోలికలను లోడ్ చేయడం సాధ్యం కాలేదు."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "మీ సందేశాలను లోడ్ చేయడం సాధ్యం కాలేదు."
 
@@ -91,7 +91,7 @@ msgstr "మీ సందేశాలను లోడ్ చేయడం సా�
 msgid "Could not load your requests."
 msgstr "మీ అభ్యర్థనలను లోడ్ చేయడం సాధ్యపడలేదు."
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "మీ సందేశాన్ని పంపడం సాధ్యం కాలేదు."
 
@@ -107,7 +107,7 @@ msgstr "దేశం లేదా నగరం"
 msgid "Courier"
 msgstr "కొరియర్"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. అన్ని హక్కులూ ప్రత్యేకించబడ్డాయి."
 
@@ -159,7 +159,7 @@ msgstr "ఫారమ్ సమర్పించబడింది!"
 msgid "From date"
 msgstr "తేదీ నుండి"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "సహాయం"
 
@@ -175,19 +175,15 @@ msgstr "లోడ్ అవుతోంది..."
 msgid "Looking for courier"
 msgstr "కొరియర్ కోసం వెతుకుతున్నారు"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "వీరితో సరిపోలింది"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "సరిపోలికలు"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "వీరికి సందేశం"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "సందేశాలు"
 
@@ -227,7 +223,7 @@ msgstr "ఇంకా సరిపోలికలు లేవు."
 msgid "no matching cities found, try to write in english"
 msgstr "సరిపోలే నగరాలు కనుగొనబడలేదు, ఆంగ్లంలో రాయడానికి ప్రయత్నించండి"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "ఇంకా సందేశాలు లేవు."
 
@@ -235,7 +231,7 @@ msgstr "ఇంకా సందేశాలు లేవు."
 msgid "No requests with this status."
 msgstr "ఈ స్థితితో అభ్యర్థనలు లేవు."
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "ఫోటోలు మరియు వీడియోలు మాత్రమే జత చేయవచ్చు"
 
@@ -263,7 +259,7 @@ msgstr "దయచేసి జాబితా నుండి బయలుదే
 msgid "Previous"
 msgstr "మునుపటి"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "ప్రతిపాదించబడింది"
 
@@ -271,7 +267,7 @@ msgstr "ప్రతిపాదించబడింది"
 msgid "Reactivate request"
 msgstr "అభ్యర్థనను మళ్లీ సక్రియం చేయండి"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "తిరస్కరించబడింది"
 
@@ -283,11 +279,11 @@ msgstr "తొలగించు"
 msgid "Request pagination"
 msgstr "పేజీని అభ్యర్థించండి"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "పాత్ర"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "పంపండి"
 
@@ -295,11 +291,11 @@ msgstr "పంపండి"
 msgid "Sender"
 msgstr "పంపినవారు"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "పంపుతోంది..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "పంపబడింది. సపోర్ట్ బృందం Telegram బాట్‌లో సమాధానం ఇస్తుంది."
 
@@ -323,11 +319,11 @@ msgstr "ఇప్పటి వరకు"
 msgid "To date (optional)"
 msgstr "చివరి తేదీ (ఐచ్ఛికం)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "చదవని సందేశాలు"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "గరిష్ఠంగా 5 ఫైళ్లు, మొత్తం 50 MB"
 
@@ -339,15 +335,15 @@ msgstr "నవీకరిస్తోంది..."
 msgid "User Not Found"
 msgstr "వినియోగదారు కనుగొనబడలేదు"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "సందేశం రాయండి"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "మీ సందేశాన్ని రాయండి..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "మీరు"
 
@@ -355,6 +351,6 @@ msgstr "మీరు"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "మీరు సిస్టమ్‌లో నమోదు చేయబడలేదు. దయచేసి ముందుగా టెలిగ్రామ్ బాట్ ద్వారా నమోదు చేసుకోండి."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "మీ అభ్యర్థన"
