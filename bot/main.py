@@ -7,6 +7,7 @@ from contextlib import suppress
 from aiogram import Bot, Dispatcher, F, Router
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ChatType, ParseMode
+from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError
 from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import Message
 from aiogram.utils.markdown import hbold
@@ -27,12 +28,16 @@ from bot.utils import (
 )
 from src.alerts.service import start_alerts
 from src.config import Settings, get_settings
-from src.database import User, async_session_maker, get_or_create
+from src.database import CustomerTgTopic, User, async_session_maker, get_or_create
 
 cfg: Settings = get_settings()
 form_router = Router()
 # Keep download, synchronous model calls, translation history, and delivery ordered.
 _message_translation_lock = asyncio.Lock()
+UNDELIVERED_REPLY = (
+    "⚠️ Not delivered: the bot cannot message this user. "
+    "They have not started it, or have blocked it."
+)
 
 
 @form_router.message(CommandStart(), F.chat.type == ChatType.PRIVATE)
@@ -212,11 +217,30 @@ async def admin_reply(message: Message, bot: Bot) -> None:
         )
         return
 
-    customer_id = topic.customer_chat_id
-
     if message.forum_topic_created or message.forum_topic_closed:
         return
 
+    try:
+        await _deliver_reply(message, bot, topic_id, topic)
+    except (TelegramBadRequest, TelegramForbiddenError) as error:
+        if not _cannot_message_customer(error):
+            raise
+        logging.warning("A support reply was not delivered in topic %s", topic_id)
+        await bot.send_message(
+            chat_id=cfg.SUPPORT_GROUP_ID,
+            message_thread_id=topic_id,
+            text=UNDELIVERED_REPLY,
+            parse_mode=None,
+        )
+
+
+def _cannot_message_customer(error: TelegramBadRequest | TelegramForbiddenError) -> bool:
+    """Whether Telegram refuses the chat itself: not started, blocked or deleted."""
+    return isinstance(error, TelegramForbiddenError) or "chat not found" in error.message
+
+
+async def _deliver_reply(message: Message, bot: Bot, topic_id: int, topic: CustomerTgTopic) -> None:
+    customer_id = topic.customer_chat_id
     transcribable_media = get_transcribable_media(message)
     if (
         needs_translation(topic.language_code)

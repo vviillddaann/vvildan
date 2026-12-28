@@ -37,7 +37,8 @@ export default function TelegramLogin({ onLogin, registrationMessage }) {
       setBotUsername(data.bot_username)
       login.current = () => sdk.auth({
         client_id: data.client_id,
-        scope: ['profile'],
+        // `write` lets the bot message someone who has not started it, such as support's reply.
+        scope: ['profile', 'write'],
         nonce: data.nonce,
       }, async (result) => {
         if (cancelled) return

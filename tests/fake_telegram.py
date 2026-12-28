@@ -59,6 +59,8 @@ class FakeTelegram:
         self._updates: asyncio.Queue[dict] = asyncio.Queue()
         self._calls: asyncio.Queue[tuple[str, dict]] = asyncio.Queue()
         self._ids = count(1)
+        # Chats Telegram refuses to send to, each with its error code and description.
+        self.refusals: dict[int, tuple[int, str]] = {}
 
     def app(self) -> web.Application:
         """Routes for API methods and for downloading a file."""
@@ -104,6 +106,9 @@ class FakeTelegram:
         self._calls.put_nowait((method, form))
         if method == "createForumTopic":
             return _ok({"message_thread_id": TOPIC_ID, "name": form["name"], "icon_color": 1})
+        refusal = self.refusals.get(int(form["chat_id"]))
+        if refusal:
+            return _refused(*refusal)
         chat = {"id": int(form["chat_id"]), "type": "private"}
         return _ok({"message_id": next(self._ids), "date": 1, "chat": chat})
 
@@ -143,6 +148,13 @@ async def serve() -> AsyncIterator[tuple]:
     async with test_utils.TestServer(fake.app()) as server:
         api = TelegramAPIServer.from_base(str(server.make_url("")))
         yield fake, partial(Bot, session=AiohttpSession(api=api))
+
+
+def _refused(code: int, description: str) -> web.Response:
+    return web.json_response(
+        {"ok": False, "error_code": code, "description": description},
+        status=code,
+    )
 
 
 def _ok(payload) -> web.Response:
