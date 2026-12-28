@@ -20,8 +20,8 @@ The logs and services here are the development VPS's. For a bug seen in producti
 for the evidence: nothing on the VPS shows what happened there.
 
 - VPS logs: `sh .claude/skills/fix/logs.sh [since] [regex]` shows the VPS Nginx logs and the
-  Docker logs of every service. Read logs through this script, which masks secrets, contacts and users' data.
-  Docker logs start at the last deploy, so read them before deploying; Nginx logs go back further.
+  container logs of every service. Read logs through this script, which masks secrets, contacts and users' data.
+  The journal keeps them across deploys. With `--running` it reads only the running containers.
 - Recent changes: `git log origin/dev` (the VPS runs `dev`), especially around when the symptom started.
 - Known failure cases: `list_docs`, then `read_doc`, and `git log --grep` for similar fixes.
 
@@ -50,4 +50,4 @@ empty `risk:`. On yes, add it with `add_todo` and take it with the `task` skill.
 ## 6. Ship
 
 Follow [ship.md](../task/ship.md). After the deploy, also confirm that the original symptom is gone:
-repeat the reproducing action or run the log script for the time since the deploy.
+repeat the reproducing action or run the log script with `--running` for the time since the deploy.

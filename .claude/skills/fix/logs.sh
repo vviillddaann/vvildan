@@ -1,13 +1,21 @@
 #!/bin/sh
 # Errors from the development VPS: the Nginx logs and the Docker container logs, with secrets and
-# users' data masked. Masking and filtering run locally, so only the masked lines are printed.
+# users' data masked. The container logs are read from the journal, which keeps them across
+# deploys. Masking and filtering run locally, so only the masked lines are printed.
 # Agents read the VPS logs through this script only. Patterns cannot catch every name or free
 # text in an unexpected message.
 #
 #   sh .claude/skills/fix/logs.sh            # last 24 hours
 #   sh .claude/skills/fix/logs.sh 2h         # minutes, hours or days: 30m, 2h, 7d
 #   sh .claude/skills/fix/logs.sh 2h match   # also keep masked lines matching this regex
+#   sh .claude/skills/fix/logs.sh --running 10m   # only the running containers, as after a deploy
 set -eu
+
+running=
+if [ "${1:-}" = --running ]; then
+    running=1
+    shift
+fi
 
 since="${1:-24h}"
 extra="${2:+|$2}"
@@ -135,9 +143,53 @@ shorten() {
     '
 }
 
+# The time of the first journal entry, then the lines the containers printed, from the entries as
+# JSON. Docker splits a line of more
+# than 16 KiB into parts. They are joined, so that masking sees the whole line. Parts whose first
+# one is not there are left out: what names their value went with it.
+lines_of() {
+    python3 -I -c '
+import json
+import sys
+from datetime import datetime, timezone
+
+
+def write(message):
+    sys.stdout.buffer.write(message + b"\n")
+
+
+parts = {}
+start = None
+for entry in map(json.loads, filter(str.strip, sys.stdin)):
+    if start is None:
+        start = int(entry["__REALTIME_TIMESTAMP"]) / 1_000_000
+        start = datetime.fromtimestamp(start, timezone.utc)
+        write(start.strftime("%Y-%m-%d %H:%M UTC").encode())
+    message = entry["MESSAGE"]
+    # A list of bytes when the line is not UTF-8.
+    message = bytes(message) if isinstance(message, list) else message.encode()
+    split = entry.get("CONTAINER_PARTIAL_ID")
+    if split:
+        if split not in parts and entry["CONTAINER_PARTIAL_ORDINAL"] != "1":
+            continue
+        parts[split] = parts.get(split, b"") + message
+        if entry["CONTAINER_PARTIAL_LAST"] != "true":
+            continue
+        message = parts.pop(split)
+    write(message)
+for message in parts.values():
+    write(message)
+'
+}
+
 # show <title> <lines of context after a match> <text>
 show() {
     echo "=== $1"
+    # Told apart from a log without errors: the service may be down, or log somewhere else.
+    if [ -z "$3" ]; then
+        echo "No lines at all since $since."
+        return
+    fi
     # Masked before filtering, which could drop the line that a later one is masked by.
     masked=$(printf '%s\n' "$3" | mask) || {
         status=$?
@@ -178,9 +230,23 @@ nginx=$(printf '%s\n' "$raw" | awk '
 show "VPS nginx: errors and 5xx responses" 0 "$nginx"
 
 # container <service> <lines of context after a match>
+# Read from the journal, since `docker compose logs` has nothing from the containers that a deploy
+# removed. With --running that is what is wanted, so their errors are not taken for new ones. The
+# journal of other programs is readable only with sudo. `courier` is the project name in
+# compose.yaml.
+fields_read=MESSAGE,CONTAINER_PARTIAL_ID,CONTAINER_PARTIAL_ORDINAL,CONTAINER_PARTIAL_LAST
 container() {
-    text=$(ssh hostkey "cd /home/bikmetle/vvildan && docker compose logs --no-color --since ${minutes}m $1 2>&1")
-    show "docker: $1" "$2" "$text"
+    if [ -n "$running" ]; then
+        text=$(ssh hostkey "cd /home/bikmetle/vvildan && docker compose logs --no-color --since ${minutes}m $1 2>&1")
+        show "docker: $1, running container" "$2" "$text"
+        return
+    fi
+    entries=$(printf '%s\n' "$password" | ssh hostkey "sudo -S -p '' journalctl -q --no-pager \
+--since=-${minutes}m -o json --all --output-fields=$fields_read CONTAINER_NAME=courier-$1-1")
+    lines=$(printf '%s\n' "$entries" | lines_of)
+    first=$(printf '%s\n' "$lines" | sed -n 1p)
+    text=$(printf '%s\n' "$lines" | sed 1d)
+    show "docker: $1${first:+, lines from $first}" "$2" "$text"
 }
 
 container frontend 0

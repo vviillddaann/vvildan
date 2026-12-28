@@ -1,6 +1,12 @@
 name: courier
 
+# The journal keeps a service's lines after a deploy removes its container. A host without
+# systemd, such as Docker Desktop, sets LOG_DRIVER=json-file in .env.
+x-logging: &logging
+  driver: ${LOG_DRIVER:-journald}
+
 x-backend: &backend
+  logging: *logging
   build:
     context: .
   env_file:
@@ -12,6 +18,7 @@ x-backend: &backend
 services:
   db:
     image: postgres:17-alpine
+    logging: *logging
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-courier}
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
@@ -70,6 +77,7 @@ services:
   frontend:
     build:
       context: frontend
+    logging: *logging
     ports:
       - "${APP_PORT:-8080}:80"
     depends_on:

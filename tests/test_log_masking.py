@@ -3,6 +3,7 @@
 Every name, number and address here is made up.
 """
 
+import json
 import os
 import shutil
 import subprocess
@@ -16,22 +17,48 @@ from tests.factories import FactoryNamespace
 
 ROOT = Path(__file__).parents[1]
 SCRIPT = ROOT / ".claude/skills/fix/logs.sh"
-# Stands in for the VPS: prints the made-up log as the `api` container's.
+# Stands in for the VPS: prints the made-up journal as the `api` container's.
 FAKE_SSH = """#!/bin/sh
+cat >/dev/null
 case "$*" in
-    *'date -d'*) cat >/dev/null; echo '0000/00/00 00:00:00' ;;
-    *' api 2>&1') cat "$FAKE_LOG" ;;
+    *'date -d'*) echo '0000/00/00 00:00:00' ;;
+    *journalctl*CONTAINER_NAME=courier-api-1) cat "$FAKE_JOURNAL" ;;
+    *'docker compose logs'*' api 2>&1') echo 'api-1  | ERROR in the running container' ;;
 esac
 """
 
 
-def run_script(folder: Path, log: str, *args: str) -> str:
+def entry(line: str, **fields: str) -> dict:
+    """A journal entry as `journalctl -o json` prints it."""
+    message = line.encode(errors="surrogateescape")
+    # Midnight UTC, 1 January 2026.
+    fields = {"__REALTIME_TIMESTAMP": "1767225600000000", **fields}
+    try:
+        return {"MESSAGE": message.decode(), **fields}
+    except UnicodeDecodeError:
+        return {"MESSAGE": list(message), **fields}
+
+
+def part(line: str, ordinal: int, last: bool = False, split: str = "a") -> dict:
+    """The entry of one part of a line that Docker split."""
+    return entry(
+        line,
+        CONTAINER_PARTIAL_ID=split,
+        CONTAINER_PARTIAL_ORDINAL=str(ordinal),
+        CONTAINER_PARTIAL_LAST=str(last).lower(),
+    )
+
+
+def run_script(folder: Path, log: str | list[dict], *args: str) -> str:
     """The script's output for the `api` container, whose log is made up."""
-    (folder / "api.log").write_text(log, errors="surrogateescape")
+    if isinstance(log, str):
+        log = [entry(line) for line in log.removesuffix("\n").split("\n")]
+    journal = "".join(f"{json.dumps(fields)}\n" for fields in log)
+    (folder / "api.json").write_text(journal)
     env = os.environ | {
         "PATH": f"{folder}:{os.environ['PATH']}",
         "LC_ALL": "C.UTF-8",
-        "FAKE_LOG": str(folder / "api.log"),
+        "FAKE_JOURNAL": str(folder / "api.json"),
     }
     process = subprocess.run(
         ["sh", str(SCRIPT), *args],
@@ -42,7 +69,9 @@ def run_script(folder: Path, log: str, *args: str) -> str:
         errors="surrogateescape",
         check=True,
     )
-    return process.stdout.split("=== docker: api\n")[1].split("=== docker: bot")[0]
+    section = process.stdout.split("=== docker: api")[1].split("=== docker: bot")[0]
+    # Without the rest of the title line.
+    return section.split("\n", 1)[1]
 
 
 @pytest.fixture
@@ -397,6 +426,67 @@ def test_no_match_is_said_so(read_logs):
     output = read_logs("api-1  | INFO ok\n")
 
     assert output.strip() == "No matching lines since 24h."
+
+
+def test_an_empty_journal_is_not_taken_for_a_clean_log(read_logs):
+    assert read_logs([]).strip() == "No lines at all since 24h."
+
+
+def test_a_section_says_how_far_back_it_goes(read_logs, tmp_path):
+    later = entry("ERROR failed", __REALTIME_TIMESTAMP="1767312000000000")
+
+    read_logs([entry("INFO ok"), later])
+
+    output = subprocess.run(
+        ["sh", str(SCRIPT)],
+        cwd=tmp_path,
+        env=os.environ
+        | {
+            "PATH": f"{tmp_path}:{os.environ['PATH']}",
+            "FAKE_JOURNAL": str(tmp_path / "api.json"),
+        },
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert "=== docker: api, lines from 2026-01-01 00:00 UTC\n" in output
+
+
+# For the check after a deploy, which the errors of the removed containers would mislead.
+def test_only_the_running_container_can_be_read(read_logs):
+    output = read_logs("ERROR in a removed container\n", "--running", "10m")
+
+    assert output.strip() == "api-1  | ERROR in the running container"
+
+
+def test_a_split_line_is_masked_whole(read_logs):
+    journal = [
+        part("ERROR failed: text='made up ", 1),
+        entry("INFO from the other stream"),
+        part("at 5 Fake ", 2),
+        part("Street' end", 3, last=True),
+    ]
+
+    output = read_logs(journal)
+
+    assert "ERROR failed: text=<masked> end" in output
+    assert "Fake" not in output
+    assert "Street" not in output
+
+
+# Such as at the start of the period: what names the value was in the part that is not there.
+def test_a_split_line_without_its_start_is_left_out(read_logs):
+    journal = [
+        part("an error at 5 Fake ", 2),
+        part("Street'", 3, last=True),
+        entry("ERROR failed"),
+    ]
+
+    assert read_logs(journal).strip() == "ERROR failed"
+
+
+def test_a_split_line_without_its_end_is_shown(read_logs):
+    assert "ERROR cut off" in read_logs([part("ERROR cut off", 1)])
 
 
 @pytest.mark.parametrize("regex", ["[", "("])
