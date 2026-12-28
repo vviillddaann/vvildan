@@ -35,8 +35,8 @@ line-length = 100
 
 [tool.ruff]
 line-length = 100
-# G004: no f-strings in log calls, since an error alert carries the message as written.
-select = ["E", "F", "I", "G004"]
+# G00x: no values put into the text of log messages, since an error alert carries it as written.
+select = ["E", "F", "I", "G001", "G002", "G003", "G004"]
 ignore = ["E741"]
 
 [tool.hatch.build.targets.wheel]

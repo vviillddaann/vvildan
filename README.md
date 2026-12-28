@@ -97,10 +97,12 @@ docker compose exec api python -m src.alerts
 An alert names the service, the line that logged the error, the message without its values and the
 exception types. It leaves out values and exception messages, which can hold users' data, so read
 the logs for the details. The same error is sent at most once in 30 minutes, and at most 10 alerts
-an hour are sent by each service; the next alert says how many were held back.
+an hour are sent by each service; the next alert says how many were held back. An alert that did not
+reach Telegram is sent again after a minute, if its error comes back.
 
-A service that cannot start at all, or a server that is down, sends nothing: the uptime check covers
-that.
+A service that cannot start at all, or a server that is down, sends nothing. The uptime check covers
+`api`, Nginx and the server, but not the bot: nothing reports a bot that hangs, is killed or fails
+before its alerts are turned on.
 
 ### Uptime check
 

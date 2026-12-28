@@ -56,7 +56,7 @@ def describe(record: logging.LogRecord) -> str:
         f"{record.levelname} in {record.name}",
         f"{path}:{record.lineno} {record.funcName}",
     ]
-    # A message with arguments is a template, and ours are all constant text (ruff G004).
+    # A message with arguments is a template, and ours are all constant text (ruff G001-G004).
     # A library's message without arguments may have been built from data.
     constant = record.args or record.pathname.startswith(PROJECT_PATHS)
     if constant and isinstance(record.msg, str):

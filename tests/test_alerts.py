@@ -9,7 +9,13 @@ import pytest
 from src.alerts import handler as alerts_handler
 from src.alerts import service
 from src.alerts.describe import ROOT, describe
-from src.alerts.handler import HOURLY_LIMIT, REPEAT_SECONDS, AlertHandler, Throttle
+from src.alerts.handler import (
+    HOURLY_LIMIT,
+    REPEAT_SECONDS,
+    RETRY_SECONDS,
+    AlertHandler,
+    Throttle,
+)
 from src.config import Settings, get_settings
 
 SECRET = "+7 999 123-45-67"
@@ -187,6 +193,25 @@ def test_a_failed_send_is_logged_without_the_token(caplog: pytest.LogCaptureFixt
     assert "secret" not in caplog.text
 
 
+def test_an_alert_that_did_not_arrive_is_sent_again_soon(clock: Clock) -> None:
+    send = Mock(side_effect=[OSError("unreachable"), None])
+    alerts = AlertHandler("api", send, Throttle())
+    record = make_record("Failed %s", 1)
+
+    alerts.handle(record)
+    alerts.flush()
+    alerts.handle(record)
+    alerts.flush()
+
+    assert send.call_count == 1
+
+    clock.now += RETRY_SECONDS
+    alerts.handle(record)
+    alerts.flush()
+
+    assert send.call_count == 2
+
+
 def test_send_message_posts_to_the_telegram_bot_api(monkeypatch: pytest.MonkeyPatch) -> None:
     urlopen = MagicMock()
     monkeypatch.setattr(service, "urlopen", urlopen)
@@ -198,7 +223,12 @@ def test_send_message_posts_to_the_telegram_bot_api(monkeypatch: pytest.MonkeyPa
     assert form == {"chat_id": ["-100"], "text": ["x" * service.MESSAGE_LIMIT]}
 
 
-def test_alerts_are_off_without_a_chat_id(restored_logging: None) -> None:
+def test_alerts_are_off_without_a_chat_id(
+    monkeypatch: pytest.MonkeyPatch,
+    restored_logging: None,
+) -> None:
+    # A developer's .env may set it.
+    monkeypatch.setattr(get_settings(), "ALERT_CHAT_ID", None)
     handlers = list(logging.getLogger().handlers)
 
     assert service.start_alerts("api") is False
