@@ -11,15 +11,15 @@ msgstr ""
 "Last-Translator: \n"
 "Language-Team: \n"
 
-#: src/i18n.js:99
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "Принято"
 
-#: src/i18n.js:71
+#: src/i18n.js:72
 msgid "Active"
 msgstr "Активный"
 
-#: src/i18n.js:70
+#: src/i18n.js:71
 msgid "All statuses"
 msgstr "Все статусы"
 
@@ -35,11 +35,11 @@ msgstr "Город прибытия"
 msgid "Arrival country"
 msgstr "Страна прибытия"
 
-#: src/i18n.js:115
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "Прикрепить фото или видео"
 
-#: src/i18n.js:109
+#: src/i18n.js:110
 msgid "Back"
 msgstr "Назад"
 
@@ -47,11 +47,11 @@ msgstr "Назад"
 msgid "Baggage comments"
 msgstr "Комментарий к багажу"
 
-#: src/i18n.js:79
+#: src/i18n.js:80
 msgid "Cancel request"
 msgstr "Отменить заявку"
 
-#: src/i18n.js:72
+#: src/i18n.js:73
 msgid "Cancelled"
 msgstr "Отменено"
 
@@ -63,39 +63,43 @@ msgstr "Сначала выберите город"
 msgid "Choose a country first"
 msgstr "Сначала выберите страну"
 
-#: src/i18n.js:83
+#: src/i18n.js:84
 msgid "Close"
 msgstr "Закрыть"
 
-#: src/i18n.js:84
+#: src/i18n.js:85
 msgid "Comment"
 msgstr "Комментарий"
 
-#: src/i18n.js:73
+#: src/i18n.js:74
 msgid "Completed"
 msgstr "Завершено"
 
-#: src/i18n.js:98
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "Связались"
 
-#: src/i18n.js:95
+#: src/i18n.js:96
 msgid "Could not load your matches."
 msgstr "Не удалось загрузить ваши совпадения."
 
-#: src/i18n.js:112
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "Не удалось загрузить ваши сообщения."
 
-#: src/i18n.js:78
+#: src/i18n.js:79
 msgid "Could not load your requests."
 msgstr "Не удалось загрузить ваши запросы."
 
-#: src/i18n.js:113
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "Не удалось отправить ваше сообщение."
 
-#: src/i18n.js:82
+#: src/i18n.js:67
+msgid "Could not submit your request."
+msgstr "Не удалось отправить вашу заявку."
+
+#: src/i18n.js:83
 msgid "Could not update this request."
 msgstr "Не удалось обновить эту заявку."
 
@@ -107,11 +111,11 @@ msgstr "Не удалось обновить эту заявку."
 msgid "Courier"
 msgstr "Курьер"
 
-#: src/i18n.js:118
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. Все права защищены."
 
-#: src/i18n.js:85
+#: src/i18n.js:86
 msgid "Created"
 msgstr "Создано"
 
@@ -143,7 +147,7 @@ msgstr "Введите страну"
 msgid "Enter or choose a city"
 msgstr "Введите или выберите город"
 
-#: src/i18n.js:74
+#: src/i18n.js:75
 msgid "Expired"
 msgstr "Срок действия истек"
 
@@ -159,11 +163,11 @@ msgstr "Форма отправлена!"
 msgid "From date"
 msgstr "В период с даты"
 
-#: src/i18n.js:114
+#: src/i18n.js:115
 msgid "Help"
 msgstr "Помощь"
 
-#: src/i18n.js:76
+#: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "Возьму багаж"
 
@@ -171,19 +175,19 @@ msgstr "Возьму багаж"
 msgid "Loading..."
 msgstr "Загрузка..."
 
-#: src/i18n.js:75
+#: src/i18n.js:76
 msgid "Looking for courier"
 msgstr "Ищу курьера"
 
-#: src/i18n.js:92
+#: src/i18n.js:93
 msgid "Matches"
 msgstr "Совпадения"
 
-#: src/i18n.js:104
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "Сообщение для"
 
-#: src/i18n.js:102
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "Сообщения"
 
@@ -195,19 +199,19 @@ msgstr "дд.мм.гггг"
 msgid "MM/dd/yyyy"
 msgstr "dd.MM.yyyy"
 
-#: src/i18n.js:69
+#: src/i18n.js:70
 msgid "My Requests"
 msgstr "Мои запросы"
 
-#: src/i18n.js:91
+#: src/i18n.js:92
 msgid "New"
 msgstr "Новый"
 
-#: src/i18n.js:93
+#: src/i18n.js:94
 msgid "New matches"
 msgstr "Новые совпадения"
 
-#: src/i18n.js:89
+#: src/i18n.js:90
 msgid "Next"
 msgstr "Далее"
 
@@ -215,7 +219,7 @@ msgstr "Далее"
 msgid "No end date"
 msgstr "Без даты окончания"
 
-#: src/i18n.js:94
+#: src/i18n.js:95
 msgid "No matches yet."
 msgstr "Совпадений пока нет."
 
@@ -223,19 +227,19 @@ msgstr "Совпадений пока нет."
 msgid "no matching cities found, try to write in english"
 msgstr "Подходящие города не найдены, попробуйте написать по-английски"
 
-#: src/i18n.js:111
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "Сообщений пока нет."
 
-#: src/i18n.js:77
+#: src/i18n.js:78
 msgid "No requests with this status."
 msgstr "Нет запросов с таким статусом."
 
-#: src/i18n.js:119
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "Прикрепить можно только фото и видео"
 
-#: src/i18n.js:90
+#: src/i18n.js:91
 msgid "Page"
 msgstr "Страница"
 
@@ -255,19 +259,19 @@ msgstr "Пожалуйста, выберите конечную дату"
 msgid "Please select departure and arrival cities from the list"
 msgstr "Выберите города отправления и прибытия из списка"
 
-#: src/i18n.js:88
+#: src/i18n.js:89
 msgid "Previous"
 msgstr "Предыдущий"
 
-#: src/i18n.js:97
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "Предложено"
 
-#: src/i18n.js:80
+#: src/i18n.js:81
 msgid "Reactivate request"
 msgstr "Повторно активировать заявку"
 
-#: src/i18n.js:100
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "Отклонено"
 
@@ -275,15 +279,15 @@ msgstr "Отклонено"
 msgid "Remove"
 msgstr "Удалить"
 
-#: src/i18n.js:87
+#: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Запросить нумерацию страниц"
 
-#: src/i18n.js:101
+#: src/i18n.js:102
 msgid "Role"
 msgstr "Роль"
 
-#: src/i18n.js:106
+#: src/i18n.js:107
 msgid "Send"
 msgstr "Отправить"
 
@@ -291,15 +295,15 @@ msgstr "Отправить"
 msgid "Sender"
 msgstr "Отправитель"
 
-#: src/i18n.js:107
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "Отправка..."
 
-#: src/i18n.js:117
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Отправлено. Поддержка ответит в Telegram-боте."
 
-#: src/i18n.js:86
+#: src/i18n.js:87
 msgid "Status"
 msgstr "Статус"
 
@@ -319,42 +323,42 @@ msgstr "До даты"
 msgid "To date (optional)"
 msgstr "Дата окончания (необязательно)"
 
-#: src/i18n.js:120
+#: src/i18n.js:121
 msgid "Too many messages. Try again later"
 msgstr "Слишком много сообщений. Попробуйте позже"
 
-#: src/i18n.js:110
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "Непрочитанные сообщения"
 
-#: src/i18n.js:116
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "До 5 файлов, всего не больше 50 МБ"
 
-#: src/i18n.js:81
+#: src/i18n.js:82
 msgid "Updating..."
 msgstr "Обновление..."
 
-#: src/i18n.js:67
+#: src/i18n.js:68
 msgid "User Not Found"
 msgstr "Пользователь не найден"
 
-#: src/i18n.js:103
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "Написать сообщение"
 
-#: src/i18n.js:105
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "Напишите сообщение..."
 
-#: src/i18n.js:108
+#: src/i18n.js:109
 msgid "You"
 msgstr "Вы"
 
-#: src/i18n.js:68
+#: src/i18n.js:69
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "Вы не зарегистрированы в системе. Сначала зарегистрируйтесь через Telegram-бота."
 
-#: src/i18n.js:96
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "Ваш запрос"

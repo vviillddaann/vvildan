@@ -11,15 +11,15 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:99
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "Αποδεκτό"
 
-#: src/i18n.js:71
+#: src/i18n.js:72
 msgid "Active"
 msgstr "Ενεργός"
 
-#: src/i18n.js:70
+#: src/i18n.js:71
 msgid "All statuses"
 msgstr "Όλες οι καταστάσεις"
 
@@ -35,11 +35,11 @@ msgstr "Πόλη άφιξης"
 msgid "Arrival country"
 msgstr "Χώρα άφιξης"
 
-#: src/i18n.js:115
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "Επισύναψη φωτογραφιών ή βίντεο"
 
-#: src/i18n.js:109
+#: src/i18n.js:110
 msgid "Back"
 msgstr "Πίσω"
 
@@ -47,11 +47,11 @@ msgstr "Πίσω"
 msgid "Baggage comments"
 msgstr "Σχόλια για τις αποσκευές"
 
-#: src/i18n.js:79
+#: src/i18n.js:80
 msgid "Cancel request"
 msgstr "Ακύρωση αιτήματος"
 
-#: src/i18n.js:72
+#: src/i18n.js:73
 msgid "Cancelled"
 msgstr "Ακυρώθηκε"
 
@@ -63,39 +63,43 @@ msgstr "Επιλέξτε πρώτα μια πόλη"
 msgid "Choose a country first"
 msgstr "Επιλέξτε μια χώρα πρώτα"
 
-#: src/i18n.js:83
+#: src/i18n.js:84
 msgid "Close"
 msgstr "Κλείσιμο"
 
-#: src/i18n.js:84
+#: src/i18n.js:85
 msgid "Comment"
 msgstr "Σχόλιο"
 
-#: src/i18n.js:73
+#: src/i18n.js:74
 msgid "Completed"
 msgstr "Ολοκληρώθηκε"
 
-#: src/i18n.js:98
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "Έγινε επικοινωνία"
 
-#: src/i18n.js:95
+#: src/i18n.js:96
 msgid "Could not load your matches."
 msgstr "Δεν ήταν δυνατή η φόρτωση των αντιστοιχιών σας."
 
-#: src/i18n.js:112
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "Δεν ήταν δυνατή η φόρτωση των μηνυμάτων σας."
 
-#: src/i18n.js:78
+#: src/i18n.js:79
 msgid "Could not load your requests."
 msgstr "Δεν ήταν δυνατή η φόρτωση των αιτημάτων σας."
 
-#: src/i18n.js:113
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "Δεν ήταν δυνατή η αποστολή του μηνύματός σας."
 
-#: src/i18n.js:82
+#: src/i18n.js:67
+msgid "Could not submit your request."
+msgstr "Δεν ήταν δυνατή η υποβολή του αιτήματός σας."
+
+#: src/i18n.js:83
 msgid "Could not update this request."
 msgstr "Δεν ήταν δυνατή η ενημέρωση αυτού του αιτήματος."
 
@@ -107,11 +111,11 @@ msgstr "Δεν ήταν δυνατή η ενημέρωση αυτού του α�
 msgid "Courier"
 msgstr "Μεταφορέας"
 
-#: src/i18n.js:118
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. Με επιφύλαξη παντός δικαιώματος."
 
-#: src/i18n.js:85
+#: src/i18n.js:86
 msgid "Created"
 msgstr "Δημιουργήθηκε"
 
@@ -143,7 +147,7 @@ msgstr "Εισαγάγετε μια χώρα"
 msgid "Enter or choose a city"
 msgstr "Εισαγάγετε ή επιλέξτε μια πόλη"
 
-#: src/i18n.js:74
+#: src/i18n.js:75
 msgid "Expired"
 msgstr "Λήξη"
 
@@ -159,11 +163,11 @@ msgstr "Η φόρμα υποβλήθηκε!"
 msgid "From date"
 msgstr "Από ημερομηνία"
 
-#: src/i18n.js:114
+#: src/i18n.js:115
 msgid "Help"
 msgstr "Βοήθεια"
 
-#: src/i18n.js:76
+#: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "Θα πάρω αποσκευές"
 
@@ -171,19 +175,19 @@ msgstr "Θα πάρω αποσκευές"
 msgid "Loading..."
 msgstr "Φόρτωση..."
 
-#: src/i18n.js:75
+#: src/i18n.js:76
 msgid "Looking for courier"
 msgstr "Αναζήτηση μεταφορέα"
 
-#: src/i18n.js:92
+#: src/i18n.js:93
 msgid "Matches"
 msgstr "Αντιστοιχίες"
 
-#: src/i18n.js:104
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "Μήνυμα προς"
 
-#: src/i18n.js:102
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "Μηνύματα"
 
@@ -195,19 +199,19 @@ msgstr "dd/mm/yyyy"
 msgid "MM/dd/yyyy"
 msgstr "dd/MM/yyyy"
 
-#: src/i18n.js:69
+#: src/i18n.js:70
 msgid "My Requests"
 msgstr "Τα αιτήματά μου"
 
-#: src/i18n.js:91
+#: src/i18n.js:92
 msgid "New"
 msgstr "Νέο"
 
-#: src/i18n.js:93
+#: src/i18n.js:94
 msgid "New matches"
 msgstr "Νέες αντιστοιχίες"
 
-#: src/i18n.js:89
+#: src/i18n.js:90
 msgid "Next"
 msgstr "Επόμενο"
 
@@ -215,7 +219,7 @@ msgstr "Επόμενο"
 msgid "No end date"
 msgstr "Χωρίς ημερομηνία λήξης"
 
-#: src/i18n.js:94
+#: src/i18n.js:95
 msgid "No matches yet."
 msgstr "Δεν υπάρχουν ακόμη αντιστοιχίες."
 
@@ -223,19 +227,19 @@ msgstr "Δεν υπάρχουν ακόμη αντιστοιχίες."
 msgid "no matching cities found, try to write in english"
 msgstr "Δεν βρέθηκαν πόλεις που να ταιριάζουν, δοκιμάστε να γράψετε στα αγγλικά"
 
-#: src/i18n.js:111
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "Δεν υπάρχουν ακόμη μηνύματα."
 
-#: src/i18n.js:77
+#: src/i18n.js:78
 msgid "No requests with this status."
 msgstr "Δεν υπάρχουν αιτήματα με αυτήν την κατάσταση."
 
-#: src/i18n.js:119
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "Μπορούν να επισυναφθούν μόνο φωτογραφίες και βίντεο"
 
-#: src/i18n.js:90
+#: src/i18n.js:91
 msgid "Page"
 msgstr "Σελίδα"
 
@@ -255,19 +259,19 @@ msgstr "Επιλέξτε μια ημερομηνία λήξης"
 msgid "Please select departure and arrival cities from the list"
 msgstr "Επιλέξτε πόλεις αναχώρησης και άφιξης από τη λίστα"
 
-#: src/i18n.js:88
+#: src/i18n.js:89
 msgid "Previous"
 msgstr "Προηγούμενο"
 
-#: src/i18n.js:97
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "Προτεινόμενο"
 
-#: src/i18n.js:80
+#: src/i18n.js:81
 msgid "Reactivate request"
 msgstr "Επανενεργοποίηση αιτήματος"
 
-#: src/i18n.js:100
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "Απορρίφθηκε"
 
@@ -275,15 +279,15 @@ msgstr "Απορρίφθηκε"
 msgid "Remove"
 msgstr "Αφαίρεση"
 
-#: src/i18n.js:87
+#: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Ζητήστε σελιδοποίηση"
 
-#: src/i18n.js:101
+#: src/i18n.js:102
 msgid "Role"
 msgstr "Ρόλος"
 
-#: src/i18n.js:106
+#: src/i18n.js:107
 msgid "Send"
 msgstr "Αποστολή"
 
@@ -291,15 +295,15 @@ msgstr "Αποστολή"
 msgid "Sender"
 msgstr "Αποστολέας"
 
-#: src/i18n.js:107
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "Αποστολή..."
 
-#: src/i18n.js:117
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Στάλθηκε. Η υποστήριξη θα απαντήσει στο bot του Telegram."
 
-#: src/i18n.js:86
+#: src/i18n.js:87
 msgid "Status"
 msgstr "Κατάσταση"
 
@@ -319,42 +323,42 @@ msgstr "Μέχρι σήμερα"
 msgid "To date (optional)"
 msgstr "Έως ημερομηνία (προαιρετικό)"
 
-#: src/i18n.js:120
+#: src/i18n.js:121
 msgid "Too many messages. Try again later"
 msgstr "Πάρα πολλά μηνύματα. Δοκιμάστε ξανά αργότερα"
 
-#: src/i18n.js:110
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "Μη αναγνωσμένα μηνύματα"
 
-#: src/i18n.js:116
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Έως 5 αρχεία, 50 MB συνολικά"
 
-#: src/i18n.js:81
+#: src/i18n.js:82
 msgid "Updating..."
 msgstr "Ενημέρωση..."
 
-#: src/i18n.js:67
+#: src/i18n.js:68
 msgid "User Not Found"
 msgstr "Ο χρήστης δεν βρέθηκε"
 
-#: src/i18n.js:103
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "Γράψτε μήνυμα"
 
-#: src/i18n.js:105
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "Γράψτε το μήνυμά σας..."
 
-#: src/i18n.js:108
+#: src/i18n.js:109
 msgid "You"
 msgstr "Εσείς"
 
-#: src/i18n.js:68
+#: src/i18n.js:69
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "Δεν είστε εγγεγραμμένος στο σύστημα. Εγγραφείτε πρώτα μέσω του ρομπότ του Telegram."
 
-#: src/i18n.js:96
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "Το αίτημά σας"

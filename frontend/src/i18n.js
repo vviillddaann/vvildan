@@ -64,6 +64,7 @@ export const getMessages = (_) => ({
   invalidDateRange: _(msg`The start date cannot be after the end date`),
   selectDate: _(msg`Please select a date`),
   submitted: _(msg`Form submitted!`),
+  failedToSubmitRequest: _(msg`Could not submit your request.`),
   userNotFound: _(msg`User Not Found`),
   registrationRequired: _(msg`You are not registered in the system. Please register through the Telegram bot first.`),
   myRequests: _(msg`My Requests`),

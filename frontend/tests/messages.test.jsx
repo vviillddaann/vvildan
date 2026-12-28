@@ -8,6 +8,18 @@ const dialogs = [{ id: 3, other_user: amina, latest_message: message(), unread_c
 const thread = (...messages) => ({ id: 3, other_user: amina, messages: [message(), ...messages] })
 const reply = message({ id: 2, body: 'Yes, I can', is_mine: true })
 const replyField = () => screen.getByPlaceholderText('Write your message...')
+const match = {
+  id: 4,
+  status: 'proposed',
+  created_at: '2030-03-01T10:00:00Z',
+  is_new: false,
+  is_candidate: true,
+  own_request: request(),
+  matching_request: request({ id: 9, role: 'courier' }),
+  matching_user: amina,
+}
+// A validation error, as the API sends it.
+const invalid = failure(422, [{ loc: ['body', 'body'], msg: 'String should have at least 1 character' }])
 
 async function openMessages() {
   const user = renderApp()
@@ -76,18 +88,36 @@ describe('messages', () => {
     expect(replyField()).toHaveValue('Yes, I can')
   })
 
+  it('shows a readable message when the API refuses a reply', async () => {
+    fakeBackend({
+      'GET /api/messages': dialogs,
+      'GET /api/messages/3': thread(),
+      'POST /api/messages/3': invalid,
+    })
+    const user = await openThread()
+
+    await user.type(replyField(), 'Yes, I can')
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+
+    await waitFor(() => expect(window.alert).toHaveBeenCalledWith('Could not send your message.'))
+  })
+
+  it('shows a readable message when the API refuses a message to a match', async () => {
+    fakeBackend({ 'GET /api/matches': [match], 'POST /api/messages/from-match': invalid })
+    const user = renderApp()
+
+    await user.click(await screen.findByRole('button', { name: 'Matches' }))
+    await user.click(await screen.findByRole('button', { name: 'Write message' }))
+    const composer = screen.getByRole('dialog', { name: 'Message to Amina' })
+    await user.type(within(composer).getByRole('textbox'), 'Yes, I can')
+    await user.click(within(composer).getByRole('button', { name: 'Send' }))
+
+    await waitFor(() => expect(window.alert).toHaveBeenCalledWith('Could not send your message.'))
+  })
+
   it('starts a conversation from a match', async () => {
     const calls = fakeBackend({
-      'GET /api/matches': [{
-        id: 4,
-        status: 'proposed',
-        created_at: '2030-03-01T10:00:00Z',
-        is_new: false,
-        is_candidate: true,
-        own_request: request(),
-        matching_request: request({ id: 9, role: 'courier' }),
-        matching_user: amina,
-      }],
+      'GET /api/matches': [match],
       'POST /api/messages/from-match': thread(reply),
       'GET /api/messages/3': thread(reply),
     })

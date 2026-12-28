@@ -126,4 +126,24 @@ describe('new request', () => {
     expect(screen.getByLabelText('From date')).toHaveValue(typed(inTenDays))
     expect(screen.getByText('Kazan, Russia')).toBeInTheDocument()
   })
+
+  // Validation errors have a list as `detail`, and some errors an object.
+  it.each([
+    ['a list', [{ loc: ['body', 'dateFrom'], msg: 'Field required', type: 'missing' }]],
+    ['an object', { missing_city_ids: [kazan.id] }],
+    ['missing', undefined],
+  ])('shows a readable message when the reason of a refusal is %s', async (_, detail) => {
+    fakeBackend({
+      'GET /api/search': search,
+      'POST /api/requests': failure(422, detail),
+    })
+    const user = renderApp()
+
+    await enterDate(user, 'From date', inTenDays)
+    await chooseCity(user, 'Departure city', kazan)
+    await chooseCity(user, 'Arrival city', dubai)
+    await submit(user)
+
+    await waitFor(() => expect(window.alert).toHaveBeenCalledWith('Could not submit your request.'))
+  })
 })

@@ -11,15 +11,15 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:99
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "承認済み"
 
-#: src/i18n.js:71
+#: src/i18n.js:72
 msgid "Active"
 msgstr "アクティブ"
 
-#: src/i18n.js:70
+#: src/i18n.js:71
 msgid "All statuses"
 msgstr "すべてのステータス"
 
@@ -35,11 +35,11 @@ msgstr "到着都市"
 msgid "Arrival country"
 msgstr "到着国"
 
-#: src/i18n.js:115
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "写真または動画を添付"
 
-#: src/i18n.js:109
+#: src/i18n.js:110
 msgid "Back"
 msgstr "戻る"
 
@@ -47,11 +47,11 @@ msgstr "戻る"
 msgid "Baggage comments"
 msgstr "手荷物に関するコメント"
 
-#: src/i18n.js:79
+#: src/i18n.js:80
 msgid "Cancel request"
 msgstr "リクエストをキャンセル"
 
-#: src/i18n.js:72
+#: src/i18n.js:73
 msgid "Cancelled"
 msgstr "キャンセルされました"
 
@@ -63,39 +63,43 @@ msgstr "最初に都市を選択してください"
 msgid "Choose a country first"
 msgstr "最初に国を選択してください"
 
-#: src/i18n.js:83
+#: src/i18n.js:84
 msgid "Close"
 msgstr "閉じる"
 
-#: src/i18n.js:84
+#: src/i18n.js:85
 msgid "Comment"
 msgstr "コメント"
 
-#: src/i18n.js:73
+#: src/i18n.js:74
 msgid "Completed"
 msgstr "完了"
 
-#: src/i18n.js:98
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "連絡済み"
 
-#: src/i18n.js:95
+#: src/i18n.js:96
 msgid "Could not load your matches."
 msgstr "マッチングを読み込めませんでした。"
 
-#: src/i18n.js:112
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "メッセージを読み込めませんでした。"
 
-#: src/i18n.js:78
+#: src/i18n.js:79
 msgid "Could not load your requests."
 msgstr "リクエストを読み込めませんでした。"
 
-#: src/i18n.js:113
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "メッセージを送信できませんでした。"
 
-#: src/i18n.js:82
+#: src/i18n.js:67
+msgid "Could not submit your request."
+msgstr "リクエストを送信できませんでした。"
+
+#: src/i18n.js:83
 msgid "Could not update this request."
 msgstr "このリクエストを更新できませんでした。"
 
@@ -107,11 +111,11 @@ msgstr "このリクエストを更新できませんでした。"
 msgid "Courier"
 msgstr "宅配便"
 
-#: src/i18n.js:118
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. 無断転載を禁じます。"
 
-#: src/i18n.js:85
+#: src/i18n.js:86
 msgid "Created"
 msgstr "作成されました"
 
@@ -143,7 +147,7 @@ msgstr "国を入力してください"
 msgid "Enter or choose a city"
 msgstr "都市を入力または選択します"
 
-#: src/i18n.js:74
+#: src/i18n.js:75
 msgid "Expired"
 msgstr "期限切れ"
 
@@ -159,11 +163,11 @@ msgstr "フォームが送信されました!"
 msgid "From date"
 msgstr "日付から"
 
-#: src/i18n.js:114
+#: src/i18n.js:115
 msgid "Help"
 msgstr "ヘルプ"
 
-#: src/i18n.js:76
+#: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "荷物を運びます"
 
@@ -171,19 +175,19 @@ msgstr "荷物を運びます"
 msgid "Loading..."
 msgstr "読み込み中..."
 
-#: src/i18n.js:75
+#: src/i18n.js:76
 msgid "Looking for courier"
 msgstr "配達員を探しています"
 
-#: src/i18n.js:92
+#: src/i18n.js:93
 msgid "Matches"
 msgstr "マッチング"
 
-#: src/i18n.js:104
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "メッセージの宛先"
 
-#: src/i18n.js:102
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "メッセージ"
 
@@ -195,19 +199,19 @@ msgstr "dd/mm/yyyy"
 msgid "MM/dd/yyyy"
 msgstr "dd/MM/yyyy"
 
-#: src/i18n.js:69
+#: src/i18n.js:70
 msgid "My Requests"
 msgstr "私のリクエスト"
 
-#: src/i18n.js:91
+#: src/i18n.js:92
 msgid "New"
 msgstr "新しい"
 
-#: src/i18n.js:93
+#: src/i18n.js:94
 msgid "New matches"
 msgstr "新しいマッチング"
 
-#: src/i18n.js:89
+#: src/i18n.js:90
 msgid "Next"
 msgstr "次へ"
 
@@ -215,7 +219,7 @@ msgstr "次へ"
 msgid "No end date"
 msgstr "終了日なし"
 
-#: src/i18n.js:94
+#: src/i18n.js:95
 msgid "No matches yet."
 msgstr "まだマッチングはありません。"
 
@@ -223,19 +227,19 @@ msgstr "まだマッチングはありません。"
 msgid "no matching cities found, try to write in english"
 msgstr "一致する都市が見つかりません。英語で入力してみてください"
 
-#: src/i18n.js:111
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "メッセージはまだありません。"
 
-#: src/i18n.js:77
+#: src/i18n.js:78
 msgid "No requests with this status."
 msgstr "このステータスのリクエストはありません。"
 
-#: src/i18n.js:119
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "添付できるのは写真と動画のみです"
 
-#: src/i18n.js:90
+#: src/i18n.js:91
 msgid "Page"
 msgstr "ページ"
 
@@ -255,19 +259,19 @@ msgstr "終了日を選択してください"
 msgid "Please select departure and arrival cities from the list"
 msgstr "リストから出発都市と到着都市を選択してください"
 
-#: src/i18n.js:88
+#: src/i18n.js:89
 msgid "Previous"
 msgstr "前へ"
 
-#: src/i18n.js:97
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "提案済み"
 
-#: src/i18n.js:80
+#: src/i18n.js:81
 msgid "Reactivate request"
 msgstr "リクエストを再有効化"
 
-#: src/i18n.js:100
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "拒否済み"
 
@@ -275,15 +279,15 @@ msgstr "拒否済み"
 msgid "Remove"
 msgstr "削除"
 
-#: src/i18n.js:87
+#: src/i18n.js:88
 msgid "Request pagination"
 msgstr "ページネーションのリクエスト"
 
-#: src/i18n.js:101
+#: src/i18n.js:102
 msgid "Role"
 msgstr "役割"
 
-#: src/i18n.js:106
+#: src/i18n.js:107
 msgid "Send"
 msgstr "送信"
 
@@ -291,15 +295,15 @@ msgstr "送信"
 msgid "Sender"
 msgstr "送信者"
 
-#: src/i18n.js:107
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "送信中..."
 
-#: src/i18n.js:117
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "送信しました。サポートがTelegramボットで返信します。"
 
-#: src/i18n.js:86
+#: src/i18n.js:87
 msgid "Status"
 msgstr "ステータス"
 
@@ -319,42 +323,42 @@ msgstr "現在まで"
 msgid "To date (optional)"
 msgstr "終了日（任意）"
 
-#: src/i18n.js:120
+#: src/i18n.js:121
 msgid "Too many messages. Try again later"
 msgstr "メッセージが多すぎます。しばらくしてからもう一度お試しください"
 
-#: src/i18n.js:110
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "未読メッセージ"
 
-#: src/i18n.js:116
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "ファイルは5件まで、合計50 MBまで"
 
-#: src/i18n.js:81
+#: src/i18n.js:82
 msgid "Updating..."
 msgstr "更新中..."
 
-#: src/i18n.js:67
+#: src/i18n.js:68
 msgid "User Not Found"
 msgstr "ユーザーが見つかりません"
 
-#: src/i18n.js:103
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "メッセージを書く"
 
-#: src/i18n.js:105
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "メッセージを入力..."
 
-#: src/i18n.js:108
+#: src/i18n.js:109
 msgid "You"
 msgstr "あなた"
 
-#: src/i18n.js:68
+#: src/i18n.js:69
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "あなたはシステムに登録されていません。まずは Telegram ボットを通じて登録してください。"
 
-#: src/i18n.js:96
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "あなたのリクエスト"

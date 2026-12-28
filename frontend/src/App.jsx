@@ -29,6 +29,12 @@ const formatLocalizedDate = (value, language) => {
   }).format(date)
 }
 
+// The API's `detail` is a list for validation errors and an object for some others.
+const errorText = (error, fallback) => {
+  const detail = error.response?.data?.detail
+  return typeof detail === 'string' && detail ? detail : fallback
+}
+
 function CitySearch({ id, label, placeholder, selected, maxSelections, onSelect, onRemove, t }) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState([])
@@ -708,7 +714,7 @@ function App() {
       ])
     } catch (error) {
       console.error('Failed to update request:', error)
-      alert(error.response?.data?.detail || t.failedToUpdateRequest)
+      alert(errorText(error, t.failedToUpdateRequest))
     } finally {
       setRequestStatusUpdating(false)
     }
@@ -783,7 +789,7 @@ function App() {
       alert(t.submitted)
     } catch (error) {
       console.error('Failed to submit request:', error)
-      alert(error.response?.data?.detail || 'Failed to submit request')
+      alert(errorText(error, t.failedToSubmitRequest))
     }
   }
 
@@ -801,7 +807,7 @@ function App() {
       await loadDialogs(true)
     } catch (error) {
       console.error('Failed to send message:', error)
-      alert(error.response?.data?.detail || t.failedToSendMessage)
+      alert(errorText(error, t.failedToSendMessage))
     } finally {
       setMessageSending(false)
     }
@@ -816,7 +822,7 @@ function App() {
       return true
     } catch (error) {
       console.error('Failed to send message:', error)
-      alert(error.response?.data?.detail || t.failedToSendMessage)
+      alert(errorText(error, t.failedToSendMessage))
       return false
     } finally {
       setMessageSending(false)
