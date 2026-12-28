@@ -61,23 +61,150 @@ age --decrypt -i ~/vvildan-backup.key -o backups/drive.dump 2026-12-24.dump.age
 
 ## Database restore
 
-Start PostgreSQL, then run the restore helper. It asks for confirmation before
-replacing existing database objects:
+Start PostgreSQL, then give the restore helper a custom-format dump, such as a daily
+backup. It asks for confirmation before replacing existing database objects:
 
 ```sh
 docker compose up -d db
-./scripts/restore_backup.sh
+./scripts/restore_backup.sh backups/daily/2026-12-24.dump
 ```
 
-You can also provide a different custom-format dump:
+## Scripts
+
+Run these from the repository root. `scripts/security_accepted.txt` is not a script: it lists the
+findings that the weekly security check leaves out.
+
+Compose does not publish the database to your computer, so the scripts that use it run in the `api`
+image. Start the API, which also applies the migrations, then define this shortcut in your shell:
 
 ```sh
-./scripts/restore_backup.sh backups/another.dump
+docker compose up -d --build api
 ```
 
-A daily backup is restored the same way, for example
-`./scripts/restore_backup.sh backups/daily/2026-12-24.dump`.
+```sh
+run_script() {
+  docker compose run --rm --user "$(id -u):$(id -g)" \
+    -v ./data:/app/data -v ./frontend/src:/app/frontend/src:ro \
+    api python "$@"
+}
+```
 
+The first mount keeps downloaded data in `data/` on your computer. The second gives the scripts the
+app's list of languages. The image holds the scripts as of the last build.
+
+### Location data
+
+A new database gets its countries and cities from `backups/cities.dump`: [restore](#database-restore)
+it before the API starts for the first time. The scripts below add translated names (Wikidata) and
+populations ([GeoNames](https://www.geonames.org/), CC BY 4.0, and Wikidata). Downloads are cached
+in `data/geonames/` (ignored by git) and `data/wikidata/` (committed). `--dry-run` rolls back the
+database changes, but still writes the downloads and caches.
+
+**`populate_wikidata_country_names.py`** and **`populate_wikidata_city_names.py`** add names where
+one is still missing, and never replace a name. Options: `--dry-run`, `--refresh` (download again
+instead of using the cache).
+
+```sh
+run_script scripts/populate_wikidata_country_names.py
+run_script scripts/populate_wikidata_city_names.py
+```
+
+**`populate_city_populations.py`** sets city populations from the GeoNames files in
+`data/geonames/`. It does not download them: `populate_wikidata_city_names.py --refresh` downloads
+those of the cities it looks up. Options: `--country TR`, `--dry-run`.
+
+```sh
+run_script scripts/populate_city_populations.py
+```
+
+**`populate_wikidata_city_populations.py`** replaces populations with the Wikidata ones where
+Wikidata has them. Options: `--dry-run`, `--refresh`.
+
+```sh
+run_script scripts/populate_wikidata_city_populations.py
+```
+
+### Airport scripts, which no longer run
+
+The app no longer has airport tables, so these fail on import until they are updated or removed.
+
+**`import_airports.py`** imports airports from [OurAirports](https://ourairports.com/data/) with
+their countries and cities. Only `--download-only` still works: it saves the airports to
+`data/international_and_large_airports.csv` (`--output <path>` changes where).
+
+```sh
+run_script scripts/import_airports.py --download-only
+```
+
+**`populate_location_names.py`** adds GeoNames names of countries, cities and airports.
+
+```sh
+run_script scripts/populate_location_names.py
+```
+
+**`populate_wikidata_airport_names.py`** adds missing airport names from Wikidata.
+
+```sh
+run_script scripts/populate_wikidata_airport_names.py
+```
+
+**`import_location_names.py`** imports your own names from a CSV file with the columns
+`entity_type`, `entity_key`, `language_code` and `name`.
+
+```sh
+run_script scripts/import_location_names.py data/names.csv
+```
+
+**`report_airport_localization.py`** lists the airports with no name in a language.
+
+```sh
+run_script scripts/report_airport_localization.py --language ru
+```
+
+### Administration
+
+**`create_superuser.py`** gives an existing user access to the admin panel. See [Admin](#admin).
+
+```sh
+docker compose exec api python scripts/create_superuser.py
+```
+
+**`restore_backup.sh`** restores a dump into the running `db` service, after asking for
+confirmation. See [Database restore](#database-restore).
+
+```sh
+./scripts/restore_backup.sh backups/daily/2026-12-24.dump
+```
+
+**`google_drive_auth.py`** gets the `GOOGLE_REFRESH_TOKEN` for backup copies. Run it on your own
+computer. See [Copies on Google Drive](#copies-on-google-drive).
+
+```sh
+uv run python scripts/google_drive_auth.py
+```
+
+**`ui_stack.sh`** starts a separate local stack with test data and without the bot, for checking the
+web app in a browser. `up` builds it from your checkout and prints its address, `down` removes it
+with its database and images. To sign in there, run
+`localStorage.setItem('access_token', (await (await fetch('/api/auth/dev-login', {method: 'POST'})).json()).access_token)`
+in the browser console and reload.
+
+```sh
+sh scripts/ui_stack.sh up
+```
+
+```sh
+sh scripts/ui_stack.sh down
+```
+
+**`configure_labhealth_homepage.py`** is a one-time setup on the web server. It adds the locations
+from [`deploy/nginx/labhealth-locations.conf`](deploy/nginx/labhealth-locations.conf) to the host
+Nginx site `labhealth.pro`, keeps a copy of the old file, and reloads Nginx. It stops if the site
+already has a `location /`.
+
+```sh
+sudo python3 scripts/configure_labhealth_homepage.py
+```
 
 ## Monitoring
 

@@ -7,7 +7,11 @@ from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
 from sqlalchemy import and_, or_, select, update
 from sqlalchemy.orm import selectinload
 
-from bot.notifications import get_candidate_notification, normalize_language
+from bot.notifications import (
+    describe_request,
+    get_candidate_notification,
+    normalize_language,
+)
 from src.config import Settings, get_settings
 from src.database import (
     City,
@@ -279,9 +283,25 @@ async def mark_user_matches_seen(user_id: int) -> None:
         await session.commit()
 
 
-def _request_summary(request: TravelRequest) -> str:
+def _route(request: TravelRequest | RequestSchema) -> tuple[str, str]:
     departure = ", ".join(city.name for city in request.departure_cities)
     arrival = ", ".join(city.name for city in request.arrival_cities)
+    return departure, arrival
+
+
+def _describe_request(language_code: str | None, request: TravelRequest | RequestSchema) -> str:
+    departure, arrival = _route(request)
+    return describe_request(
+        language_code,
+        departure=departure,
+        arrival=arrival,
+        date_from=request.date_from,
+        date_to=request.date_to,
+    )
+
+
+def _request_summary(request: TravelRequest) -> str:
+    departure, arrival = _route(request)
     if request.date_from == request.date_to:
         dates = str(request.date_from or request.date_to)
     else:
@@ -325,9 +345,9 @@ async def notify_request_candidates(
         candidates = (await session.scalars(statement)).all()
         localized_requests = {}
         for language in {normalize_language(item.user.language_code) for item in candidates}:
-            localized_requests[language] = (
-                await _localized_requests(session, [request], language)
-            )[request.id]
+            localized_requests[language] = await _localized_requests(
+                session, [request, *candidates], language
+            )
 
     requests_by_user = {}
     for candidate in candidates:
@@ -339,15 +359,19 @@ async def notify_request_candidates(
     bot = Bot(token=settings.BOT_TOKEN.get_secret_value())
     try:
         for tg_id, matching_requests in requests_by_user.items():
-            request_numbers = ", ".join(f"#{item.id}" for item in matching_requests)
             recipient = matching_requests[0].user
-            localized_request = localized_requests[normalize_language(recipient.language_code)]
+            localized = localized_requests[normalize_language(recipient.language_code)]
+            localized_request = localized[request.id]
+            departure, arrival = _route(localized_request)
             notification, button_text = get_candidate_notification(
                 recipient.language_code,
-                request_numbers=request_numbers,
+                own_requests=[
+                    _describe_request(recipient.language_code, localized[item.id])
+                    for item in matching_requests
+                ],
                 candidate_name=request.user.name,
-                departure=", ".join(city.name for city in localized_request.departure_cities),
-                arrival=", ".join(city.name for city in localized_request.arrival_cities),
+                departure=departure,
+                arrival=arrival,
                 date_from=localized_request.date_from,
                 date_to=localized_request.date_to,
                 comment=localized_request.comment,
@@ -415,7 +439,8 @@ async def notify_match_users(match_id: int, settings: Settings | None = None) ->
                 await bot.send_message(
                     chat_id=user.tg_id,
                     text=(
-                        f"A new match was found for your request #{own_request.id}!\n\n"
+                        "A new match was found for your request:\n"
+                        f"{_describe_request('en', own_request)}\n\n"
                         f"Matched with: {matching_request.user.name}\n"
                         f"{_request_summary(matching_request)}\n\n"
                         "Click Open matches to view it in the web app."
