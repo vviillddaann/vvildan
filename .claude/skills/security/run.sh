@@ -85,7 +85,7 @@ main() {
             "Bash(uv lock *)" "Bash(uv sync *)" "Bash(uv export *)" \
             "Bash(uv run --env-file .env.test pytest *)" "Bash(uv run pre-commit run *)" \
             "Bash(npm ci *)" "Bash(npm install *)" "Bash(npm update *)" "Bash(npm audit *)" \
-            "Bash(npm ls *)" "Bash(npm view *)" "Bash(npm run lint)" "Bash(npm run build)"
+            "Bash(npm ls *)" "Bash(npm view *)" "Bash(npm run lint)" "Bash(npm run build)" "Bash(npm test)"
     fi
 
     status=0
