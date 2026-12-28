@@ -25,6 +25,7 @@ from bot.utils import (
     get_customer_topic_by_topic_id,
     update_customer_topic_language,
 )
+from src.alerts.service import start_alerts
 from src.config import Settings, get_settings
 from src.database import User, async_session_maker, get_or_create
 
@@ -284,4 +285,9 @@ async def main() -> None:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, stream=sys.stdout)
-    asyncio.run(main())
+    start_alerts("bot")
+    try:
+        asyncio.run(main())
+    except Exception:
+        logging.exception("Bot stopped")
+        raise

@@ -73,6 +73,8 @@ cd frontend && npm ci && npm run lint && npm test && npm run build
   against the compose database.
 - `.flake8` lists the wemake violations each old file already had. Fix new ones in the code
   instead of adding them to the list.
+- `ERROR` logs of `api` and `bot` are sent to a Telegram chat (`src/alerts/`). An alert carries the
+  message as written, so keep it constant and pass values as arguments, never inside the text.
 - UI strings are declared in `frontend/src/i18n.js` and translated in
   `frontend/src/locales/<lang>/messages.po`.
 - Bot and notification texts are separate, in `bot/translations.py` and

@@ -50,6 +50,8 @@ class Settings(BaseSettings):
     TELEGRAM_LOGIN_CLIENT_SECRET: str | None = None
 
     DEV_CHAT_ID: int | None = None
+    # ERROR logs of `api` and `bot` are sent to this Telegram chat (src/alerts/).
+    ALERT_CHAT_ID: int | None = None
     TELEGRAM_AUTH_MAX_AGE_SECONDS: int = 300
     MAX_ACTIVE_REQUESTS_PER_USER: int = 5
 

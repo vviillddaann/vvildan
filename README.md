@@ -79,6 +79,44 @@ A daily backup is restored the same way, for example
 `./scripts/restore_backup.sh backups/daily/2026-12-24.dump`.
 
 
+## Monitoring
+
+### Error alerts
+
+`api` and `bot` send their `ERROR` logs to a Telegram chat. To turn this on:
+
+1. Create a private chat or group for alerts and add the bot to it. Send `/id` there to get the
+   chat ID.
+2. Set `ALERT_CHAT_ID` in `.env` and restart with `docker compose up -d`.
+3. Send a test alert:
+
+```sh
+docker compose exec api python -m src.alerts
+```
+
+An alert names the service, the line that logged the error, the message without its values and the
+exception types. It leaves out values and exception messages, which can hold users' data, so read
+the logs for the details. The same error is sent at most once in 30 minutes, and at most 10 alerts
+an hour are sent by each service; the next alert says how many were held back. An alert that did not
+reach Telegram is sent again after a minute, if its error comes back.
+
+A service that cannot start at all, or a server that is down, sends nothing. The uptime check covers
+`api`, Nginx and the server, but not the bot: nothing reports a bot that hangs, is killed or fails
+before its alerts are turned on.
+
+### Uptime check
+
+The check has to run outside the VPS, so it is set up in an external monitoring service, such as
+UptimeRobot or Better Stack:
+
+- Monitor `https://labhealth.pro/health` over HTTP every 5 minutes, expecting status 200. It answers
+  502 while `api` is down.
+- Have the service notify you where you will see it.
+- To test it, run `docker compose stop api` on the server, wait for the notification, then run
+  `docker compose start api`.
+
+A deploy takes the services down for a moment, so a check at that moment can report it.
+
 ## Migrations
 
 Create a migration:
