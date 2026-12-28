@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "An karɓa"
 
@@ -35,11 +35,11 @@ msgstr "Garin isowa"
 msgid "Arrival country"
 msgstr "Ƙasar isowa"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "Haɗa hotuna ko bidiyoyi"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "Baya"
 
@@ -75,7 +75,7 @@ msgstr "Sharhi"
 msgid "Completed"
 msgstr "An kammala"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "An tuntuɓa"
 
@@ -83,7 +83,7 @@ msgstr "An tuntuɓa"
 msgid "Could not load your matches."
 msgstr "Ba a iya loda daidaituwarku ba."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "Ba a iya loda saƙonninka ba."
 
@@ -91,7 +91,7 @@ msgstr "Ba a iya loda saƙonninka ba."
 msgid "Could not load your requests."
 msgstr "An kasa loda buƙatun ku."
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "Ba a iya aika saƙonka ba."
 
@@ -107,7 +107,7 @@ msgstr "Ƙasa ko birni"
 msgid "Courier"
 msgstr "Courier"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. Duk haƙƙoƙi an kiyaye su."
 
@@ -159,7 +159,7 @@ msgstr "An ƙaddamar da fom!"
 msgid "From date"
 msgstr "Daga kwanan wata"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "Taimako"
 
@@ -175,19 +175,15 @@ msgstr "Ana lodawa..."
 msgid "Looking for courier"
 msgstr "Ana neman mai kai kaya"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "Ya dace da"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "Daidaituwa"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "Saƙo zuwa ga"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "Saƙonni"
 
@@ -227,7 +223,7 @@ msgstr "Babu daidaituwa tukuna."
 msgid "no matching cities found, try to write in english"
 msgstr "Ba a sami birane masu dacewa ba, gwada rubutawa da Turanci"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "Babu saƙonni tukuna."
 
@@ -235,7 +231,7 @@ msgstr "Babu saƙonni tukuna."
 msgid "No requests with this status."
 msgstr "Babu buƙatun da wannan matsayi."
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "Hotuna da bidiyoyi kawai za a iya haɗawa"
 
@@ -263,7 +259,7 @@ msgstr "Da fatan za a zaɓi biranen tashi da isa daga jerin"
 msgid "Previous"
 msgstr "A baya"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "An gabatar"
 
@@ -271,7 +267,7 @@ msgstr "An gabatar"
 msgid "Reactivate request"
 msgstr "Sake kunna buƙata"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "An ƙi"
 
@@ -283,11 +279,11 @@ msgstr "Cire"
 msgid "Request pagination"
 msgstr "Neman shafi"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "Matsayi"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "Aika"
 
@@ -295,11 +291,11 @@ msgstr "Aika"
 msgid "Sender"
 msgstr "Mai aikawa"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "Ana aikawa..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "An aika. Tawagar tallafi za ta ba da amsa a bot ɗin Telegram."
 
@@ -323,11 +319,11 @@ msgstr "Har zuwa yau"
 msgid "To date (optional)"
 msgstr "Zuwa kwanan wata (na zaɓi)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "Saƙonnin da ba a karanta ba"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Har fayiloli 5, jimilla 50 MB"
 
@@ -339,15 +335,15 @@ msgstr "Ana sabuntawa..."
 msgid "User Not Found"
 msgstr "Ba'a Samu Mai Amfani ba"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "Rubuta saƙo"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "Rubuta saƙonka..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "Kai"
 
@@ -355,6 +351,6 @@ msgstr "Kai"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "Ba ku da rajista a cikin tsarin. Da fatan za a yi rajista ta hanyar Telegram bot tukuna."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "Buƙatarku"

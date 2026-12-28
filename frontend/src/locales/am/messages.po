@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "ተቀባይነት አግኝቷል"
 
@@ -35,11 +35,11 @@ msgstr "መድረሻ ከተማ"
 msgid "Arrival country"
 msgstr "መድረሻ ሀገር"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "ፎቶዎች ወይም ቪዲዮዎች አያይዝ"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "ተመለስ"
 
@@ -75,7 +75,7 @@ msgstr "አስተያየት"
 msgid "Completed"
 msgstr "ተጠናቀቀ"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "ተገናኝቷል"
 
@@ -83,7 +83,7 @@ msgstr "ተገናኝቷል"
 msgid "Could not load your matches."
 msgstr "ተዛማጆችዎን መጫን አልተቻለም።"
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "መልዕክቶችዎን መጫን አልተቻለም።"
 
@@ -91,7 +91,7 @@ msgstr "መልዕክቶችዎን መጫን አልተቻለም።"
 msgid "Could not load your requests."
 msgstr "ጥያቄዎችዎን መጫን አልተቻለም።"
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "መልዕክትዎን መላክ አልተቻለም።"
 
@@ -107,7 +107,7 @@ msgstr "አገር ወይም ከተማ"
 msgid "Courier"
 msgstr "መልእክተኛ"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. መብቱ በሕግ የተጠበቀ ነው።"
 
@@ -159,7 +159,7 @@ msgstr "ቅጽ ገብቷል!"
 msgid "From date"
 msgstr "ከቀን"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "እገዛ"
 
@@ -175,19 +175,15 @@ msgstr "በመጫን ላይ..."
 msgid "Looking for courier"
 msgstr "መልእክተኛ በመፈለግ ላይ"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "የተዛመደው"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "ተዛማጆች"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "መልዕክት ለ"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "መልዕክቶች"
 
@@ -227,7 +223,7 @@ msgstr "እስካሁን ምንም ተዛማጅ የለም።"
 msgid "no matching cities found, try to write in english"
 msgstr "ምንም ተዛማጅ ከተማ አልተገኘም፣ በእንግሊዝኛ ለመጻፍ ይሞክሩ"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "እስካሁን ምንም መልዕክት የለም።"
 
@@ -235,7 +231,7 @@ msgstr "እስካሁን ምንም መልዕክት የለም።"
 msgid "No requests with this status."
 msgstr "በዚህ ሁኔታ ምንም ጥያቄዎች የሉም።"
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "ፎቶዎችን እና ቪዲዮዎችን ብቻ ማያያዝ ይቻላል"
 
@@ -263,7 +259,7 @@ msgstr "እባክዎ የመነሻና የመድረሻ ከተሞችን ከዝር�
 msgid "Previous"
 msgstr "ቀዳሚ"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "የቀረበ"
 
@@ -271,7 +267,7 @@ msgstr "የቀረበ"
 msgid "Reactivate request"
 msgstr "ጥያቄውን እንደገና አግብር"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "ውድቅ ተደርጓል"
 
@@ -283,11 +279,11 @@ msgstr "አስወግድ"
 msgid "Request pagination"
 msgstr "የገጽ ገጽን ጠይቅ"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "ሚና"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "ላክ"
 
@@ -295,11 +291,11 @@ msgstr "ላክ"
 msgid "Sender"
 msgstr "ላኪ"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "በመላክ ላይ..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "ተልኳል። የድጋፍ ቡድኑ በTelegram ቦቱ ይመልሳል።"
 
@@ -323,11 +319,11 @@ msgstr "እስከ ዛሬ ድረስ"
 msgid "To date (optional)"
 msgstr "እስከ ቀን (አማራጭ)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "ያልተነበቡ መልዕክቶች"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "እስከ 5 ፋይሎች፣ በጠቅላላ 50 MB"
 
@@ -339,15 +335,15 @@ msgstr "በማዘመን ላይ..."
 msgid "User Not Found"
 msgstr "ተጠቃሚ አልተገኘም።"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "መልዕክት ጻፍ"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "መልዕክትዎን ይጻፉ..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "እርስዎ"
 
@@ -355,6 +351,6 @@ msgstr "እርስዎ"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "በስርዓቱ ውስጥ አልተመዘገቡም። እባክዎ በቅድሚያ በቴሌግራም ቦት ይመዝገቡ።"
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "ጥያቄዎ"

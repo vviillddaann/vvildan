@@ -94,7 +94,6 @@ export const getMessages = (_) => ({
   newMatches: _(msg`New matches`),
   noMatches: _(msg`No matches yet.`),
   failedToLoadMatches: _(msg`Could not load your matches.`),
-  matchedWith: _(msg`Matched with`),
   yourRequest: _(msg`Your request`),
   proposed: _(msg`Proposed`),
   contacted: _(msg`Contacted`),

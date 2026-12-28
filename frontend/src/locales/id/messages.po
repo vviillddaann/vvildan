@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "Diterima"
 
@@ -35,11 +35,11 @@ msgstr "kota kedatangan"
 msgid "Arrival country"
 msgstr "Negara kedatangan"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "Lampirkan foto atau video"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "Kembali"
 
@@ -75,7 +75,7 @@ msgstr "Komentar"
 msgid "Completed"
 msgstr "Selesai"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "Sudah dihubungi"
 
@@ -83,7 +83,7 @@ msgstr "Sudah dihubungi"
 msgid "Could not load your matches."
 msgstr "Kecocokan Anda tidak dapat dimuat."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "Pesan Anda tidak dapat dimuat."
 
@@ -91,7 +91,7 @@ msgstr "Pesan Anda tidak dapat dimuat."
 msgid "Could not load your requests."
 msgstr "Tidak dapat memuat permintaan Anda."
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "Pesan Anda tidak dapat dikirim."
 
@@ -107,7 +107,7 @@ msgstr "Negara atau kota"
 msgid "Courier"
 msgstr "Kurir"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. Hak cipta dilindungi."
 
@@ -159,7 +159,7 @@ msgstr "Formulir telah diserahkan!"
 msgid "From date"
 msgstr "Sejak tanggal"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "Bantuan"
 
@@ -175,19 +175,15 @@ msgstr "Memuat..."
 msgid "Looking for courier"
 msgstr "Mencari kurir"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "Cocok dengan"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "Kecocokan"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "Pesan kepada"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "Pesan"
 
@@ -227,7 +223,7 @@ msgstr "Belum ada kecocokan."
 msgid "no matching cities found, try to write in english"
 msgstr "Tidak ditemukan kota yang cocok, coba tulis dalam bahasa Inggris"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "Belum ada pesan."
 
@@ -235,7 +231,7 @@ msgstr "Belum ada pesan."
 msgid "No requests with this status."
 msgstr "Tidak ada permintaan dengan status ini."
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "Hanya foto dan video yang dapat dilampirkan"
 
@@ -263,7 +259,7 @@ msgstr "Pilih kota keberangkatan dan kedatangan dari daftar"
 msgid "Previous"
 msgstr "Sebelumnya"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "Diusulkan"
 
@@ -271,7 +267,7 @@ msgstr "Diusulkan"
 msgid "Reactivate request"
 msgstr "Aktifkan kembali permintaan"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "Ditolak"
 
@@ -283,11 +279,11 @@ msgstr "Hapus"
 msgid "Request pagination"
 msgstr "Minta penomoran halaman"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "Peran"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "Kirim"
 
@@ -295,11 +291,11 @@ msgstr "Kirim"
 msgid "Sender"
 msgstr "Pengirim"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "Mengirim..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Terkirim. Tim dukungan akan membalas di bot Telegram."
 
@@ -323,11 +319,11 @@ msgstr "Hingga saat ini"
 msgid "To date (optional)"
 msgstr "Sampai tanggal (opsional)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "Pesan belum dibaca"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Maksimal 5 file, total 50 MB"
 
@@ -339,15 +335,15 @@ msgstr "Memperbarui..."
 msgid "User Not Found"
 msgstr "Pengguna Tidak Ditemukan"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "Tulis pesan"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "Tulis pesan Anda..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "Anda"
 
@@ -355,6 +351,6 @@ msgstr "Anda"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "Anda tidak terdaftar di sistem. Silakan mendaftar melalui bot Telegram terlebih dahulu."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "Permintaan Anda"

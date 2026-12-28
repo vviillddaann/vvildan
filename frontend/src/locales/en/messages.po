@@ -13,7 +13,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "Accepted"
 
@@ -37,11 +37,11 @@ msgstr "Arrival city"
 msgid "Arrival country"
 msgstr "Arrival country"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "Attach photos or videos"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "Back"
 
@@ -77,7 +77,7 @@ msgstr "Comment"
 msgid "Completed"
 msgstr "Completed"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "Contacted"
 
@@ -85,7 +85,7 @@ msgstr "Contacted"
 msgid "Could not load your matches."
 msgstr "Could not load your matches."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "Could not load your messages."
 
@@ -93,7 +93,7 @@ msgstr "Could not load your messages."
 msgid "Could not load your requests."
 msgstr "Could not load your requests."
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "Could not send your message."
 
@@ -109,7 +109,7 @@ msgstr "Country or city"
 msgid "Courier"
 msgstr "Courier"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. All rights reserved."
 
@@ -161,7 +161,7 @@ msgstr "Form submitted!"
 msgid "From date"
 msgstr "From date"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "Help"
 
@@ -177,19 +177,15 @@ msgstr "Loading..."
 msgid "Looking for courier"
 msgstr "Looking for courier"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "Matched with"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "Matches"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "Message to"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "Messages"
 
@@ -229,7 +225,7 @@ msgstr "No matches yet."
 msgid "no matching cities found, try to write in english"
 msgstr "no matching cities found, try to write in english"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "No messages yet."
 
@@ -237,7 +233,7 @@ msgstr "No messages yet."
 msgid "No requests with this status."
 msgstr "No requests with this status."
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "Only photos and videos can be attached"
 
@@ -265,7 +261,7 @@ msgstr "Please select departure and arrival cities from the list"
 msgid "Previous"
 msgstr "Previous"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "Proposed"
 
@@ -273,7 +269,7 @@ msgstr "Proposed"
 msgid "Reactivate request"
 msgstr "Reactivate request"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "Rejected"
 
@@ -285,11 +281,11 @@ msgstr "Remove"
 msgid "Request pagination"
 msgstr "Request pagination"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "Role"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "Send"
 
@@ -297,11 +293,11 @@ msgstr "Send"
 msgid "Sender"
 msgstr "Sender"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "Sending..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Sent. Support will reply in the Telegram bot."
 
@@ -325,11 +321,11 @@ msgstr "To date"
 msgid "To date (optional)"
 msgstr "To date (optional)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "Unread messages"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Up to 5 files, 50 MB in total"
 
@@ -341,15 +337,15 @@ msgstr "Updating..."
 msgid "User Not Found"
 msgstr "User Not Found"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "Write message"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "Write your message..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "You"
 
@@ -357,6 +353,6 @@ msgstr "You"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "You are not registered in the system. Please register through the Telegram bot first."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "Your request"

@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "Přijato"
 
@@ -35,11 +35,11 @@ msgstr "Příjezdové město"
 msgid "Arrival country"
 msgstr "Země příjezdu"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "Přiložit fotky nebo videa"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "Zpět"
 
@@ -75,7 +75,7 @@ msgstr "Komentář"
 msgid "Completed"
 msgstr "Dokončeno"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "Kontaktováno"
 
@@ -83,7 +83,7 @@ msgstr "Kontaktováno"
 msgid "Could not load your matches."
 msgstr "Vaše shody se nepodařilo načíst."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "Vaše zprávy se nepodařilo načíst."
 
@@ -91,7 +91,7 @@ msgstr "Vaše zprávy se nepodařilo načíst."
 msgid "Could not load your requests."
 msgstr "Vaše požadavky se nepodařilo načíst."
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "Vaši zprávu se nepodařilo odeslat."
 
@@ -107,7 +107,7 @@ msgstr "Země nebo město"
 msgid "Courier"
 msgstr "Kurýr"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. Všechna práva vyhrazena."
 
@@ -159,7 +159,7 @@ msgstr "Formulář odeslán!"
 msgid "From date"
 msgstr "Od data"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "Nápověda"
 
@@ -175,19 +175,15 @@ msgstr "Načítání..."
 msgid "Looking for courier"
 msgstr "Hledá se kurýr"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "Shoda s uživatelem"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "Shody"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "Zpráva pro"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "Zprávy"
 
@@ -227,7 +223,7 @@ msgstr "Zatím žádné shody."
 msgid "no matching cities found, try to write in english"
 msgstr "Nebyla nalezena žádná odpovídající města, zkuste psát anglicky"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "Zatím žádné zprávy."
 
@@ -235,7 +231,7 @@ msgstr "Zatím žádné zprávy."
 msgid "No requests with this status."
 msgstr "Žádné žádosti s tímto stavem."
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "Přiložit lze jen fotky a videa"
 
@@ -263,7 +259,7 @@ msgstr "Vyberte prosím města odjezdu a příjezdu ze seznamu"
 msgid "Previous"
 msgstr "Předchozí"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "Navrženo"
 
@@ -271,7 +267,7 @@ msgstr "Navrženo"
 msgid "Reactivate request"
 msgstr "Znovu aktivovat požadavek"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "Odmítnuto"
 
@@ -283,11 +279,11 @@ msgstr "Odebrat"
 msgid "Request pagination"
 msgstr "Vyžádejte si stránkování"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "Role"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "Odeslat"
 
@@ -295,11 +291,11 @@ msgstr "Odeslat"
 msgid "Sender"
 msgstr "Odesílatel"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "Odesílání..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Odesláno. Podpora odpoví v Telegram botovi."
 
@@ -323,11 +319,11 @@ msgstr "K dnešnímu dni"
 msgid "To date (optional)"
 msgstr "Datum do (volitelné)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "Nepřečtené zprávy"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Až 5 souborů, celkem 50 MB"
 
@@ -339,15 +335,15 @@ msgstr "Aktualizace..."
 msgid "User Not Found"
 msgstr "Uživatel nenalezen"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "Napsat zprávu"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "Napište zprávu..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "Vy"
 
@@ -355,6 +351,6 @@ msgstr "Vy"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "Nejste registrováni v systému. Nejprve se prosím zaregistrujte prostřednictvím robota Telegram."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "Váš požadavek"

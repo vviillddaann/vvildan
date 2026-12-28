@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "La aqbalay"
 
@@ -35,11 +35,11 @@ msgstr "Magaalada imaatinka"
 msgid "Arrival country"
 msgstr "Dalka iman"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "Ku lifaaq sawirro ama muuqaallo"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "Dib u noqo"
 
@@ -75,7 +75,7 @@ msgstr "Faallo"
 msgid "Completed"
 msgstr "Dhammaystiran"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "Waa lala xiriiray"
 
@@ -83,7 +83,7 @@ msgstr "Waa lala xiriiray"
 msgid "Could not load your matches."
 msgstr "Lama soo rari karin iswaafajintaada."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "Farriimahaaga lama soo rari karin."
 
@@ -91,7 +91,7 @@ msgstr "Farriimahaaga lama soo rari karin."
 msgid "Could not load your requests."
 msgstr "Waa la shubi waayay codsiyadaada"
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "Farriintaada lama diri karin."
 
@@ -107,7 +107,7 @@ msgstr "Dal ama magaalo"
 msgid "Courier"
 msgstr "Gaadhi-qaade"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. Dhammaan xuquuqdu way dhowran tahay."
 
@@ -159,7 +159,7 @@ msgstr "Foomka waa la gudbiyay!"
 msgid "From date"
 msgstr "Laga bilaabo taariikhda"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "Caawimaad"
 
@@ -175,19 +175,15 @@ msgstr "Soodejinaya..."
 msgid "Looking for courier"
 msgstr "Waxaa la raadinayaa qaade"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "La waafajiyey"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "Iswaafajinta"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "Farriin ku socota"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "Farriimaha"
 
@@ -227,7 +223,7 @@ msgstr "Weli iswaafajin ma jiro."
 msgid "no matching cities found, try to write in english"
 msgstr "Magaalo ku habboon lama helin, isku day inaad Ingiriisi ku qorto"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "Weli wax farriimo ah ma jiraan."
 
@@ -235,7 +231,7 @@ msgstr "Weli wax farriimo ah ma jiraan."
 msgid "No requests with this status."
 msgstr "Ma jiro codsiyo leh heerkan"
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "Kaliya sawirro iyo muuqaallo ayaa lagu lifaaqi karaa"
 
@@ -263,7 +259,7 @@ msgstr "Fadlan liiska ka dooro magaalooyinka bixitaanka iyo imaanshaha"
 msgid "Previous"
 msgstr "Hore"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "La soo jeediyey"
 
@@ -271,7 +267,7 @@ msgstr "La soo jeediyey"
 msgid "Reactivate request"
 msgstr "Dib u hawlgeli codsiga"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "La diiday"
 
@@ -283,11 +279,11 @@ msgstr "Ka saar"
 msgid "Request pagination"
 msgstr "Codso bogga"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "Doorka"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "Dir"
 
@@ -295,11 +291,11 @@ msgstr "Dir"
 msgid "Sender"
 msgstr "Soodiraha"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "Waa la dirayaa..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Waa la diray. Kooxda taageeradu waxay ka jawaabi doonaan bot-ka Telegram."
 
@@ -323,11 +319,11 @@ msgstr "Ilaa hadda"
 msgid "To date (optional)"
 msgstr "Taariikhda dhammaadka (ikhtiyaari)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "Farriimaha aan la akhriyin"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Ilaa 5 fayl, wadar ahaan 50 MB"
 
@@ -339,15 +335,15 @@ msgstr "Waa la cusboonaysiinayaa..."
 msgid "User Not Found"
 msgstr "Isticmaalaha Lama Helin"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "Qor farriin"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "Qor farriintaada..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "Adiga"
 
@@ -355,6 +351,6 @@ msgstr "Adiga"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "Kuma diiwaan gashanayn nidaamka. Fadlan marka hore iska diiwaan geli botka Telegramka."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "Codsigaaga"

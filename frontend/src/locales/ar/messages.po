@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "مقبول"
 
@@ -35,11 +35,11 @@ msgstr "مدينة الوصول"
 msgid "Arrival country"
 msgstr "بلد الوصول"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "إرفاق صور أو مقاطع فيديو"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "رجوع"
 
@@ -75,7 +75,7 @@ msgstr "التعليق"
 msgid "Completed"
 msgstr "مكتمل"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "تم التواصل"
 
@@ -83,7 +83,7 @@ msgstr "تم التواصل"
 msgid "Could not load your matches."
 msgstr "تعذر تحميل المطابقات الخاصة بك."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "تعذر تحميل رسائلك."
 
@@ -91,7 +91,7 @@ msgstr "تعذر تحميل رسائلك."
 msgid "Could not load your requests."
 msgstr "تعذر تحميل طلباتك."
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "تعذر إرسال رسالتك."
 
@@ -107,7 +107,7 @@ msgstr "البلد أو المدينة"
 msgid "Courier"
 msgstr "ساعي"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. جميع الحقوق محفوظة."
 
@@ -159,7 +159,7 @@ msgstr "تم إرسال النموذج!"
 msgid "From date"
 msgstr "من تاريخ"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "المساعدة"
 
@@ -175,19 +175,15 @@ msgstr "تحميل..."
 msgid "Looking for courier"
 msgstr "البحث عن مندوب توصيل"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "مطابق مع"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "المطابقات"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "رسالة إلى"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "الرسائل"
 
@@ -227,7 +223,7 @@ msgstr "لا توجد مطابقات حتى الآن."
 msgid "no matching cities found, try to write in english"
 msgstr "لم يتم العثور على مدن مطابقة، حاول الكتابة بالإنجليزية"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "لا توجد رسائل بعد."
 
@@ -235,7 +231,7 @@ msgstr "لا توجد رسائل بعد."
 msgid "No requests with this status."
 msgstr "لا توجد طلبات بهذه الحالة."
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "يمكن إرفاق الصور ومقاطع الفيديو فقط"
 
@@ -263,7 +259,7 @@ msgstr "يرجى اختيار مدينتي المغادرة والوصول من 
 msgid "Previous"
 msgstr "السابق"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "مقترح"
 
@@ -271,7 +267,7 @@ msgstr "مقترح"
 msgid "Reactivate request"
 msgstr "إعادة تفعيل الطلب"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "مرفوض"
 
@@ -283,11 +279,11 @@ msgstr "إزالة"
 msgid "Request pagination"
 msgstr "طلب ترقيم الصفحات"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "الدور"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "إرسال"
 
@@ -295,11 +291,11 @@ msgstr "إرسال"
 msgid "Sender"
 msgstr "مرسل"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "جارٍ الإرسال..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "تم الإرسال. سيرد الدعم في بوت Telegram."
 
@@ -323,11 +319,11 @@ msgstr "حتى الآن"
 msgid "To date (optional)"
 msgstr "إلى تاريخ (اختياري)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "رسائل غير مقروءة"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "حتى 5 ملفات، بإجمالي 50 ميغابايت"
 
@@ -339,15 +335,15 @@ msgstr "جارٍ التحديث..."
 msgid "User Not Found"
 msgstr "لم يتم العثور على المستخدم"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "كتابة رسالة"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "اكتب رسالتك..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "أنت"
 
@@ -355,6 +351,6 @@ msgstr "أنت"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "أنت غير مسجل في النظام. برجاء التسجيل من خلال بوت التليجرام أولا."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "طلبك"

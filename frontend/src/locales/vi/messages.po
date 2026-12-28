@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "Đã chấp nhận"
 
@@ -35,11 +35,11 @@ msgstr "Thành phố đến"
 msgid "Arrival country"
 msgstr "Nước đến"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "Đính kèm ảnh hoặc video"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "Quay lại"
 
@@ -75,7 +75,7 @@ msgstr "Bình luận"
 msgid "Completed"
 msgstr "Đã hoàn thành"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "Đã liên hệ"
 
@@ -83,7 +83,7 @@ msgstr "Đã liên hệ"
 msgid "Could not load your matches."
 msgstr "Không thể tải các kết quả phù hợp của bạn."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "Không thể tải tin nhắn của bạn."
 
@@ -91,7 +91,7 @@ msgstr "Không thể tải tin nhắn của bạn."
 msgid "Could not load your requests."
 msgstr "Không thể tải yêu cầu của bạn."
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "Không thể gửi tin nhắn của bạn."
 
@@ -107,7 +107,7 @@ msgstr "Quốc gia hoặc thành phố"
 msgid "Courier"
 msgstr "Chuyển phát nhanh"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. Bảo lưu mọi quyền."
 
@@ -159,7 +159,7 @@ msgstr "Đã gửi biểu mẫu!"
 msgid "From date"
 msgstr "Từ ngày"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "Trợ giúp"
 
@@ -175,19 +175,15 @@ msgstr "Đang tải..."
 msgid "Looking for courier"
 msgstr "Đang tìm người vận chuyển"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "Phù hợp với"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "Kết quả phù hợp"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "Tin nhắn đến"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "Tin nhắn"
 
@@ -227,7 +223,7 @@ msgstr "Chưa có kết quả phù hợp."
 msgid "no matching cities found, try to write in english"
 msgstr "Không tìm thấy thành phố phù hợp, hãy thử viết bằng tiếng Anh"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "Chưa có tin nhắn nào."
 
@@ -235,7 +231,7 @@ msgstr "Chưa có tin nhắn nào."
 msgid "No requests with this status."
 msgstr "Không có yêu cầu nào có trạng thái này."
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "Chỉ có thể đính kèm ảnh và video"
 
@@ -263,7 +259,7 @@ msgstr "Vui lòng chọn thành phố khởi hành và đến từ danh sách"
 msgid "Previous"
 msgstr "trước đó"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "Được đề xuất"
 
@@ -271,7 +267,7 @@ msgstr "Được đề xuất"
 msgid "Reactivate request"
 msgstr "Kích hoạt lại yêu cầu"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "Đã từ chối"
 
@@ -283,11 +279,11 @@ msgstr "Xóa"
 msgid "Request pagination"
 msgstr "Yêu cầu phân trang"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "Vai trò"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "Gửi"
 
@@ -295,11 +291,11 @@ msgstr "Gửi"
 msgid "Sender"
 msgstr "Người gửi"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "Đang gửi..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Đã gửi. Bộ phận hỗ trợ sẽ trả lời trong bot Telegram."
 
@@ -323,11 +319,11 @@ msgstr "Đến nay"
 msgid "To date (optional)"
 msgstr "Đến ngày (không bắt buộc)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "Tin nhắn chưa đọc"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Tối đa 5 tệp, tổng cộng 50 MB"
 
@@ -339,15 +335,15 @@ msgstr "Đang cập nhật..."
 msgid "User Not Found"
 msgstr "Không tìm thấy người dùng"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "Viết tin nhắn"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "Viết tin nhắn của bạn..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "Bạn"
 
@@ -355,6 +351,6 @@ msgstr "Bạn"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "Bạn chưa được đăng ký trong hệ thống. Vui lòng đăng ký thông qua bot Telegram trước."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "Yêu cầu của bạn"

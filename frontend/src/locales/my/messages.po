@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "လက်ခံပြီး"
 
@@ -35,11 +35,11 @@ msgstr "ရောက်ရောက်ချင်းမြို့"
 msgid "Arrival country"
 msgstr "ဆိုက်ရောက်ဗီဇာ"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "ဓာတ်ပုံ သို့မဟုတ် ဗီဒီယို ပူးတွဲရန်"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "နောက်သို့"
 
@@ -75,7 +75,7 @@ msgstr "မှတ်ချက်"
 msgid "Completed"
 msgstr "ပြီးသွားပြီ"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "ဆက်သွယ်ပြီး"
 
@@ -83,7 +83,7 @@ msgstr "ဆက်သွယ်ပြီး"
 msgid "Could not load your matches."
 msgstr "သင့်ကိုက်ညီမှုများကို ဖွင့်၍မရပါ။"
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "သင့်မက်ဆေ့ချ်များကို ဖွင့်၍မရပါ။"
 
@@ -91,7 +91,7 @@ msgstr "သင့်မက်ဆေ့ချ်များကို ဖွင�
 msgid "Could not load your requests."
 msgstr "သင့်တောင်းဆိုချက်များကို တင်၍မရပါ။"
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "သင့်မက်ဆေ့ချ်ကို ပို့၍မရပါ။"
 
@@ -107,7 +107,7 @@ msgstr "နိုင်ငံ သို့မဟုတ် မြို့"
 msgid "Courier"
 msgstr "ချော"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. မူပိုင်ခွင့်များ ရယူထားသည်။"
 
@@ -159,7 +159,7 @@ msgstr "ဖောင်တင်ပြီးပါပြီ။"
 msgid "From date"
 msgstr "ရက်စွဲမှ"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "အကူအညီ"
 
@@ -175,19 +175,15 @@ msgstr "ဖွင့်နေသည်..."
 msgid "Looking for courier"
 msgstr "ပို့ဆောင်သူ ရှာနေသည်"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "နှင့် ကိုက်ညီသည်"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "ကိုက်ညီမှုများ"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "သို့ မက်ဆေ့ချ်"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "မက်ဆေ့ချ်များ"
 
@@ -227,7 +223,7 @@ msgstr "ကိုက်ညီမှု မရှိသေးပါ။"
 msgid "no matching cities found, try to write in english"
 msgstr "ကိုက်ညီသောမြို့ မတွေ့ပါ၊ အင်္ဂလိပ်လို ရေးကြည့်ပါ"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "မက်ဆေ့ချ် မရှိသေးပါ။"
 
@@ -235,7 +231,7 @@ msgstr "မက်ဆေ့ချ် မရှိသေးပါ။"
 msgid "No requests with this status."
 msgstr "ဤအခြေအနေအတွက် တောင်းဆိုချက်မရှိပါ။"
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "ဓာတ်ပုံနှင့် ဗီဒီယိုများကိုသာ ပူးတွဲနိုင်သည်"
 
@@ -263,7 +259,7 @@ msgstr "စာရင်းမှ ထွက်ခွာမည့်မြို�
 msgid "Previous"
 msgstr "အရင်"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "အဆိုပြုထားသည်"
 
@@ -271,7 +267,7 @@ msgstr "အဆိုပြုထားသည်"
 msgid "Reactivate request"
 msgstr "တောင်းဆိုချက်ကို ပြန်လည်အသက်သွင်းရန်"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "ပယ်ချပြီး"
 
@@ -283,11 +279,11 @@ msgstr "ဖယ်ရှားရန်"
 msgid "Request pagination"
 msgstr "အမည်စာရင်းတောင်းဆိုပါ။"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "အခန်းကဏ္ဍ"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "ပို့ရန်"
 
@@ -295,11 +291,11 @@ msgstr "ပို့ရန်"
 msgid "Sender"
 msgstr "ပေးပို့သူ"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "ပို့နေသည်..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "ပို့ပြီးပါပြီ။ အကူအညီအဖွဲ့က Telegram bot တွင် ပြန်ကြားပါမည်။"
 
@@ -323,11 +319,11 @@ msgstr "ယနေ့အထိ"
 msgid "To date (optional)"
 msgstr "နောက်ဆုံးရက် (ရွေးချယ်နိုင်)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "မဖတ်ရသေးသော မက်ဆေ့ချ်များ"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "ဖိုင် 5 ခုအထိ၊ စုစုပေါင်း 50 MB"
 
@@ -339,15 +335,15 @@ msgstr "အပ်ဒိတ်လုပ်နေသည်..."
 msgid "User Not Found"
 msgstr "အသုံးပြုသူ ရှာမတွေ့ပါ။"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "မက်ဆေ့ချ်ရေးရန်"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "သင့်မက်ဆေ့ချ်ကို ရေးပါ..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "သင်"
 
@@ -355,6 +351,6 @@ msgstr "သင်"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "သင်သည် စနစ်တွင် စာရင်းသွင်းမထားပါ။ ကျေးဇူးပြု၍ Telegram bot မှတဆင့် စာရင်းသွင်းပါ။"
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "သင့်တောင်းဆိုချက်"

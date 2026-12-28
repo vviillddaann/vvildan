@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "Tinanggap"
 
@@ -35,11 +35,11 @@ msgstr "Lungsod ng pagdating"
 msgid "Arrival country"
 msgstr "Bansa ng pagdating"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "Mag-attach ng mga larawan o video"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "Bumalik"
 
@@ -75,7 +75,7 @@ msgstr "Magkomento"
 msgid "Completed"
 msgstr "Nakumpleto"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "Nakontak"
 
@@ -83,7 +83,7 @@ msgstr "Nakontak"
 msgid "Could not load your matches."
 msgstr "Hindi ma-load ang iyong mga tugma."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "Hindi ma-load ang iyong mga mensahe."
 
@@ -91,7 +91,7 @@ msgstr "Hindi ma-load ang iyong mga mensahe."
 msgid "Could not load your requests."
 msgstr "Hindi ma-load ang iyong mga kahilingan."
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "Hindi maipadala ang iyong mensahe."
 
@@ -107,7 +107,7 @@ msgstr "Bansa o lungsod"
 msgid "Courier"
 msgstr "Courier"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. Nakalaan ang lahat ng karapatan."
 
@@ -159,7 +159,7 @@ msgstr "Naisumite ang form!"
 msgid "From date"
 msgstr "Mula sa petsa"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "Tulong"
 
@@ -175,19 +175,15 @@ msgstr "Naglo-load..."
 msgid "Looking for courier"
 msgstr "Naghahanap ng courier"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "Katugma ni"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "Mga tugma"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "Mensahe para kay"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "Mga mensahe"
 
@@ -227,7 +223,7 @@ msgstr "Wala pang mga tugma."
 msgid "no matching cities found, try to write in english"
 msgstr "Walang nahanap na tumutugmang lungsod, subukang magsulat sa Ingles"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "Wala pang mga mensahe."
 
@@ -235,7 +231,7 @@ msgstr "Wala pang mga mensahe."
 msgid "No requests with this status."
 msgstr "Walang mga kahilingan na may ganitong katayuan."
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "Mga larawan at video lang ang maaaring i-attach"
 
@@ -263,7 +259,7 @@ msgstr "Piliin ang lungsod ng pag-alis at pagdating mula sa listahan"
 msgid "Previous"
 msgstr "Nakaraang"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "Iminungkahi"
 
@@ -271,7 +267,7 @@ msgstr "Iminungkahi"
 msgid "Reactivate request"
 msgstr "I-reactivate ang request"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "Tinanggihan"
 
@@ -283,11 +279,11 @@ msgstr "Alisin"
 msgid "Request pagination"
 msgstr "Humiling ng pagination"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "Tungkulin"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "Ipadala"
 
@@ -295,11 +291,11 @@ msgstr "Ipadala"
 msgid "Sender"
 msgstr "Nagpadala"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "Ipinapadala..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Naipadala. Sasagot ang support sa Telegram bot."
 
@@ -323,11 +319,11 @@ msgstr "Hanggang ngayon"
 msgid "To date (optional)"
 msgstr "Hanggang petsa (opsyonal)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "Mga hindi pa nababasang mensahe"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Hanggang 5 file, 50 MB ang kabuuan"
 
@@ -339,15 +335,15 @@ msgstr "Ina-update..."
 msgid "User Not Found"
 msgstr "Hindi Nahanap ang User"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "Sumulat ng mensahe"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "Isulat ang iyong mensahe..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "Ikaw"
 
@@ -355,6 +351,6 @@ msgstr "Ikaw"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "Hindi ka nakarehistro sa system. Mangyaring magparehistro muna sa pamamagitan ng Telegram bot."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "Ang iyong kahilingan"
