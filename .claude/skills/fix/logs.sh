@@ -54,11 +54,13 @@ mask_values() {
             in_statement = /STATEMENT:/ || (in_statement && line ~ /^\t/)
             # Literals that close on their line are set aside, so a quote that is left opens a value.
             if (in_statement) gsub(/\047[^\047]*\047/, "\001")
-            opens = match($0, /Failing row contains [(]|(invalid input (syntax|value) for [^:]*|value out of range): "/)
-            if (!opens && in_statement) opens = match($0, /\047/)
-            # The key of a row, when its values do not close on the line.
+            quoting = "Failing row contains [(]|(invalid input (syntax|value) for [^:]*|value out of range): \""
+            # The first of them on the line: a literal may itself hold the words of an error.
+            opens = match($0, in_statement ? quoting "|\047" : quoting)
+            # The key of a row, unless the line goes on as PostgreSQL does after the values. A
+            # bracket alone may be part of a value.
             if (!opens && match($0, /DETAIL: +Key [(][^)]*[)]=[(]/))
-                opens = !index(substr($0, RSTART + RLENGTH), ")")
+                opens = !/[)] (already exists|is not present|is still referenced|is duplicated|conflicts with)/
             if (opens) {
                 $0 = substr($0, 1, RSTART + RLENGTH - 1)
                 $0 = $0 "<masked>" (/[(]$/ ? ")." : /\047$/ ? "\047" : "\"")
@@ -101,7 +103,8 @@ mask() {
         -e "s/([\"']input[\"']: ).*/\1<masked>/" \
         -e "s/(\<($fields)[\"']?(=| ?: ?))('([^'\\\\]|\\\\.)*'|\"([^\"\\\\]|\\\\.)*\")/\1<masked>/g" \
         -e "s/(\<($fields)[\"']?(=| ?: ?))[\"'].*/\1<masked>/" \
-        -e "s/(\<($fields)\\\\+[\"'] ?: ?\\\\+[\"']).*/\1<masked>/" \
+        -e "s/(\<($fields)\\\\*[\"']?(=| ?: ?)\\\\+[\"']).*/\1<masked>/" \
+        -e "s/(\<($fields)\\\\+[\"'](=| ?: ?))[\"'].*/\1<masked>/" \
         -e 's/\+ ?[0-9]([ ().-]{0,2}[0-9]){6,14}/<number>/g' \
         -e 's/([0-9][ -]?)?\([0-9]{3,5}\)[ -]?[0-9]{2,4}([ -]?[0-9]{2,4}){1,2}/<number>/g' \
         -e "s/(^|[^0-9A-Za-z.-])([0-9][ -])?($groups)([^0-9]|\$)/\1<number>\6/g" \

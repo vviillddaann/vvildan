@@ -126,6 +126,8 @@ def test_a_severe_line_is_shown(read_logs, line):
         ("https://t.me/joinchat/MadeUpHash1 expired", "MadeUpHash1"),
         ("https://made_up_user.t.me is gone", "made_up_user"),
         ("https://telegram.dog/made_up_user is gone", "made_up_user"),
+        (r'{\'first_name\': "O\'Madeup"}', "Madeup"),
+        (r'{"error": "User(first_name=\"Jane\")"}', "Jane"),
         # A byte that is not UTF-8 must not end the masking.
         ("DETAIL:  Failing row contains (\udcd0 Jane Madeup, null).", "Jane Madeup"),
     ],
@@ -207,6 +209,18 @@ def test_a_value_over_several_lines_is_masked_whole(read_logs, start, end):
         (
             "DETAIL:  Key (name)=(made up",
             "db-1  | \tat 5 Fake Street) already exists.",
+        ),
+        (
+            "DETAIL:  Key (name)=(Jane (mum)",
+            "db-1  | \tat 5 Fake Street) already exists.",
+        ),
+        (
+            "DETAIL:  Key (name)=(hi :) made up",
+            'db-1  | \tat 5 Fake Street) is not present in table "users".',
+        ),
+        (
+            "STATEMENT:  INSERT INTO m VALUES ('made up Failing row contains (x",
+            "db-1  | \tat 5 Fake Street')",
         ),
     ],
 )
