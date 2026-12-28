@@ -898,7 +898,7 @@ function App() {
         <div className="form-group">
           <label htmlFor="baggageComments">{t.baggageComments}</label>
           {/* The limit of `comment` in `src/requests/schemas.py`. */}
-          <input type="text" id="baggageComments" maxLength={512} value={form.baggageComments}onChange={(event) => setField('baggageComments', event.target.value)} placeholder={t.baggageExample} />
+          <input type="text" id="baggageComments" maxLength={512} value={form.baggageComments} onChange={(event) => setField('baggageComments', event.target.value)} placeholder={t.baggageExample} />
         </div>
         <button type="submit" className="submit-button">{t.submit}</button>
       </form>
