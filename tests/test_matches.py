@@ -444,6 +444,48 @@ async def test_notify_request_candidates_lists_each_own_request_in_recipient_lan
 
 
 @pytest.mark.asyncio
+async def test_comment_reaches_notification_and_web_app_as_typed(
+    auth_ac: AuthenticatedClient,
+    factory: FactoryNamespace,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    typed = 'Rock & roll <fragile> "glass" isn\'t &amp;'
+    sender = await factory.User(tg_id=4001)
+    departure = await factory.City()
+    arrival = await factory.City()
+    await factory.Request(
+        user=sender,
+        role=RequestRole.sender,
+        date_from=date(2026, 9, 12),
+        date_to=None,
+        departure_cities=[departure],
+        arrival_cities=[arrival],
+    )
+    fake_bot = SimpleNamespace(
+        send_message=AsyncMock(),
+        session=SimpleNamespace(close=AsyncMock()),
+    )
+    monkeypatch.setattr("src.matches.service.Bot", lambda token: fake_bot)
+    monkeypatch.setattr("src.matches.service.notify_request_candidates", AsyncMock())
+
+    response = await auth_ac.client.post(
+        "/api/requests",
+        json={
+            "role": "courier",
+            "dateFrom": "2026-09-13",
+            "dateTo": "2026-09-13",
+            "departureCityIds": [departure.id],
+            "arrivalCityIds": [arrival.id],
+            "baggageComments": typed,
+        },
+    )
+    await notify_request_candidates(response.json()["id"])
+
+    assert response.json()["comment"] == typed
+    assert f"Comment: {typed}\n" in fake_bot.send_message.await_args.kwargs["text"]
+
+
+@pytest.mark.asyncio
 async def test_creating_request_triggers_candidate_notifications(
     auth_ac: AuthenticatedClient,
     factory: FactoryNamespace,

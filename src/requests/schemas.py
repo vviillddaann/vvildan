@@ -1,5 +1,4 @@
 from datetime import date, datetime, timezone
-from html import escape
 from typing import Optional
 
 from pydantic import (
@@ -75,13 +74,6 @@ class RequestCreateSchema(BaseModel):
         alias="baggageComments",
         max_length=512,
     )
-
-    @field_validator("comment")
-    @classmethod
-    def escape_comment_html(cls, value: str | None) -> str | None:
-        if value is None:
-            return None
-        return escape(value, quote=True)
 
     @model_validator(mode="after")
     def validate_request(self) -> "RequestCreateSchema":
