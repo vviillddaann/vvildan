@@ -27,6 +27,8 @@ Defined in `compose.yaml`:
   `auth/` uses `services.py`.
 - `src/database.py` — all SQLAlchemy models. `src/config.py` — all settings.
 - `tests/` — pytest; fixtures in `conftest.py`, model factories in `factories.py`.
+- `frontend/tests/` — screen tests: `backend.js` answers the API calls, `data.js` mirrors the
+  `schemas.py` responses.
 - `scripts/` — one-off data import and admin scripts.
 - `legacy/` — the old bot, kept for reference. New code goes in `bot/` and `src/`.
 
@@ -38,6 +40,7 @@ uv run pre-commit run --files <changed files>  # black, ruff, wemake (flake8), w
 docker compose up -d --build                 # full stack at http://localhost:8080
 sh scripts/ui_stack.sh up                    # stack for browser checks, without the bot
 uv run alembic revision --autogenerate -m "message"  # new migration (needs running DB)
+cd frontend && npm test                      # frontend tests (Vitest, jsdom, fake API)
 cd frontend && npm run lint && npm run build
 cd frontend && npm run i18n:extract          # after adding UI strings
 ```
@@ -50,7 +53,7 @@ uv run pre-commit run black --all-files && uv run pre-commit run ruff --all-file
 uv run pre-commit run flake8 --all-files
 uv run --env-file .env.test pytest
 uv run pre-commit run library-skills --all-files
-cd frontend && npm ci && npm run lint && npm run build
+cd frontend && npm ci && npm run lint && npm test && npm run build
 ```
 
 ## Notes and gotchas
