@@ -1,7 +1,7 @@
 import asyncio
 from datetime import date
 from types import SimpleNamespace
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -176,3 +176,18 @@ async def test_message_notification_links_directly_to_dialog(
     button = notification["reply_markup"].inline_keyboard[0][0]
     assert button.web_app.url == "https://example.com/webapp/?tab=messages&dialog=42"
     fake_bot.session.close.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_no_message_notification_for_a_user_without_telegram(
+    factory: FactoryNamespace,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    sender = await factory.User()
+    recipient = await factory.User(tg_id=None, email="someone@example.com")
+    bot = Mock()
+    monkeypatch.setattr("src.messages.service.Bot", bot)
+
+    await notify_message_recipient(recipient, sender, 42, "Hello there")
+
+    bot.assert_not_called()

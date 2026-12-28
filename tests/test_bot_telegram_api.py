@@ -82,3 +82,49 @@ async def test_voice_is_downloaded_and_goes_both_ways(chat: FakeTelegram) -> Non
     chat.receive(GROUP_ID, voice=dict(VOICE))
     await chat.sent("sendVoice", CUSTOMER_ID, voice="voice")
     await chat.sent("sendMessage", CUSTOMER_ID, text="translated audio")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "refusal",
+    [
+        (403, "Forbidden: bot can't initiate conversation with a user"),
+        (403, "Forbidden: bot was blocked by the user"),
+        (400, "Bad Request: chat not found"),
+    ],
+)
+@pytest.mark.parametrize(
+    ("reply", "method"),
+    [
+        ({"text": "Ответ"}, "sendMessage"),
+        ({"document": dict(DOCUMENT)}, "sendDocument"),
+        ({"voice": dict(VOICE)}, "sendVoice"),
+    ],
+)
+async def test_support_is_told_that_a_reply_cannot_arrive(
+    chat: FakeTelegram, reply, method, refusal
+) -> None:
+    chat.refusals[CUSTOMER_ID] = refusal
+
+    chat.receive(GROUP_ID, **reply)
+
+    await chat.sent(method, CUSTOMER_ID)
+    await chat.sent(
+        "sendMessage", GROUP_ID, message_thread_id=THREAD, text=bot_main.UNDELIVERED_REPLY
+    )
+
+
+@pytest.mark.asyncio
+async def test_another_refusal_is_not_reported_as_an_unreachable_user(
+    chat: FakeTelegram, caplog
+) -> None:
+    chat.refusals[CUSTOMER_ID] = (400, "Bad Request: message is too long")
+
+    chat.receive(GROUP_ID, text="Ответ")
+    await chat.sent("sendMessage", CUSTOMER_ID)
+    # The next reply arrives first if nothing was posted about the refused one.
+    chat.refusals.clear()
+    chat.receive(GROUP_ID, document=dict(DOCUMENT))
+
+    await chat.sent("sendDocument", CUSTOMER_ID, document="doc")
+    assert "message is too long" in caplog.text

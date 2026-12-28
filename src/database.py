@@ -41,7 +41,9 @@ class Base(DeclarativeBase):
 
 class User(Base):
     __tablename__ = "users"
-    tg_id: Mapped[int] = mapped_column(BigInteger)
+    # Empty for a user without Telegram: skip them wherever the bot sends.
+    tg_id: Mapped[Optional[int]] = mapped_column(BigInteger)
+    email: Mapped[Optional[str]] = mapped_column(String(254), default=None)
     name: Mapped[str]
     phone: Mapped[Optional[str]]
     username: Mapped[Optional[str]] = mapped_column(

@@ -478,3 +478,34 @@ async def test_notify_request_candidates_names_cities_in_the_language_of_the_tex
         "Comment: Documents\n\n"
         "Click Open matches to view the candidate in the web app."
     )
+
+
+@pytest.mark.asyncio
+async def test_candidate_notifications_skip_users_without_telegram(
+    factory: FactoryNamespace,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    departure = await factory.City(name="Moscow")
+    arrival = await factory.City(name="Istanbul")
+    route = {
+        "date_from": date(2026, 9, 13),
+        "date_to": date(2026, 9, 13),
+        "departure_cities": [departure],
+        "arrival_cities": [arrival],
+    }
+    await factory.Request(user=await factory.User(tg_id=None), role=RequestRole.sender, **route)
+    await factory.Request(user=await factory.User(tg_id=None), role=RequestRole.sender, **route)
+    await factory.Request(user=await factory.User(tg_id=3302), role=RequestRole.sender, **route)
+    request = await factory.Request(
+        user=await factory.User(tg_id=3301), role=RequestRole.courier, **route
+    )
+    fake_bot = SimpleNamespace(
+        send_message=AsyncMock(),
+        session=SimpleNamespace(close=AsyncMock()),
+    )
+    monkeypatch.setattr("src.matches.service.Bot", lambda token: fake_bot)
+
+    await notify_request_candidates(request.id)
+
+    fake_bot.send_message.assert_awaited_once()
+    assert fake_bot.send_message.await_args.kwargs["chat_id"] == 3302
