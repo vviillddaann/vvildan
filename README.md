@@ -19,6 +19,10 @@ docker compose down
 docker compose down --volumes  # also deletes the local PostgreSQL data
 ```
 
+The services log to the systemd journal, which keeps their lines after `docker compose down`:
+`journalctl CONTAINER_NAME=courier-api-1` reads them, with `sudo` if it shows nothing. On a host
+without systemd, such as Docker Desktop, set `LOG_DRIVER=json-file` in `.env`.
+
 ## Database backups
 
 With `MODE=PROD` (backups are off with `MODE=DEV`), the bot dumps the database once per UTC day to

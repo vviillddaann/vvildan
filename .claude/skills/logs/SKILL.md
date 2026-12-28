@@ -41,18 +41,19 @@ and of every service. Read logs only through it: it masks users' data and secret
 - Nothing marks a gap between matches: lines that follow each other may be from far apart in time.
 - If the script fails, report that the logs could not be read, which is not the same as no errors.
 
-## Logs from before the last deploy
+## Lines that are not errors
 
-A deploy removes the containers and their Docker logs, so those of `api`, `bot`, `frontend` and `db`
-start at the last deploy. Only the Nginx logs, which show requests and their status, go back further:
+The logs of `api`, `bot`, `frontend` and `db` are in the journal on the VPS, so they go back past
+the last deploy, as far as the journal's size limit lets them. A regex adds matching lines to the
+errors:
 
 ```sh
 sh .claude/skills/fix/logs.sh 7d '/api/requests[^"]*" 4[0-9][0-9] '
 ```
 
-The regex adds matching lines to the errors, within the same 150 lines, so keep it narrow and run it
-besides the plain run of step 2, not instead of it. It is applied after masking, so search for a
-path, a status or a message, not for a name or an ID.
+The added lines count within the same 150 lines, so keep the regex narrow and run it besides the
+plain run of step 2, not instead of it. It is applied after masking, so search for a path, a status
+or a message, not for a name or an ID.
 
 ## 3. Report
 

@@ -75,7 +75,7 @@ The details belong in the pull request. At any level, add only:
    (`sh .claude/skills/fix/logs.sh 10m`).
 
    If the deploy or a check fails, tell the user at once and read the logs
-   (`sh .claude/skills/fix/logs.sh 10m`) before anything removes the containers. Then:
+   (`sh .claude/skills/fix/logs.sh 10m`). Then:
    - The connection dropped: the VPS may still be deploying, or may have stopped in the build with
      the old containers running, which pass the checks. Wait for it, then read what came up:
      `ssh hostkey 'cd /home/bikmetle/vvildan && flock .git/deploy.lock cat .git/deployed'`. Only if it
