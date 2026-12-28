@@ -10,7 +10,6 @@ from sqlalchemy.orm import selectinload
 from bot.notifications import (
     describe_request,
     get_candidate_notification,
-    get_match_notification,
     normalize_language,
 )
 from src.config import Settings, get_settings
@@ -390,72 +389,5 @@ async def notify_request_candidates(
                     tg_id,
                     request_id,
                 )
-    finally:
-        await bot.session.close()
-
-
-async def notify_match_users(match_id: int, settings: Settings | None = None) -> None:
-    settings = settings or get_settings()
-    async with async_session_maker() as session:
-        match = await session.scalar(
-            select(Match).where(Match.id == match_id).options(*_match_relationships())
-        )
-        if match is None:
-            return
-        recipients = []
-        for own_request, matching_request in (
-            (match.sender_request, match.courier_request),
-            (match.courier_request, match.sender_request),
-        ):
-            localized = await _localized_requests(
-                session,
-                [own_request, matching_request],
-                normalize_language(own_request.user.language_code),
-            )
-            recipients.append((own_request, matching_request, localized))
-
-    bot = Bot(token=settings.BOT_TOKEN.get_secret_value())
-    try:
-        delivered_to = set()
-        for own_request, matching_request, localized in recipients:
-            user = own_request.user
-            if user.tg_id in delivered_to:
-                continue
-            delivered_to.add(user.tg_id)
-            localized_request = localized[matching_request.id]
-            departure, arrival = _route(localized_request)
-            notification, button_text = get_match_notification(
-                user.language_code,
-                own_request=_describe_request(user.language_code, localized[own_request.id]),
-                matched_name=matching_request.user.name,
-                departure=departure,
-                arrival=arrival,
-                date_from=localized_request.date_from,
-                date_to=localized_request.date_to,
-                comment=localized_request.comment,
-            )
-            keyboard = InlineKeyboardMarkup(
-                inline_keyboard=[
-                    [
-                        InlineKeyboardButton(
-                            text=button_text,
-                            web_app=WebAppInfo(
-                                url=_matches_webapp_url(settings, matching_request.id)
-                            ),
-                        )
-                    ]
-                ]
-            )
-            try:
-                await bot.send_message(
-                    chat_id=user.tg_id,
-                    text=notification,
-                    reply_markup=keyboard,
-                    parse_mode=None,
-                )
-            except Exception:
-                # One unreachable Telegram account must not prevent notifying
-                # the other participant.
-                logging.exception("Could not notify Telegram user %s", user.tg_id)
     finally:
         await bot.session.close()
