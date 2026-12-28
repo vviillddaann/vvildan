@@ -39,8 +39,8 @@ run that was interrupted leaves one: carry on with it, running `git merge origin
 is behind. If its pull request was closed without merging, the user turned the changes down: stop
 and say that the card needs their decision.
 
-Without such a card, check `list_blocked`: one there waits for the user, so stop, say so and name
-the open findings. Otherwise add one with `add_todo`, titled
+Without such a card, check `list_blocked`: one there waits for the user, so undo any edit of
+`scripts/security_accepted.txt`, stop, say so and name the open findings. Otherwise add one with `add_todo`, titled
 `Fix - vulnerable dependencies <today's date>` (add a number if that title is taken), with the
 frontmatter `type: fix` and an empty `risk:`. Move the card with `start_todo` if it is not
 in `doing`, and run `python3 .claude/task.py start "<note file name>"`.

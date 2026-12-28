@@ -21,7 +21,8 @@ The input is `$ARGUMENTS`: a card title, part of one, or a description of the wo
        they move it back to `todo` in Obsidian; if it is other work, create a card with another title.
      - A card in `done` matches: the work was finished. If it is needed again (a bug that came back,
        more to do), create a card with a title that no column has, such as with today's date, and
-       name the finished one in its text. If you cannot tell whether it is needed again, ask.
+       name the finished one in its text. If you cannot tell whether it is needed again, ask. From the
+       `fix` or `feature` skill, leave creating it to that skill.
    - No card matches in any column: create one without asking, as in "Write a card" below, move it
      with `start_todo` and tell the user its title and type. If you came here from the `fix` or
      `feature` skill, leave this to that skill.
