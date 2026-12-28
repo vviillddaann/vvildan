@@ -7,7 +7,11 @@ from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
 from sqlalchemy import and_, or_, select, update
 from sqlalchemy.orm import selectinload
 
-from bot.notifications import get_candidate_notification, normalize_language
+from bot.notifications import (
+    get_candidate_notification,
+    get_match_notification,
+    normalize_language,
+)
 from src.config import Settings, get_settings
 from src.database import (
     City,
@@ -279,17 +283,6 @@ async def mark_user_matches_seen(user_id: int) -> None:
         await session.commit()
 
 
-def _request_summary(request: TravelRequest) -> str:
-    departure = ", ".join(city.name for city in request.departure_cities)
-    arrival = ", ".join(city.name for city in request.arrival_cities)
-    if request.date_from == request.date_to:
-        dates = str(request.date_from or request.date_to)
-    else:
-        dates = f"{request.date_from or 'any date'} – {request.date_to or 'no end date'}"
-    comment = f"\nComment: {request.comment}" if request.comment else ""
-    return f"{departure} → {arrival}\nDate: {dates}{comment}"
-
-
 def _matches_webapp_url(
     settings: Settings,
     candidate_request_id: int | None = None,
@@ -387,23 +380,41 @@ async def notify_match_users(match_id: int, settings: Settings | None = None) ->
         )
         if match is None:
             return
+        recipients = []
+        for own_request, matching_request in (
+            (match.sender_request, match.courier_request),
+            (match.courier_request, match.sender_request),
+        ):
+            localized = await _localized_requests(
+                session,
+                [matching_request],
+                normalize_language(own_request.user.language_code),
+            )
+            recipients.append((own_request, matching_request, localized[matching_request.id]))
 
-    recipients = (
-        (match.sender_request.user, match.sender_request, match.courier_request),
-        (match.courier_request.user, match.courier_request, match.sender_request),
-    )
     bot = Bot(token=settings.BOT_TOKEN.get_secret_value())
     try:
         delivered_to = set()
-        for user, own_request, matching_request in recipients:
+        for own_request, matching_request, localized_request in recipients:
+            user = own_request.user
             if user.tg_id in delivered_to:
                 continue
             delivered_to.add(user.tg_id)
+            notification, button_text = get_match_notification(
+                user.language_code,
+                request_number=own_request.id,
+                matched_name=matching_request.user.name,
+                departure=", ".join(city.name for city in localized_request.departure_cities),
+                arrival=", ".join(city.name for city in localized_request.arrival_cities),
+                date_from=localized_request.date_from,
+                date_to=localized_request.date_to,
+                comment=localized_request.comment,
+            )
             keyboard = InlineKeyboardMarkup(
                 inline_keyboard=[
                     [
                         InlineKeyboardButton(
-                            text="Open matches",
+                            text=button_text,
                             web_app=WebAppInfo(
                                 url=_matches_webapp_url(settings, matching_request.id)
                             ),
@@ -414,12 +425,7 @@ async def notify_match_users(match_id: int, settings: Settings | None = None) ->
             try:
                 await bot.send_message(
                     chat_id=user.tg_id,
-                    text=(
-                        f"A new match was found for your request #{own_request.id}!\n\n"
-                        f"Matched with: {matching_request.user.name}\n"
-                        f"{_request_summary(matching_request)}\n\n"
-                        "Click Open matches to view it in the web app."
-                    ),
+                    text=notification,
                     reply_markup=keyboard,
                     parse_mode=None,
                 )

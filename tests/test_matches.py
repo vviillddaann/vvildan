@@ -8,7 +8,7 @@ from httpx import AsyncClient
 from pydantic import SecretStr
 from sqlalchemy import select
 
-from src.database import Match, RequestRole, User, async_session_maker
+from src.database import CityName, Match, RequestRole, User, async_session_maker
 from src.matches.service import (
     get_user_matches,
     notify_match_users,
@@ -235,10 +235,85 @@ async def test_notify_match_users_sends_details_and_webapp_button(
     assert "Jakarta → Singapore" in sender_message["text"]
     assert "Documents" in sender_message["text"]
     button = sender_message["reply_markup"].inline_keyboard[0][0]
+    assert button.text == "Open matches"
     assert button.web_app.url == (
         f"https://example.com/custom-app/?tab=matches&candidate={courier_request.id}"
     )
     fake_bot.session.close.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_notify_match_users_writes_in_each_recipient_language(
+    factory: FactoryNamespace,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    sender = await factory.User(tg_id=1101, name="Sender", language_code="ru-RU")
+    courier = await factory.User(tg_id=1102, name="Courier", language_code="id")
+    departure = await factory.City(name="Moscow")
+    arrival = await factory.City(name="Istanbul")
+    async with async_session_maker() as session:
+        session.add_all(
+            [
+                CityName(city_id=departure.id, language_code="ru", name="Москва"),
+                CityName(city_id=arrival.id, language_code="ru", name="Стамбул"),
+                CityName(city_id=departure.id, language_code="id", name="Moskwa"),
+            ]
+        )
+        await session.commit()
+    sender_request = await factory.Request(
+        user=sender,
+        role=RequestRole.sender,
+        date_from=date(2026, 9, 12),
+        date_to=None,
+        departure_cities=[departure],
+        arrival_cities=[arrival],
+        comment=None,
+    )
+    courier_request = await factory.Request(
+        user=courier,
+        role=RequestRole.courier,
+        date_from=date(2026, 9, 13),
+        date_to=date(2026, 9, 13),
+        departure_cities=[departure],
+        arrival_cities=[arrival],
+        comment="Documents",
+    )
+    match = await factory.Match(
+        sender_request=sender_request,
+        courier_request=courier_request,
+    )
+    fake_bot = SimpleNamespace(
+        send_message=AsyncMock(),
+        session=SimpleNamespace(close=AsyncMock()),
+    )
+    monkeypatch.setattr("src.matches.service.Bot", lambda token: fake_bot)
+    settings = SimpleNamespace(
+        BOT_TOKEN=SecretStr("123:test"),
+        WEBAPP_URL="https://example.com/custom-app/",
+    )
+
+    await notify_match_users(match.id, settings)
+
+    to_sender, to_courier = [call.kwargs for call in fake_bot.send_message.await_args_list]
+    sender_rows = to_sender["reply_markup"].inline_keyboard
+    courier_rows = to_courier["reply_markup"].inline_keyboard
+    assert to_sender["text"] == (
+        f"Найдено новое совпадение для вашего запроса #{sender_request.id}!\n\n"
+        "Совпадение с: Courier\n"
+        "Москва → Стамбул\n"
+        "Дата: 13.09.2026\n"
+        "Комментарий: Documents\n\n"
+        "Нажмите «Открыть совпадения», чтобы увидеть его в приложении."
+    )
+    assert sender_rows[0][0].text == "Открыть совпадения"
+    assert to_courier["text"] == (
+        f"Kecocokan baru ditemukan untuk permintaan Anda #{courier_request.id}!\n\n"
+        "Cocok dengan: Sender\n"
+        "Moskwa → Istanbul\n"
+        "Tanggal: 2026-09-12 – tanpa tanggal akhir\n\n"
+        "Klik Buka kecocokan untuk melihatnya di aplikasi web."
+    )
+    assert courier_rows[0][0].text == "Buka kecocokan"
 
 
 @pytest.mark.asyncio
