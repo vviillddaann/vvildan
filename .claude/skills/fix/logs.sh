@@ -59,8 +59,10 @@ ipv6="[23][0-9A-Fa-f]{3}((:$hex){7}|(:$hex){0,5}::($hex(:$hex){0,5})?)"
 
 mask() {
     number='s/(^|[^0-9.])\+?[0-9]{7,15}([^0-9]|$)/\1<number>\2/g'
+    # Each step is checked: a failed one must not leave an empty text that looks like a clean log.
+    values=$(mask_values) || return
     # In the C locale a byte that is not UTF-8 cannot end a match early.
-    mask_values | LC_ALL=C sed -E \
+    printf '%s\n' "$values" | LC_ALL=C sed -E \
         -e 's/[0-9]{6,}:[A-Za-z0-9_-]{30,}/<bot-token>/g' \
         -e 's/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/<jwt>/g' \
         -e 's#(://)[^/@ ]+:[^/@ ]+@#\1<credentials>@#g' \
@@ -111,10 +113,15 @@ shorten() {
 show() {
     echo "=== $1"
     # Masked before filtering, which could drop the line that a later one is masked by.
+    masked=$(printf '%s\n' "$3" | mask) || {
+        status=$?
+        echo "Masking failed, so the log is not shown." >&2
+        exit "$status"
+    }
     status=0
-    found=$(printf '%s\n' "$3" |
-        mask |
-        grep -iE --no-group-separator -A"$2" -e "error|exception|traceback|warning|critical|fatal|panic|\[(warn|crit|alert|emerg)\]|\" 5[0-9][0-9] $extra") || status=$?
+    # -a: without it, a line with a byte that is not UTF-8 counts as binary data and is left out.
+    found=$(printf '%s\n' "$masked" |
+        grep -a -iE --no-group-separator -A"$2" -e "error|exception|traceback|warning|critical|fatal|panic|\[(warn|crit|alert|emerg)\]|\" 5[0-9][0-9] $extra") || status=$?
     # grep exits with 1 when nothing matches, and with more when it fails.
     case $status in
         0) printf '%s\n' "$found" | shorten ;;

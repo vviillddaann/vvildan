@@ -4,6 +4,7 @@ Every name, number and address here is made up.
 """
 
 import os
+import shutil
 import subprocess
 from functools import partial
 from pathlib import Path
@@ -38,6 +39,7 @@ def run_script(folder: Path, log: str, *args: str) -> str:
         env=env,
         capture_output=True,
         text=True,
+        errors="surrogateescape",
         check=True,
     )
     return process.stdout.split("=== docker: api\n")[1].split("=== docker: bot")[0]
@@ -326,6 +328,40 @@ def test_a_failed_search_does_not_look_like_a_clean_log(read_logs, regex):
 
     assert "No matching lines" not in error.value.stdout
     assert "the log was not searched" in error.value.stderr
+
+
+# A byte that is not UTF-8 must not make grep take the line for binary data and leave it out.
+def test_a_line_with_a_broken_byte_is_shown(read_logs):
+    line = "api-1  | ERROR made \udcd0 up"
+
+    assert line in read_logs(f"{line}\n")
+
+
+def test_the_extra_regex_ignores_case_in_any_language(read_logs):
+    output = read_logs("api-1  | INFO Ошибка\n", "1h", "ошибка")
+
+    assert "Ошибка" in output
+
+
+@pytest.mark.parametrize(("tool", "program"), [("awk", "Failing row"), ("sed", "<bot-token>")])
+def test_a_failed_masking_step_stops_the_script(read_logs, tmp_path, tool, program):
+    # Stands in for the tool that masks, and fails; the tool's other uses work.
+    real = shutil.which(tool)
+    fake = tmp_path / tool
+    fake.write_text(
+        f"""#!/bin/sh
+case "$*" in *'{program}'*) exit 4 ;; esac
+exec {real} "$@"
+"""
+    )
+    fake.chmod(0o755)
+
+    with pytest.raises(subprocess.CalledProcessError) as error:
+        read_logs("api-1  | ERROR failed\n")
+
+    assert error.value.returncode == 4
+    assert "No matching lines" not in error.value.stdout
+    assert "the log is not shown" in error.value.stderr
 
 
 @pytest.mark.asyncio
