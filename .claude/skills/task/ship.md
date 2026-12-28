@@ -72,7 +72,7 @@ The details belong in the pull request. At any level, add only:
    and tell the user.
 8. Verify: `docker compose ps` on the VPS shows every service up and `api` healthy,
    <https://labhealth.pro/webapp/> answers 200, and the logs since the deploy show no new errors
-   (`sh .claude/skills/fix/logs.sh 10m`).
+   (`sh .claude/skills/fix/logs.sh --running 10m`, which leaves out the removed containers).
 
    If the deploy or a check fails, tell the user at once and read the logs
    (`sh .claude/skills/fix/logs.sh 10m`). Then:

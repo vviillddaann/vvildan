@@ -23,6 +23,7 @@ cat >/dev/null
 case "$*" in
     *'date -d'*) echo '0000/00/00 00:00:00' ;;
     *journalctl*CONTAINER_NAME=courier-api-1) cat "$FAKE_JOURNAL" ;;
+    *'docker compose logs'*' api 2>&1') echo 'api-1  | ERROR in the running container' ;;
 esac
 """
 
@@ -30,6 +31,8 @@ esac
 def entry(line: str, **fields: str) -> dict:
     """A journal entry as `journalctl -o json` prints it."""
     message = line.encode(errors="surrogateescape")
+    # Midnight UTC, 1 January 2026.
+    fields = {"__REALTIME_TIMESTAMP": "1767225600000000", **fields}
     try:
         return {"MESSAGE": message.decode(), **fields}
     except UnicodeDecodeError:
@@ -66,7 +69,9 @@ def run_script(folder: Path, log: str | list[dict], *args: str) -> str:
         errors="surrogateescape",
         check=True,
     )
-    return process.stdout.split("=== docker: api\n")[1].split("=== docker: bot")[0]
+    section = process.stdout.split("=== docker: api")[1].split("=== docker: bot")[0]
+    # Without the rest of the title line.
+    return section.split("\n", 1)[1]
 
 
 @pytest.fixture
@@ -425,6 +430,33 @@ def test_no_match_is_said_so(read_logs):
 
 def test_an_empty_journal_is_not_taken_for_a_clean_log(read_logs):
     assert read_logs([]).strip() == "No lines at all since 24h."
+
+
+def test_a_section_says_how_far_back_it_goes(read_logs, tmp_path):
+    later = entry("ERROR failed", __REALTIME_TIMESTAMP="1767312000000000")
+
+    read_logs([entry("INFO ok"), later])
+
+    output = subprocess.run(
+        ["sh", str(SCRIPT)],
+        cwd=tmp_path,
+        env=os.environ
+        | {
+            "PATH": f"{tmp_path}:{os.environ['PATH']}",
+            "FAKE_JOURNAL": str(tmp_path / "api.json"),
+        },
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert "=== docker: api, lines from 2026-01-01 00:00 UTC\n" in output
+
+
+# For the check after a deploy, which the errors of the removed containers would mislead.
+def test_only_the_running_container_can_be_read(read_logs):
+    output = read_logs("ERROR in a removed container\n", "--running", "10m")
+
+    assert output.strip() == "api-1  | ERROR in the running container"
 
 
 def test_a_split_line_is_masked_whole(read_logs):

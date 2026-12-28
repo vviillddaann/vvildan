@@ -232,7 +232,7 @@ installed version and need `uv sync` first.
 - Logs hold users' data. Read the VPS logs only with `sh .claude/skills/fix/logs.sh`, which masks
   it: not with `docker compose logs`, `journalctl` or from the files on the VPS.
 - The services log to journald, which keeps their lines across deploys. The script reads them
-  there with sudo.
+  there with sudo, or with `--running` only those of the running containers.
 - `/logs` reports the state of each service and the recent errors, changing nothing.
 
 ## Deploy to VPS
@@ -249,5 +249,5 @@ asking. Do the same when asked to "deploy". In this order:
    - It prints `Go back to: <sha>`: the last commit whose `up` succeeded, recorded on the VPS in `.git/deployed`. The checkout can be ahead of it after a failed or interrupted deploy.
    - Deploy through the fabfile; work by hand on the VPS only if the fabfile fails. Once a deploy by hand is up, record it there: `git rev-parse HEAD >.git/deployed`.
 4. Check on the VPS (`ssh hostkey`) that `docker compose ps` shows every service up, read the logs
-   with `sh .claude/skills/fix/logs.sh 10m`, and report the result.
+   with `sh .claude/skills/fix/logs.sh --running 10m`, and report the result.
    If the deploy or a check fails, follow step 8 of `ship.md`.

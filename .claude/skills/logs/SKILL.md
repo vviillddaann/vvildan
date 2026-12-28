@@ -41,11 +41,19 @@ and of every service. Read logs only through it: it masks users' data and secret
 - Nothing marks a gap between matches: lines that follow each other may be from far apart in time.
 - If the script fails, report that the logs could not be read, which is not the same as no errors.
 
-## Lines that are not errors
+## How far back the logs go
 
 The logs of `api`, `bot`, `frontend` and `db` are in the journal on the VPS, so they go back past
-the last deploy, as far as the journal's size limit lets them. A regex adds matching lines to the
-errors:
+the last deploy. Each section's title says when its first line in the period was written. The
+journal starts when the services began to log there, and its size limit drops the oldest lines.
+
+`No lines at all` means the journal has nothing from that service: it may be down, or its container
+may log elsewhere. `sh .claude/skills/fix/logs.sh --running 24h` reads the running containers,
+however they log, and nothing from removed ones.
+
+## Lines that are not errors
+
+A regex adds matching lines to the errors:
 
 ```sh
 sh .claude/skills/fix/logs.sh 7d '/api/requests[^"]*" 4[0-9][0-9] '
