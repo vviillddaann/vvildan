@@ -1,6 +1,6 @@
 ---
 name: fix
-description: Fix a bug or production incident, from diagnosis to a verified deploy. Use when something that should already work is broken, such as an error, a crash, wrong behaviour or an outage, whether it comes as a card or as a description. For new behaviour use the feature skill.
+description: Fix a bug or an incident on the development VPS, from diagnosis to a verified deploy. Use when something that should already work is broken, such as an error, a crash, wrong behaviour or an outage, whether it comes as a card or as a description. For new behaviour use the feature skill.
 argument-hint: "[card title or what is broken]"
 ---
 
@@ -16,7 +16,10 @@ The input is `$ARGUMENTS`: a card title or a description of what is broken.
 
 ## 2. Collect evidence
 
-- Production logs: `sh .claude/skills/fix/logs.sh [since] [regex]` shows the VPS Nginx logs and the
+The logs and services here are the development VPS's. For a bug seen in production, ask the user
+for the evidence: nothing on the VPS shows what happened there.
+
+- VPS logs: `sh .claude/skills/fix/logs.sh [since] [regex]` shows the VPS Nginx logs and the
   Docker logs of every service. Read logs through this script, which masks secrets, contacts and users' data.
   Docker logs start at the last deploy, so read them before deploying; Nginx logs go back further.
 - Recent changes: `git log origin/dev` (the VPS runs `dev`), especially around when the symptom started.

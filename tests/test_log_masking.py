@@ -1,4 +1,4 @@
-"""Production logs are read by agents, so users' data must not be in them.
+"""The VPS logs are read by agents, so users' data must not be in them.
 
 Every name, number and address here is made up.
 """
