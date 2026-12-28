@@ -219,6 +219,10 @@ def test_a_value_over_several_lines_is_masked_whole(read_logs, start, end):
             'db-1  | \tat 5 Fake Street) is not present in table "users".',
         ),
         (
+            "LOG:  x) already exists DETAIL:  Key (name)=(made up",
+            "db-1  | \tat 5 Fake Street) already exists.",
+        ),
+        (
             "STATEMENT:  INSERT INTO m VALUES ('made up Failing row contains (x",
             "db-1  | \tat 5 Fake Street')",
         ),

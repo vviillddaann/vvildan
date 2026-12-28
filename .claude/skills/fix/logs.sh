@@ -60,7 +60,7 @@ mask_values() {
             # The key of a row, unless the line goes on as PostgreSQL does after the values. A
             # bracket alone may be part of a value.
             if (!opens && match($0, /DETAIL: +Key [(][^)]*[)]=[(]/))
-                opens = !/[)] (already exists|is not present|is still referenced|is duplicated|conflicts with)/
+                opens = substr($0, RSTART + RLENGTH) !~ /[)] (already exists|is not present|is still referenced|is duplicated|conflicts with)/
             if (opens) {
                 $0 = substr($0, 1, RSTART + RLENGTH - 1)
                 $0 = $0 "<masked>" (/[(]$/ ? ")." : /\047$/ ? "\047" : "\"")
