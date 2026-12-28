@@ -114,6 +114,20 @@ def test_a_severe_line_is_shown(read_logs, line):
         ("phone:999-123-4567", "123-4567"),
         ("client 2a01:4f8:c17:1234:5678:9abc:def0:1 left", "9abc"),
         ("client 2001:db8::8a2e:370:7334 left", "8a2e"),
+        ("Document(file_name='jane_cv.pdf')", "jane_cv"),
+        ("Chat(bio='at 5 Fake Street')", "Fake Street"),
+        ('{"description": "at 5 Fake Street"}', "Fake Street"),
+        ('{"first_name" : "Jane"}', "Jane"),
+        (r'"{\"id\": 7, \"first_name\": \"Jane\"}"', "Jane"),
+        (r'"{\\\"text\\\": \\\"at 5 Fake Street\\\"}"', "Fake Street"),
+        ("Message(text='at 5 Fake Stre", "Fake Stre"),
+        ('{"first_name": "Jane', "Jane"),
+        ("Message(text='at 5 Fake Stre\\", "Fake Stre"),
+        ("https://t.me/joinchat/MadeUpHash1 expired", "MadeUpHash1"),
+        ("https://made_up_user.t.me is gone", "made_up_user"),
+        ("https://telegram.dog/made_up_user is gone", "made_up_user"),
+        (r'{\'first_name\': "O\'Madeup"}', "Madeup"),
+        (r'{"error": "User(first_name=\"Jane\")"}', "Jane"),
         # A byte that is not UTF-8 must not end the masking.
         ("DETAIL:  Failing row contains (\udcd0 Jane Madeup, null).", "Jane Madeup"),
     ],
@@ -174,6 +188,70 @@ def test_a_value_over_several_lines_is_masked_whole(read_logs, start, end):
     assert "Fake Street" not in output
     assert "db-1  | <masked>" in output
     assert end in output
+
+
+@pytest.mark.parametrize(
+    "lines",
+    [
+        (
+            "STATEMENT:  INSERT INTO messages VALUES ('made up",
+            "db-1  | \tat 5 Fake Street')",
+        ),
+        (
+            "STATEMENT:  UPDATE users",
+            "db-1  | \tSET name = 'at 5 Fake Street'",
+        ),
+        (
+            "STATEMENT:  UPDATE users SET bio = 'x',",
+            "db-1  | \tname = 'made up",
+            "db-1  | \tat 5 Fake Street'",
+        ),
+        (
+            "DETAIL:  Key (name)=(made up",
+            "db-1  | \tat 5 Fake Street) already exists.",
+        ),
+        (
+            "DETAIL:  Key (name)=(Jane (mum)",
+            "db-1  | \tat 5 Fake Street) already exists.",
+        ),
+        (
+            "DETAIL:  Key (name)=(hi :) made up",
+            'db-1  | \tat 5 Fake Street) is not present in table "users".',
+        ),
+        (
+            "LOG:  x) already exists DETAIL:  Key (name)=(made up",
+            "db-1  | \tat 5 Fake Street) already exists.",
+        ),
+        (
+            "STATEMENT:  INSERT INTO m VALUES ('made up Failing row contains (x",
+            "db-1  | \tat 5 Fake Street')",
+        ),
+    ],
+)
+def test_sql_over_several_lines_is_masked(read_logs, lines):
+    record = f"{DB}ERROR:  deadlock detected"
+    error = f"{DB}ERROR:  insert failed"
+    first, *further = lines
+    start = f"{DB}{first}"
+    log = "\n".join((error, start, *further, record, ""))
+
+    output = read_logs(log)
+
+    assert "made up" not in output
+    assert "Fake Street" not in output
+    assert record in output
+
+
+def test_the_rest_of_a_statement_is_kept(read_logs):
+    log = (
+        f"{DB}STATEMENT:  SELECT 'Jane' AS error\n"
+        "db-1  | \tFROM users WHERE name = 'Jane' AND id = $1\n"
+    )
+
+    output = read_logs(log)
+
+    assert "SELECT '<masked>' AS error" in output
+    assert "WHERE name = '<masked>' AND id = $1" in output
 
 
 @pytest.mark.parametrize(

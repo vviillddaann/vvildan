@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "ஏற்கப்பட்டது"
 
@@ -35,11 +35,11 @@ msgstr "வருகை நகரம்"
 msgid "Arrival country"
 msgstr "வருகை நாடு"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "படங்கள் அல்லது வீடியோக்களை இணை"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "பின்செல்"
 
@@ -75,7 +75,7 @@ msgstr "கருத்து"
 msgid "Completed"
 msgstr "முடிக்கப்பட்டது"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "தொடர்பு கொள்ளப்பட்டது"
 
@@ -83,7 +83,7 @@ msgstr "தொடர்பு கொள்ளப்பட்டது"
 msgid "Could not load your matches."
 msgstr "உங்கள் பொருத்தங்களை ஏற்ற முடியவில்லை."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "உங்கள் செய்திகளை ஏற்ற முடியவில்லை."
 
@@ -91,7 +91,7 @@ msgstr "உங்கள் செய்திகளை ஏற்ற முடி
 msgid "Could not load your requests."
 msgstr "உங்கள் கோரிக்கைகளை ஏற்ற முடியவில்லை."
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "உங்கள் செய்தியை அனுப்ப முடியவில்லை."
 
@@ -107,7 +107,7 @@ msgstr "நாடு அல்லது நகரம்"
 msgid "Courier"
 msgstr "கூரியர்"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
 
@@ -159,7 +159,7 @@ msgstr "படிவம் சமர்ப்பிக்கப்பட்ட�
 msgid "From date"
 msgstr "தேதியிலிருந்து"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "உதவி"
 
@@ -175,19 +175,15 @@ msgstr "ஏற்றுகிறது..."
 msgid "Looking for courier"
 msgstr "கூரியரைத் தேடுகிறது"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "இவருடன் பொருத்தம்"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "பொருத்தங்கள்"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "இவருக்குச் செய்தி"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "செய்திகள்"
 
@@ -227,7 +223,7 @@ msgstr "இதுவரை பொருத்தங்கள் இல்லை.
 msgid "no matching cities found, try to write in english"
 msgstr "பொருந்தும் நகரங்கள் கிடைக்கவில்லை, ஆங்கிலத்தில் எழுத முயற்சிக்கவும்"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "இதுவரை செய்திகள் எதுவுமில்லை."
 
@@ -235,7 +231,7 @@ msgstr "இதுவரை செய்திகள் எதுவுமில�
 msgid "No requests with this status."
 msgstr "இந்த நிலையுடன் கோரிக்கைகள் இல்லை."
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "படங்கள் மற்றும் வீடியோக்களை மட்டுமே இணைக்க முடியும்"
 
@@ -263,7 +259,7 @@ msgstr "பட்டியலிலிருந்து புறப்பட�
 msgid "Previous"
 msgstr "முந்தைய"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "பரிந்துரைக்கப்பட்டது"
 
@@ -271,7 +267,7 @@ msgstr "பரிந்துரைக்கப்பட்டது"
 msgid "Reactivate request"
 msgstr "கோரிக்கையை மீண்டும் செயல்படுத்து"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "நிராகரிக்கப்பட்டது"
 
@@ -283,11 +279,11 @@ msgstr "அகற்று"
 msgid "Request pagination"
 msgstr "பேஜினேஷனைக் கோருங்கள்"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "பங்கு"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "அனுப்பு"
 
@@ -295,11 +291,11 @@ msgstr "அனுப்பு"
 msgid "Sender"
 msgstr "அனுப்புபவர்"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "அனுப்புகிறது..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "அனுப்பப்பட்டது. ஆதரவுக் குழு Telegram போட்டில் பதிலளிக்கும்."
 
@@ -323,11 +319,11 @@ msgstr "இன்றுவரை"
 msgid "To date (optional)"
 msgstr "முடிவு தேதி (விருப்பத்தேர்வு)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "படிக்காத செய்திகள்"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "அதிகபட்சம் 5 கோப்புகள், மொத்தம் 50 MB"
 
@@ -339,15 +335,15 @@ msgstr "புதுப்பிக்கிறது..."
 msgid "User Not Found"
 msgstr "பயனர் கிடைக்கவில்லை"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "செய்தி எழுதவும்"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "உங்கள் செய்தியை எழுதவும்..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "நீங்கள்"
 
@@ -355,6 +351,6 @@ msgstr "நீங்கள்"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "நீங்கள் கணினியில் பதிவு செய்யப்படவில்லை. முதலில் Telegram bot மூலம் பதிவு செய்யவும்."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "உங்கள் கோரிக்கை"

@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "Qabul qilindi"
 
@@ -35,11 +35,11 @@ msgstr "Kelish shahri"
 msgid "Arrival country"
 msgstr "Kelgan mamlakat"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "Foto yoki video biriktirish"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "Orqaga"
 
@@ -75,7 +75,7 @@ msgstr "Izoh"
 msgid "Completed"
 msgstr "Bajarildi"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "Bog‘lanildi"
 
@@ -83,7 +83,7 @@ msgstr "Bog‘lanildi"
 msgid "Could not load your matches."
 msgstr "Mosliklaringizni yuklab bo‘lmadi."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "Xabarlaringizni yuklab bo‘lmadi."
 
@@ -91,7 +91,7 @@ msgstr "Xabarlaringizni yuklab bo‘lmadi."
 msgid "Could not load your requests."
 msgstr "So‘rovlaringizni yuklab bo‘lmadi."
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "Xabaringizni yuborib bo‘lmadi."
 
@@ -107,7 +107,7 @@ msgstr "Mamlakat yoki shahar"
 msgid "Courier"
 msgstr "Kuryer"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. Barcha huquqlar himoyalangan."
 
@@ -159,7 +159,7 @@ msgstr "Shakl topshirildi!"
 msgid "From date"
 msgstr "Sanadan boshlab"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "Yordam"
 
@@ -175,19 +175,15 @@ msgstr "Yuklanmoqda..."
 msgid "Looking for courier"
 msgstr "Kuryer qidirilmoqda"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "Mos kelgan foydalanuvchi"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "Mosliklar"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "Unga xabar"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "Xabarlar"
 
@@ -227,7 +223,7 @@ msgstr "Hozircha mosliklar yo‘q."
 msgid "no matching cities found, try to write in english"
 msgstr "Mos shaharlar topilmadi, ingliz tilida yozib ko‘ring"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "Hozircha xabarlar yo‘q."
 
@@ -235,7 +231,7 @@ msgstr "Hozircha xabarlar yo‘q."
 msgid "No requests with this status."
 msgstr "Bu holatga ega soʻrovlar yoʻq."
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "Faqat foto va video biriktirish mumkin"
 
@@ -263,7 +259,7 @@ msgstr "Ro‘yxatdan jo‘nash va yetib kelish shaharlarini tanlang"
 msgid "Previous"
 msgstr "Oldingi"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "Taklif qilindi"
 
@@ -271,7 +267,7 @@ msgstr "Taklif qilindi"
 msgid "Reactivate request"
 msgstr "So‘rovni qayta faollashtirish"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "Rad etildi"
 
@@ -283,11 +279,11 @@ msgstr "Olib tashlash"
 msgid "Request pagination"
 msgstr "Sahifani so'rash"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "Rol"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "Yuborish"
 
@@ -295,11 +291,11 @@ msgstr "Yuborish"
 msgid "Sender"
 msgstr "Yuboruvchi"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "Yuborilmoqda..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Yuborildi. Qo‘llab-quvvatlash xizmati Telegram botida javob beradi."
 
@@ -323,11 +319,11 @@ msgstr "Hozirgi kungacha"
 msgid "To date (optional)"
 msgstr "Tugash sanasi (ixtiyoriy)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "O‘qilmagan xabarlar"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "5 tagacha fayl, jami 50 MB"
 
@@ -339,15 +335,15 @@ msgstr "Yangilanmoqda..."
 msgid "User Not Found"
 msgstr "Foydalanuvchi topilmadi"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "Xabar yozish"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "Xabaringizni yozing..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "Siz"
 
@@ -355,6 +351,6 @@ msgstr "Siz"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "Siz tizimda ro'yxatdan o'tmagansiz. Iltimos, avval Telegram boti orqali ro‘yxatdan o‘ting."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "Sizning so‘rovingiz"

@@ -338,7 +338,7 @@ function MatchesList({ matches, loading, error, onSelect, onMessage, t, language
           >
             <button type="button" className="match-details-button" onClick={() => onSelect(match.matching_request)}>
               <span className="request-card-topline">
-                <strong>{t.matchedWith}: {match.matching_user.name}</strong>
+                <strong>{match.matching_user.name}</strong>
                 <span className={`status-badge status-${match.status}`}>{t[match.status] || match.status}</span>
               </span>
               {match.matching_user.username && <span className="match-username">@{match.matching_user.username}</span>}
@@ -347,7 +347,7 @@ function MatchesList({ matches, loading, error, onSelect, onMessage, t, language
               {match.matching_request.comment && (
                 <span className="match-comment"><strong>{t.comment}:</strong> {match.matching_request.comment}</span>
               )}
-              <span className="match-own-request">{t.yourRequest} #{match.own_request.id}</span>
+              <span className="match-own-request">{t.yourRequest}: {route(match.own_request)}, {dates(match.own_request)}</span>
             </button>
             <button type="button" className="message-candidate-button" onClick={() => onMessage(match)}>{t.writeMessage}</button>
           </article>

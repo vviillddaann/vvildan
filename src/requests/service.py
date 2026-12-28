@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from fastapi import HTTPException, status
 from fastapi_pagination import Page
 from fastapi_pagination.ext.sqlalchemy import apaginate
-from sqlalchemy import func, or_, select
+from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import selectinload
 
 from src.background import run_in_background
@@ -29,6 +29,18 @@ def _city_relationships():
     )
 
 
+def _my_requests_order():
+    """No closing date first, then open ones by closing date, then closed ones."""
+    today = datetime.now(timezone.utc).date()
+    not_closed = TravelRequest.date_to >= today
+    return (
+        case((TravelRequest.date_to.is_(None), 0), (not_closed, 1), else_=2),
+        case((not_closed, TravelRequest.date_to)),
+        TravelRequest.date_from.desc().nulls_last(),
+        TravelRequest.id.desc(),
+    )
+
+
 async def get_user_requests(
     user_id: int,
     request_status: RequestStatus | None = None,
@@ -43,7 +55,7 @@ async def get_user_requests(
                 *([TravelRequest.status == request_status] if request_status else []),
             )
             .options(*_city_relationships())
-            .order_by(TravelRequest.created_at.desc())
+            .order_by(*_my_requests_order())
         )
         page = await apaginate(session, query)
 

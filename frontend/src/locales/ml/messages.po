@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "അംഗീകരിച്ചു"
 
@@ -35,11 +35,11 @@ msgstr "എത്തിച്ചേരുന്ന നഗരം"
 msgid "Arrival country"
 msgstr "വരവ് രാജ്യം"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "ഫോട്ടോകളോ വീഡിയോകളോ ചേർക്കുക"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "തിരികെ"
 
@@ -75,7 +75,7 @@ msgstr "അഭിപ്രായം"
 msgid "Completed"
 msgstr "പൂർത്തിയാക്കി"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "ബന്ധപ്പെട്ടു"
 
@@ -83,7 +83,7 @@ msgstr "ബന്ധപ്പെട്ടു"
 msgid "Could not load your matches."
 msgstr "നിങ്ങളുടെ പൊരുത്തങ്ങൾ ലോഡ് ചെയ്യാനായില്ല."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "നിങ്ങളുടെ സന്ദേശങ്ങൾ ലോഡ് ചെയ്യാനായില്ല."
 
@@ -91,7 +91,7 @@ msgstr "നിങ്ങളുടെ സന്ദേശങ്ങൾ ലോഡ് 
 msgid "Could not load your requests."
 msgstr "നിങ്ങളുടെ അഭ്യർത്ഥനകൾ ലോഡ് ചെയ്യാനായില്ല."
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "നിങ്ങളുടെ സന്ദേശം അയയ്ക്കാനായില്ല."
 
@@ -107,7 +107,7 @@ msgstr "രാജ്യം അല്ലെങ്കിൽ നഗരം"
 msgid "Courier"
 msgstr "കൊറിയർ"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം."
 
@@ -159,7 +159,7 @@ msgstr "ഫോം സമർപ്പിച്ചു!"
 msgid "From date"
 msgstr "തീയതി മുതൽ"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "സഹായം"
 
@@ -175,19 +175,15 @@ msgstr "ലോഡ് ചെയ്യുന്നു..."
 msgid "Looking for courier"
 msgstr "കൊറിയറെ തിരയുന്നു"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "ഇവരുമായി പൊരുത്തപ്പെട്ടു"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "പൊരുത്തങ്ങൾ"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "ഇവർക്ക് സന്ദേശം"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "സന്ദേശങ്ങൾ"
 
@@ -227,7 +223,7 @@ msgstr "ഇതുവരെ പൊരുത്തങ്ങളൊന്നുമ�
 msgid "no matching cities found, try to write in english"
 msgstr "പൊരുത്തപ്പെടുന്ന നഗരങ്ങളൊന്നും കണ്ടെത്തിയില്ല, ഇംഗ്ലീഷിൽ എഴുതാൻ ശ്രമിക്കുക"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "ഇതുവരെ സന്ദേശങ്ങളൊന്നുമില്ല."
 
@@ -235,7 +231,7 @@ msgstr "ഇതുവരെ സന്ദേശങ്ങളൊന്നുമി�
 msgid "No requests with this status."
 msgstr "ഈ സ്റ്റാറ്റസിനൊപ്പം അഭ്യർത്ഥനകളൊന്നുമില്ല."
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "ഫോട്ടോകളും വീഡിയോകളും മാത്രമേ ചേർക്കാനാകൂ"
 
@@ -263,7 +259,7 @@ msgstr "പട്ടികയിൽ നിന്ന് പുറപ്പെട�
 msgid "Previous"
 msgstr "മുമ്പത്തെ"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "നിർദ്ദേശിച്ചത്"
 
@@ -271,7 +267,7 @@ msgstr "നിർദ്ദേശിച്ചത്"
 msgid "Reactivate request"
 msgstr "അഭ്യർത്ഥന വീണ്ടും സജീവമാക്കുക"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "നിരസിച്ചു"
 
@@ -283,11 +279,11 @@ msgstr "നീക്കം ചെയ്യുക"
 msgid "Request pagination"
 msgstr "പേജിനേഷൻ അഭ്യർത്ഥിക്കുക"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "പങ്ക്"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "അയയ്ക്കുക"
 
@@ -295,11 +291,11 @@ msgstr "അയയ്ക്കുക"
 msgid "Sender"
 msgstr "അയച്ചയാൾ"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "അയയ്ക്കുന്നു..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "അയച്ചു. സപ്പോർട്ട് ടീം Telegram ബോട്ടിൽ മറുപടി നൽകും."
 
@@ -323,11 +319,11 @@ msgstr "തീയതി"
 msgid "To date (optional)"
 msgstr "അവസാന തീയതി (ഐച്ഛികം)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "വായിക്കാത്ത സന്ദേശങ്ങൾ"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "പരമാവധി 5 ഫയലുകൾ, ആകെ 50 MB"
 
@@ -339,15 +335,15 @@ msgstr "പുതുക്കുന്നു..."
 msgid "User Not Found"
 msgstr "ഉപയോക്താവിനെ കണ്ടെത്തിയില്ല"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "സന്ദേശം എഴുതുക"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "നിങ്ങളുടെ സന്ദേശം എഴുതുക..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "നിങ്ങൾ"
 
@@ -355,6 +351,6 @@ msgstr "നിങ്ങൾ"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "നിങ്ങൾ സിസ്റ്റത്തിൽ രജിസ്റ്റർ ചെയ്തിട്ടില്ല. ദയവായി ആദ്യം ടെലിഗ്രാം ബോട്ട് വഴി രജിസ്റ്റർ ചെയ്യുക."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "നിങ്ങളുടെ അഭ്യർത്ഥന"

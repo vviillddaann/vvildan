@@ -11,7 +11,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "قبول ٿيل"
 
@@ -35,11 +35,11 @@ msgstr "آمد شهر"
 msgid "Arrival country"
 msgstr "آمد ملڪ"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "فوٽو يا وڊيو ڳنڍيو"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Back"
 msgstr "پوئتي"
 
@@ -75,7 +75,7 @@ msgstr "تبصرو"
 msgid "Completed"
 msgstr "مڪمل ٿيو"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "رابطو ڪيو ويو"
 
@@ -83,7 +83,7 @@ msgstr "رابطو ڪيو ويو"
 msgid "Could not load your matches."
 msgstr "توهان جا ميچ لوڊ نه ٿي سگهيا."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "توهان جا پيغام لوڊ نه ٿي سگهيا."
 
@@ -91,7 +91,7 @@ msgstr "توهان جا پيغام لوڊ نه ٿي سگهيا."
 msgid "Could not load your requests."
 msgstr "توھان جون درخواستون لوڊ نه ٿي سگھيون."
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "توهان جو پيغام موڪلي نه سگهيو."
 
@@ -107,7 +107,7 @@ msgstr "ملڪ يا شهر"
 msgid "Courier"
 msgstr "ڪوريئر"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. سڀ حق ۽ واسطا محفوظ آهن."
 
@@ -159,7 +159,7 @@ msgstr "فارم جمع ڪرايو!"
 msgid "From date"
 msgstr "تاريخ کان"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Help"
 msgstr "مدد"
 
@@ -175,19 +175,15 @@ msgstr "لوڊ ٿي رهيو آهي..."
 msgid "Looking for courier"
 msgstr "ڪوريئر جي ڳولا"
 
-#: src/i18n.js:97
-msgid "Matched with"
-msgstr "سان ميچ ٿيو"
-
 #: src/i18n.js:93
 msgid "Matches"
 msgstr "ميچ"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "ڏانهن پيغام"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "پيغام"
 
@@ -227,7 +223,7 @@ msgstr "اڃا تائين ڪو ميچ ناهي."
 msgid "no matching cities found, try to write in english"
 msgstr "ڪو به ملندڙ شهر نه مليو، انگريزي ۾ لکڻ جي ڪوشش ڪريو"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "اڃا تائين ڪوبه پيغام ناهي."
 
@@ -235,7 +231,7 @@ msgstr "اڃا تائين ڪوبه پيغام ناهي."
 msgid "No requests with this status."
 msgstr "هن اسٽيٽس سان ڪا به درخواست ناهي."
 
-#: src/i18n.js:121
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "صرف فوٽو ۽ وڊيو ڳنڍي سگهجن ٿا"
 
@@ -263,7 +259,7 @@ msgstr "مهرباني ڪري فهرست مان روانگي ۽ پهچڻ جا ش
 msgid "Previous"
 msgstr "پويون"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "تجويز ڪيل"
 
@@ -271,7 +267,7 @@ msgstr "تجويز ڪيل"
 msgid "Reactivate request"
 msgstr "درخواست ٻيهر فعال ڪريو"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "رد ٿيل"
 
@@ -283,11 +279,11 @@ msgstr "هٽايو"
 msgid "Request pagination"
 msgstr "صفحو جي درخواست ڪريو"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Role"
 msgstr "ڪردار"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Send"
 msgstr "موڪليو"
 
@@ -295,11 +291,11 @@ msgstr "موڪليو"
 msgid "Sender"
 msgstr "موڪليندڙ"
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "موڪلي رهيو آهي..."
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "موڪليو ويو. سپورٽ ٽيم Telegram بوٽ ۾ جواب ڏيندي."
 
@@ -323,11 +319,11 @@ msgstr "تاريخ تائين"
 msgid "To date (optional)"
 msgstr "آخري تاريخ (اختياري)"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "اڻ پڙهيل پيغام"
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "وڌ ۾ وڌ 5 فائلون، ڪل 50 MB"
 
@@ -339,15 +335,15 @@ msgstr "اپڊيٽ ٿي رهيو آهي..."
 msgid "User Not Found"
 msgstr "استعمال ڪندڙ نه مليو"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "پيغام لکو"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "پنهنجو پيغام لکو..."
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "You"
 msgstr "توهان"
 
@@ -355,6 +351,6 @@ msgstr "توهان"
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "توهان سسٽم ۾ رجسٽر ٿيل نه آهيو. مھرباني ڪري رجسٽر ٿيو ٽيليگرام بوٽ ذريعي."
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "توهان جي درخواست"
