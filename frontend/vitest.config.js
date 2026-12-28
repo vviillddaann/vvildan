@@ -2,9 +2,10 @@ import { defineConfig, mergeConfig } from 'vitest/config'
 import viteConfig from './vite.config.js'
 
 export default mergeConfig(viteConfig, defineConfig({
-  // A developer's local .env must not change what the tests exercise.
+  // A developer's local .env or shell must not change what the tests exercise.
   envDir: false,
   test: {
+    env: { VITE_DEV_ENV: '', VITE_API_URL: '' },
     environment: 'jsdom',
     include: ['tests/**/*.test.jsx'],
     setupFiles: './tests/setup.js',

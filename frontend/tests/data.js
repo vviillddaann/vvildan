@@ -1,6 +1,8 @@
 // Test data shaped like the API's responses (the `schemas.py` files in `src/`).
-export const kazan = { id: 1, name: 'Kazan', country_id: 1, country_name: 'Russia' }
-export const dubai = { id: 2, name: 'Dubai', country_id: 2, country_name: 'UAE' }
+export const kazan = { id: 1, name: 'Kazan', country_name: 'Russia' }
+export const dubai = { id: 2, name: 'Dubai', country_name: 'UAE' }
+// The city search also tells which country a city is in; a request's cities do not.
+export const searchResult = (city) => ({ ...city, country_id: city.id })
 
 export const request = (fields = {}) => ({
   id: 7,

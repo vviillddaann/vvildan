@@ -54,6 +54,21 @@ describe('my requests', () => {
     expect(calls.find((call) => call.route.startsWith('PATCH')).body).toEqual({ status: 'cancelled' })
     await user.click(within(details).getByRole('button', { name: 'Close' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /#7/ })).toHaveTextContent('Cancelled')
+  })
+
+  it('renews an expired sign-in and loads the requests', async () => {
+    const calls = fakeBackend({
+      'GET /api/requests': ({ authorization }) => (
+        authorization === 'Bearer new-token' ? page([request()]) : failure(401)
+      ),
+      'POST /api/auth/refresh': { access_token: 'new-token' },
+    })
+    await openMyRequests()
+
+    expect(await screen.findByRole('button', { name: /#7/ })).toBeInTheDocument()
+    expect(listings(calls).map((call) => call.authorization))
+      .toEqual(['Bearer test-token', 'Bearer new-token'])
   })
 
   it('asks the server for the chosen status and page', async () => {

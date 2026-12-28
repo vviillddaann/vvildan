@@ -2,7 +2,7 @@ import { screen, waitFor } from '@testing-library/react'
 import { addDays, format } from 'date-fns'
 import { describe, expect, it } from 'vitest'
 import { failure, fakeBackend } from './backend'
-import { dubai, kazan, request } from './data'
+import { dubai, kazan, request, searchResult } from './data'
 import { renderApp } from './render'
 
 // The date pickers refuse past days, so the dates are counted from today.
@@ -11,9 +11,9 @@ const inTwelveDays = addDays(new Date(), 12)
 const typed = (date) => format(date, 'MM/dd/yyyy')
 const sent = (date) => format(date, 'yyyy-MM-dd')
 
-const search = ({ params }) => [kazan, dubai].filter(
-  (city) => city.name.toLowerCase().startsWith(params.q.toLowerCase()),
-)
+const search = ({ params }) => [kazan, dubai]
+  .filter((city) => city.name.toLowerCase().startsWith(params.q.toLowerCase()))
+  .map(searchResult)
 
 const creations = (calls) => calls.filter((call) => call.route === 'POST /api/requests')
 
@@ -27,6 +27,8 @@ async function enterDate(user, field, date) {
   await user.keyboard('{Escape}')
 }
 
+const addAnother = (field) => screen.queryByRole('button', { name: `${field}: Country or city` })
+
 const submit = (user) => user.click(screen.getByRole('button', { name: 'Submit request' }))
 
 describe('new request', () => {
@@ -38,6 +40,9 @@ describe('new request', () => {
     await enterDate(user, 'To date', inTwelveDays)
     await chooseCity(user, 'Departure', kazan)
     await chooseCity(user, 'Arrival', dubai)
+    expect(calls.find((call) => call.route === 'GET /api/search').params)
+      .toEqual({ q: 'Kaz', language: 'en' })
+    expect(addAnother('Departure')).toBeInTheDocument()
     await user.type(screen.getByLabelText('Baggage comments'), 'Documents')
     await submit(user)
 
@@ -69,7 +74,8 @@ describe('new request', () => {
     await enterDate(user, 'Date', inTenDays)
     await chooseCity(user, 'Departure', kazan)
     await chooseCity(user, 'Arrival', dubai)
-    expect(screen.queryByRole('combobox', { name: 'Departure' })).not.toBeInTheDocument()
+    expect(addAnother('Departure')).not.toBeInTheDocument()
+    expect(addAnother('Arrival')).not.toBeInTheDocument()
     await submit(user)
 
     await waitFor(() => expect(creations(calls)).toHaveLength(1))

@@ -1,9 +1,11 @@
 // A stand-in for the API. It replaces only the network layer of `src/api.js`, so the app's
 // own URLs, parameters, bodies and interceptors stay under test.
-import { AxiosError } from 'axios'
+import axios, { AxiosError } from 'axios'
 import api from '../src/api'
 
-const realAdapter = api.defaults.adapter
+// `src/api.js` renews the token through the plain `axios`, so both are replaced.
+const clients = [api, axios]
+const realAdapters = clients.map((client) => client.defaults.adapter)
 let unexpected = []
 
 class Failure {
@@ -30,7 +32,7 @@ const emptyRoutes = {
 export function fakeBackend(routes = {}) {
   const calls = []
   const allRoutes = { ...emptyRoutes, ...routes }
-  api.defaults.adapter = async (config) => {
+  const adapter = async (config) => {
     const call = {
       route: `${config.method.toUpperCase()} ${config.url}`,
       params: config.params,
@@ -51,11 +53,12 @@ export function fakeBackend(routes = {}) {
     }
     return { ...response, data: structuredClone(result) }
   }
+  clients.forEach((client) => { client.defaults.adapter = adapter })
   return calls
 }
 
 export function resetBackend() {
-  api.defaults.adapter = realAdapter
+  clients.forEach((client, index) => { client.defaults.adapter = realAdapters[index] })
   const requests = unexpected
   unexpected = []
   return requests
