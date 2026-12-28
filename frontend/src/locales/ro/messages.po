@@ -319,6 +319,10 @@ msgstr "Până în prezent"
 msgid "To date (optional)"
 msgstr "Data de încheiere (opțional)"
 
+#: src/i18n.js:120
+msgid "Too many messages. Try again later"
+msgstr "Prea multe mesaje. Încercați din nou mai târziu"
+
 #: src/i18n.js:110
 msgid "Unread messages"
 msgstr "Mesaje necitite"

@@ -319,6 +319,10 @@ msgstr "Har zuwa yau"
 msgid "To date (optional)"
 msgstr "Zuwa kwanan wata (na zaɓi)"
 
+#: src/i18n.js:120
+msgid "Too many messages. Try again later"
+msgstr "Saƙonni sun yi yawa. A sake gwadawa daga baya"
+
 #: src/i18n.js:110
 msgid "Unread messages"
 msgstr "Saƙonnin da ba a karanta ba"

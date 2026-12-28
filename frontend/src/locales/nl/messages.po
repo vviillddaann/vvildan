@@ -319,6 +319,10 @@ msgstr "Tot op heden"
 msgid "To date (optional)"
 msgstr "Einddatum (optioneel)"
 
+#: src/i18n.js:120
+msgid "Too many messages. Try again later"
+msgstr "Te veel berichten. Probeer het later opnieuw"
+
 #: src/i18n.js:110
 msgid "Unread messages"
 msgstr "Ongelezen berichten"

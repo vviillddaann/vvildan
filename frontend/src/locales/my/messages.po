@@ -319,6 +319,10 @@ msgstr "ယနေ့အထိ"
 msgid "To date (optional)"
 msgstr "နောက်ဆုံးရက် (ရွေးချယ်နိုင်)"
 
+#: src/i18n.js:120
+msgid "Too many messages. Try again later"
+msgstr "မက်ဆေ့ချ် များလွန်းနေပါသည်။ နောက်မှ ထပ်ကြိုးစားပါ"
+
 #: src/i18n.js:110
 msgid "Unread messages"
 msgstr "မဖတ်ရသေးသော မက်ဆေ့ချ်များ"

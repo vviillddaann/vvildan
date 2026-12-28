@@ -12,6 +12,7 @@ if cfg.MODE != "TEST":
 
 from src.database import Base, User, async_session_maker, engine  # noqa: E402
 from src.main import app  # noqa: E402
+from src.support import limits  # noqa: E402
 from tests.factories import FactoryNamespace, build_factory_namespace  # noqa: E402
 
 
@@ -29,6 +30,12 @@ async def database() -> AsyncIterator[None]:
     async with engine.begin() as connection:
         await connection.run_sync(Base.metadata.drop_all)
     await engine.dispose()
+
+
+@pytest_asyncio.fixture(autouse=True)
+async def support_limits() -> None:
+    """Every test has a user with the same ID, so what one sent must not count in the next."""
+    limits.clear()
 
 
 @pytest_asyncio.fixture(scope="function")

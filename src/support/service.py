@@ -18,7 +18,8 @@ HEADING = "🆘 Help request (web app)"
 DELIVERY_TIMEOUT_SECONDS = 2100
 
 
-async def send_support_message(user: User, form: schemas.SupportForm) -> None:
+async def send_support_message(user: User, form: schemas.SupportForm):
+    """Check the message and return the task that delivers it, which outlives the request."""
     # A topic belongs to a Telegram chat, so support has nowhere to reply to anyone else.
     if user.tg_id is None:
         raise HTTPException(status.HTTP_409_CONFLICT, "Support needs a Telegram account")
@@ -26,13 +27,14 @@ async def send_support_message(user: User, form: schemas.SupportForm) -> None:
     if not form.body:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Message cannot be empty")
     # Before the files are read into memory.
-    limits.reserve(user.id)
+    limits.reserve_room(user.id)
     try:
         delivery = await _start_delivery(user, form)
     except Exception:
-        limits.release(user.id)
+        limits.release_room(user.id)
         raise
-    delivery.add_done_callback(lambda _: limits.release(user.id))
+    delivery.add_done_callback(lambda _: limits.release_room(user.id))
+    return delivery
 
 
 async def _start_delivery(user: User, form: schemas.SupportForm):
