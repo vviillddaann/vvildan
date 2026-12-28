@@ -1,10 +1,10 @@
 ---
 name: logs
-description: Check production without changing it. Reports the state of each service on the VPS and the recent errors in its logs, with users' data masked. Use when the user asks how production is doing, whether it is up, or what its logs say. To repair a problem use the fix skill.
+description: Check the development VPS without changing it. Reports the state of each service on the VPS and the recent errors in its logs, with users' data masked. Use when the user asks how the development VPS or site is doing, whether it is up, or what its logs say. To repair a problem use the fix skill.
 argument-hint: "[period, e.g. 2h or 7d] [regex]"
 ---
 
-# Check production
+# Check the development VPS
 
 The input is `$ARGUMENTS`: an optional period (`30m`, `2h`, `7d`; `24h` if none is given) and an
 optional regex for other lines to show.
