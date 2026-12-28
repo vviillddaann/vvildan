@@ -10,6 +10,7 @@ use a web app, both as a Telegram Mini App and in the browser. Development site:
 ## Development and production
 
 - The VPS in this file runs the `dev` branch and serves the development site. No real users use it.
+  It is open to the internet all the same, so it keeps `MODE=PROD`.
 - Production is on another VPS, which the user manages by hand. Claude has no access to it and no
   information about it.
 - Claude works only with the `dev` branch and the development VPS: task branches start from `dev`
@@ -187,8 +188,8 @@ installed version and need `uv sync` first.
 - Validate every change. Cover new behaviour and fixed bugs with tests. Where pytest cannot reach,
   add another kind of check: PostgreSQL queries and migrations against the compose database, UI in
   the running app, scripts and config by running them locally (compose stack, dry run, syntax
-  check), never against the VPS, its data or its Telegram bot: run `bot` or
-  `api` only with a test `BOT_TOKEN`. If no check exists, build one. In the pull request, say what
+  check), never against the VPS or production, their data or their Telegram bots: run
+  `bot` or `api` only with a test `BOT_TOKEN`. If no check exists, build one. In the pull request, say what
   was verified and what was not.
 - For a task, commit, push and open the pull request without asking. A `low` risk change is then
   merged and deployed, with no link sent. For `medium` and `high`, send the pull request link, adding

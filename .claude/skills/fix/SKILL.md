@@ -16,6 +16,9 @@ The input is `$ARGUMENTS`: a card title or a description of what is broken.
 
 ## 2. Collect evidence
 
+The logs and services here are the development VPS's. For a bug seen in production, ask the user
+for the evidence: nothing on the VPS shows what happened there.
+
 - VPS logs: `sh .claude/skills/fix/logs.sh [since] [regex]` shows the VPS Nginx logs and the
   Docker logs of every service. Read logs through this script, which masks secrets, contacts and users' data.
   Docker logs start at the last deploy, so read them before deploying; Nginx logs go back further.

@@ -1,7 +1,7 @@
 #!/bin/sh
-# Errors from production: the VPS Nginx logs and the Docker container logs, with secrets and
+# Errors from the development VPS: the Nginx logs and the Docker container logs, with secrets and
 # users' data masked. Masking and filtering run locally, so only the masked lines are printed.
-# Agents read production logs through this script only. Patterns cannot catch every name or free
+# Agents read the VPS logs through this script only. Patterns cannot catch every name or free
 # text in an unexpected message.
 #
 #   sh .claude/skills/fix/logs.sh            # last 24 hours
