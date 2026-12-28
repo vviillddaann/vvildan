@@ -34,8 +34,6 @@ case "${1:-}" in
         if [ "$empty" = t ]; then
             compose exec -T db sh -c 'pg_restore --single-transaction --exit-on-error \
                 --no-owner --no-acl -U "$POSTGRES_USER" -d "$POSTGRES_DB"' <backups/cities.dump
-            # Only the names are wanted from it.
-            echo 'DELETE FROM refresh_tokens; DELETE FROM users;' | sql
         fi
 
         # `frontend` brings up `api` with it, but not `bot`.

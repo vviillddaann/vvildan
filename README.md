@@ -100,12 +100,14 @@ app's list of languages. The image holds the scripts as of the last build.
 
 ### Location data
 
-A new database gets its countries and cities from `backups/cities.dump`: [restore](#database-restore)
-it before the API starts for the first time. The scripts below add cities, translated names
-(GeoNames and Wikidata) and populations ([GeoNames](https://www.geonames.org/), CC BY 4.0, and
-Wikidata). GeoNames downloads are cached in `data/geonames/` (ignored by git) and Wikidata ones in
-`data/wikidata/` (committed). `--dry-run` rolls back the database changes, but still writes the
-downloads and caches.
+A new database gets its countries and cities from `backups/cities.dump`:
+[restore](#database-restore) it before the API starts for the first time. The repository is public,
+so this dump and `backups/airports.dump` hold rows of location tables only, and a test fails on any
+other. To make one again, give `pg_dump -Fc` an `--exclude-table-data` for every other table. The
+scripts below add cities, translated names (GeoNames and Wikidata) and populations
+([GeoNames](https://www.geonames.org/), CC BY 4.0, and Wikidata). GeoNames downloads are cached in
+`data/geonames/` (ignored by git) and Wikidata ones in `data/wikidata/` (committed). `--dry-run`
+rolls back the database changes, but still writes the downloads and caches.
 
 **`import_cities.py`** adds the countries and cities of the large and international airports listed
 by [OurAirports](https://ourairports.com/data/), and gives countries their OurAirports names and ISO
@@ -289,7 +291,7 @@ works on a database that got its cities from `backups/cities.dump` or `backups/a
    from `sqlalchemy`.
 2. Create and apply the migration, as in [Changing models](#changing-models).
 3. Load the airports, then their names. One `pg_restore` of both tables loads the names first and
-   fails. Don't restore the whole dump over a database in use: that replaces its users too.
+   fails. Don't restore the whole dump over a database in use: that removes its users.
 
    ```sh
    for table in airports airport_names; do
