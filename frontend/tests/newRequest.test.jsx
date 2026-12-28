@@ -98,6 +98,27 @@ describe('new request', () => {
     })
   })
 
+  it('keeps the comment within what the API accepts', async () => {
+    const calls = fakeBackend({
+      'GET /api/search': search,
+      'POST /api/requests': request(),
+    })
+    const user = renderApp()
+    // The longest comment `RequestCreateSchema` takes.
+    const longest = 'a'.repeat(512)
+
+    await enterDate(user, 'From date', inTenDays)
+    await chooseCity(user, 'Departure city', kazan)
+    await chooseCity(user, 'Arrival city', dubai)
+    await user.click(screen.getByLabelText('Baggage comments'))
+    await user.paste(`${longest}b`)
+    expect(screen.getByLabelText('Baggage comments')).toHaveValue(longest)
+    await submit(user)
+
+    await waitFor(() => expect(creations(calls)).toHaveLength(1))
+    expect(creations(calls)[0].body.baggageComments).toBe(longest)
+  })
+
   it('asks a sender for a date before sending anything', async () => {
     const calls = fakeBackend({ 'GET /api/search': search })
     const user = renderApp()
