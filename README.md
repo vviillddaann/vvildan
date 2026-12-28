@@ -19,9 +19,27 @@ docker compose down
 docker compose down --volumes  # also deletes the local PostgreSQL data
 ```
 
+## Server logs
+
 The services log to the systemd journal, which keeps their lines after `docker compose down`:
 `journalctl CONTAINER_NAME=courier-api-1` reads them, with `sudo` if it shows nothing. On a host
 without systemd, such as Docker Desktop, set `LOG_DRIVER=json-file` in `.env`.
+
+Logs hold users' data, so a server keeps them for about 14 days
+([`deploy/journald/retention.conf`](deploy/journald/retention.conf)). A deploy does not install
+this setting: do it once on each server, from the project folder. It applies to the server's whole
+journal, and entries past the limit are deleted for good.
+
+```sh
+sudo install -D -m 644 deploy/journald/retention.conf /etc/systemd/journald.conf.d/courier-retention.conf
+sudo systemctl restart systemd-journald
+```
+
+Also check on the server that:
+
+- `/var/log/journal` exists. Without it the journal is in memory, and a reboot empties it.
+- `systemctl is-active rsyslog` does not print `active`. With rsyslog running, the lines are
+  usually copied to `/var/log/syslog` too, which is kept on its own schedule.
 
 ## Database backups
 

@@ -45,7 +45,8 @@ and of every service. Read logs only through it: it masks users' data and secret
 
 The logs of `api`, `bot`, `frontend` and `db` are in the journal on the VPS, so they go back past
 the last deploy. Each section's title says when its first line in the period was written. The
-journal starts when the services began to log there, and its size limit drops the oldest lines.
+journal drops lines after about 14 days (`deploy/journald/retention.conf`), or sooner when it
+reaches its size limit.
 
 `No lines at all` means the journal has nothing from that service: it may be down, or its container
 may log elsewhere. `sh .claude/skills/fix/logs.sh --running 24h` reads the running containers,
