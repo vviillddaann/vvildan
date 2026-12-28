@@ -11,15 +11,15 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:99
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "လက်ခံပြီး"
 
-#: src/i18n.js:71
+#: src/i18n.js:72
 msgid "Active"
 msgstr "လှုပ်လှုပ်ရှားရှား"
 
-#: src/i18n.js:70
+#: src/i18n.js:71
 msgid "All statuses"
 msgstr "အခြေအနေအားလုံး"
 
@@ -35,11 +35,11 @@ msgstr "ရောက်ရောက်ချင်းမြို့"
 msgid "Arrival country"
 msgstr "ဆိုက်ရောက်ဗီဇာ"
 
-#: src/i18n.js:115
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "ဓာတ်ပုံ သို့မဟုတ် ဗီဒီယို ပူးတွဲရန်"
 
-#: src/i18n.js:109
+#: src/i18n.js:110
 msgid "Back"
 msgstr "နောက်သို့"
 
@@ -47,11 +47,11 @@ msgstr "နောက်သို့"
 msgid "Baggage comments"
 msgstr "ခရီးဆောင်အိတ်မှတ်ချက်"
 
-#: src/i18n.js:79
+#: src/i18n.js:80
 msgid "Cancel request"
 msgstr "တောင်းဆိုချက်ကို ပယ်ဖျက်ရန်"
 
-#: src/i18n.js:72
+#: src/i18n.js:73
 msgid "Cancelled"
 msgstr "ဖျက်သိမ်းလိုက်သည်။"
 
@@ -63,39 +63,43 @@ msgstr "မြို့ကို အရင်ရွေးပါ။"
 msgid "Choose a country first"
 msgstr "နိုင်ငံကို အရင်ရွေးပါ။"
 
-#: src/i18n.js:83
+#: src/i18n.js:84
 msgid "Close"
 msgstr "ပိတ်လိုက်"
 
-#: src/i18n.js:84
+#: src/i18n.js:85
 msgid "Comment"
 msgstr "မှတ်ချက်"
 
-#: src/i18n.js:73
+#: src/i18n.js:74
 msgid "Completed"
 msgstr "ပြီးသွားပြီ"
 
-#: src/i18n.js:98
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "ဆက်သွယ်ပြီး"
 
-#: src/i18n.js:95
+#: src/i18n.js:96
 msgid "Could not load your matches."
 msgstr "သင့်ကိုက်ညီမှုများကို ဖွင့်၍မရပါ။"
 
-#: src/i18n.js:112
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "သင့်မက်ဆေ့ချ်များကို ဖွင့်၍မရပါ။"
 
-#: src/i18n.js:78
+#: src/i18n.js:79
 msgid "Could not load your requests."
 msgstr "သင့်တောင်းဆိုချက်များကို တင်၍မရပါ။"
 
-#: src/i18n.js:113
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "သင့်မက်ဆေ့ချ်ကို ပို့၍မရပါ။"
 
-#: src/i18n.js:82
+#: src/i18n.js:67
+msgid "Could not submit your request."
+msgstr "သင့်တောင်းဆိုချက်ကို တင်၍မရပါ။"
+
+#: src/i18n.js:83
 msgid "Could not update this request."
 msgstr "ဤတောင်းဆိုချက်ကို အပ်ဒိတ်လုပ်၍ မရပါ။"
 
@@ -107,11 +111,11 @@ msgstr "ဤတောင်းဆိုချက်ကို အပ်ဒိတ�
 msgid "Courier"
 msgstr "ချော"
 
-#: src/i18n.js:118
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. မူပိုင်ခွင့်များ ရယူထားသည်။"
 
-#: src/i18n.js:85
+#: src/i18n.js:86
 msgid "Created"
 msgstr "ဖန်တီးခဲ့သည်။"
 
@@ -143,7 +147,7 @@ msgstr "နိုင်ငံတစ်ခုဝင်ပါ။"
 msgid "Enter or choose a city"
 msgstr "ဝင်ပါ သို့မဟုတ် မြို့ကို ရွေးပါ။"
 
-#: src/i18n.js:74
+#: src/i18n.js:75
 msgid "Expired"
 msgstr "သက်တမ်းကုန်သွားပြီ"
 
@@ -159,11 +163,11 @@ msgstr "ဖောင်တင်ပြီးပါပြီ။"
 msgid "From date"
 msgstr "ရက်စွဲမှ"
 
-#: src/i18n.js:114
+#: src/i18n.js:115
 msgid "Help"
 msgstr "အကူအညီ"
 
-#: src/i18n.js:76
+#: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "ခရီးဆောင်အိတ် ယူသွားမည်"
 
@@ -171,19 +175,19 @@ msgstr "ခရီးဆောင်အိတ် ယူသွားမည်"
 msgid "Loading..."
 msgstr "ဖွင့်နေသည်..."
 
-#: src/i18n.js:75
+#: src/i18n.js:76
 msgid "Looking for courier"
 msgstr "ပို့ဆောင်သူ ရှာနေသည်"
 
-#: src/i18n.js:92
+#: src/i18n.js:93
 msgid "Matches"
 msgstr "ကိုက်ညီမှုများ"
 
-#: src/i18n.js:104
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "သို့ မက်ဆေ့ချ်"
 
-#: src/i18n.js:102
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "မက်ဆေ့ချ်များ"
 
@@ -195,19 +199,19 @@ msgstr "dd/mm/yyyy"
 msgid "MM/dd/yyyy"
 msgstr "dd/MM/yyyy"
 
-#: src/i18n.js:69
+#: src/i18n.js:70
 msgid "My Requests"
 msgstr "ကျွန်ုပ်၏တောင်းဆိုမှုများ"
 
-#: src/i18n.js:91
+#: src/i18n.js:92
 msgid "New"
 msgstr "အသစ်"
 
-#: src/i18n.js:93
+#: src/i18n.js:94
 msgid "New matches"
 msgstr "ကိုက်ညီမှုအသစ်များ"
 
-#: src/i18n.js:89
+#: src/i18n.js:90
 msgid "Next"
 msgstr "နောက်တစ်ခု"
 
@@ -215,7 +219,7 @@ msgstr "နောက်တစ်ခု"
 msgid "No end date"
 msgstr "ပြီးဆုံးရက် မရှိပါ"
 
-#: src/i18n.js:94
+#: src/i18n.js:95
 msgid "No matches yet."
 msgstr "ကိုက်ညီမှု မရှိသေးပါ။"
 
@@ -223,19 +227,19 @@ msgstr "ကိုက်ညီမှု မရှိသေးပါ။"
 msgid "no matching cities found, try to write in english"
 msgstr "ကိုက်ညီသောမြို့ မတွေ့ပါ၊ အင်္ဂလိပ်လို ရေးကြည့်ပါ"
 
-#: src/i18n.js:111
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "မက်ဆေ့ချ် မရှိသေးပါ။"
 
-#: src/i18n.js:77
+#: src/i18n.js:78
 msgid "No requests with this status."
 msgstr "ဤအခြေအနေအတွက် တောင်းဆိုချက်မရှိပါ။"
 
-#: src/i18n.js:119
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "ဓာတ်ပုံနှင့် ဗီဒီယိုများကိုသာ ပူးတွဲနိုင်သည်"
 
-#: src/i18n.js:90
+#: src/i18n.js:91
 msgid "Page"
 msgstr "စာမျက်နှာ"
 
@@ -255,19 +259,19 @@ msgstr "ကျေးဇူးပြု၍ ကုန်ဆုံးရက်က�
 msgid "Please select departure and arrival cities from the list"
 msgstr "စာရင်းမှ ထွက်ခွာမည့်မြို့နှင့် ရောက်ရှိမည့်မြို့ကို ရွေးပါ"
 
-#: src/i18n.js:88
+#: src/i18n.js:89
 msgid "Previous"
 msgstr "အရင်"
 
-#: src/i18n.js:97
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "အဆိုပြုထားသည်"
 
-#: src/i18n.js:80
+#: src/i18n.js:81
 msgid "Reactivate request"
 msgstr "တောင်းဆိုချက်ကို ပြန်လည်အသက်သွင်းရန်"
 
-#: src/i18n.js:100
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "ပယ်ချပြီး"
 
@@ -275,15 +279,15 @@ msgstr "ပယ်ချပြီး"
 msgid "Remove"
 msgstr "ဖယ်ရှားရန်"
 
-#: src/i18n.js:87
+#: src/i18n.js:88
 msgid "Request pagination"
 msgstr "အမည်စာရင်းတောင်းဆိုပါ။"
 
-#: src/i18n.js:101
+#: src/i18n.js:102
 msgid "Role"
 msgstr "အခန်းကဏ္ဍ"
 
-#: src/i18n.js:106
+#: src/i18n.js:107
 msgid "Send"
 msgstr "ပို့ရန်"
 
@@ -291,15 +295,15 @@ msgstr "ပို့ရန်"
 msgid "Sender"
 msgstr "ပေးပို့သူ"
 
-#: src/i18n.js:107
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "ပို့နေသည်..."
 
-#: src/i18n.js:117
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "ပို့ပြီးပါပြီ။ အကူအညီအဖွဲ့က Telegram bot တွင် ပြန်ကြားပါမည်။"
 
-#: src/i18n.js:86
+#: src/i18n.js:87
 msgid "Status"
 msgstr "အဆင့်အတန်း"
 
@@ -319,42 +323,42 @@ msgstr "ယနေ့အထိ"
 msgid "To date (optional)"
 msgstr "နောက်ဆုံးရက် (ရွေးချယ်နိုင်)"
 
-#: src/i18n.js:120
+#: src/i18n.js:121
 msgid "Too many messages. Try again later"
 msgstr "မက်ဆေ့ချ် များလွန်းနေပါသည်။ နောက်မှ ထပ်ကြိုးစားပါ"
 
-#: src/i18n.js:110
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "မဖတ်ရသေးသော မက်ဆေ့ချ်များ"
 
-#: src/i18n.js:116
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "ဖိုင် 5 ခုအထိ၊ စုစုပေါင်း 50 MB"
 
-#: src/i18n.js:81
+#: src/i18n.js:82
 msgid "Updating..."
 msgstr "အပ်ဒိတ်လုပ်နေသည်..."
 
-#: src/i18n.js:67
+#: src/i18n.js:68
 msgid "User Not Found"
 msgstr "အသုံးပြုသူ ရှာမတွေ့ပါ။"
 
-#: src/i18n.js:103
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "မက်ဆေ့ချ်ရေးရန်"
 
-#: src/i18n.js:105
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "သင့်မက်ဆေ့ချ်ကို ရေးပါ..."
 
-#: src/i18n.js:108
+#: src/i18n.js:109
 msgid "You"
 msgstr "သင်"
 
-#: src/i18n.js:68
+#: src/i18n.js:69
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "သင်သည် စနစ်တွင် စာရင်းသွင်းမထားပါ။ ကျေးဇူးပြု၍ Telegram bot မှတဆင့် စာရင်းသွင်းပါ။"
 
-#: src/i18n.js:96
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "သင့်တောင်းဆိုချက်"

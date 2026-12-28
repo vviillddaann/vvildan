@@ -11,15 +11,15 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:99
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "Aceptado"
 
-#: src/i18n.js:71
+#: src/i18n.js:72
 msgid "Active"
 msgstr "Activo"
 
-#: src/i18n.js:70
+#: src/i18n.js:71
 msgid "All statuses"
 msgstr "Todos los estados"
 
@@ -35,11 +35,11 @@ msgstr "Ciudad de llegada"
 msgid "Arrival country"
 msgstr "País de llegada"
 
-#: src/i18n.js:115
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "Adjuntar fotos o vídeos"
 
-#: src/i18n.js:109
+#: src/i18n.js:110
 msgid "Back"
 msgstr "Atrás"
 
@@ -47,11 +47,11 @@ msgstr "Atrás"
 msgid "Baggage comments"
 msgstr "Comentarios de equipaje"
 
-#: src/i18n.js:79
+#: src/i18n.js:80
 msgid "Cancel request"
 msgstr "Cancelar solicitud"
 
-#: src/i18n.js:72
+#: src/i18n.js:73
 msgid "Cancelled"
 msgstr "Cancelado"
 
@@ -63,39 +63,43 @@ msgstr "Elige una ciudad primero"
 msgid "Choose a country first"
 msgstr "Elige un país primero"
 
-#: src/i18n.js:83
+#: src/i18n.js:84
 msgid "Close"
 msgstr "Cerrar"
 
-#: src/i18n.js:84
+#: src/i18n.js:85
 msgid "Comment"
 msgstr "Comentario"
 
-#: src/i18n.js:73
+#: src/i18n.js:74
 msgid "Completed"
 msgstr "Completado"
 
-#: src/i18n.js:98
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "Contactado"
 
-#: src/i18n.js:95
+#: src/i18n.js:96
 msgid "Could not load your matches."
 msgstr "No se pudieron cargar tus coincidencias."
 
-#: src/i18n.js:112
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "No se pudieron cargar tus mensajes."
 
-#: src/i18n.js:78
+#: src/i18n.js:79
 msgid "Could not load your requests."
 msgstr "No se pudieron cargar sus solicitudes."
 
-#: src/i18n.js:113
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "No se pudo enviar tu mensaje."
 
-#: src/i18n.js:82
+#: src/i18n.js:67
+msgid "Could not submit your request."
+msgstr "No se pudo enviar tu solicitud."
+
+#: src/i18n.js:83
 msgid "Could not update this request."
 msgstr "No se pudo actualizar esta solicitud."
 
@@ -107,11 +111,11 @@ msgstr "No se pudo actualizar esta solicitud."
 msgid "Courier"
 msgstr "Mensajero"
 
-#: src/i18n.js:118
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. Todos los derechos reservados."
 
-#: src/i18n.js:85
+#: src/i18n.js:86
 msgid "Created"
 msgstr "Creado"
 
@@ -143,7 +147,7 @@ msgstr "Introduce un país"
 msgid "Enter or choose a city"
 msgstr "Introduce o elige una ciudad"
 
-#: src/i18n.js:74
+#: src/i18n.js:75
 msgid "Expired"
 msgstr "Caducado"
 
@@ -159,11 +163,11 @@ msgstr "¡Formulario enviado!"
 msgid "From date"
 msgstr "Desde la fecha"
 
-#: src/i18n.js:114
+#: src/i18n.js:115
 msgid "Help"
 msgstr "Ayuda"
 
-#: src/i18n.js:76
+#: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "Llevaré equipaje"
 
@@ -171,19 +175,19 @@ msgstr "Llevaré equipaje"
 msgid "Loading..."
 msgstr "Cargando..."
 
-#: src/i18n.js:75
+#: src/i18n.js:76
 msgid "Looking for courier"
 msgstr "Buscando mensajero"
 
-#: src/i18n.js:92
+#: src/i18n.js:93
 msgid "Matches"
 msgstr "Coincidencias"
 
-#: src/i18n.js:104
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "Mensaje para"
 
-#: src/i18n.js:102
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "Mensajes"
 
@@ -195,19 +199,19 @@ msgstr "dd/mm/yyyy"
 msgid "MM/dd/yyyy"
 msgstr "dd/MM/yyyy"
 
-#: src/i18n.js:69
+#: src/i18n.js:70
 msgid "My Requests"
 msgstr "Mis solicitudes"
 
-#: src/i18n.js:91
+#: src/i18n.js:92
 msgid "New"
 msgstr "Nuevo"
 
-#: src/i18n.js:93
+#: src/i18n.js:94
 msgid "New matches"
 msgstr "Nuevas coincidencias"
 
-#: src/i18n.js:89
+#: src/i18n.js:90
 msgid "Next"
 msgstr "Siguiente"
 
@@ -215,7 +219,7 @@ msgstr "Siguiente"
 msgid "No end date"
 msgstr "Sin fecha de finalización"
 
-#: src/i18n.js:94
+#: src/i18n.js:95
 msgid "No matches yet."
 msgstr "Aún no hay coincidencias."
 
@@ -223,19 +227,19 @@ msgstr "Aún no hay coincidencias."
 msgid "no matching cities found, try to write in english"
 msgstr "No se encontraron ciudades coincidentes; intenta escribir en inglés"
 
-#: src/i18n.js:111
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "Aún no hay mensajes."
 
-#: src/i18n.js:77
+#: src/i18n.js:78
 msgid "No requests with this status."
 msgstr "No hay solicitudes con este estado."
 
-#: src/i18n.js:119
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "Solo se pueden adjuntar fotos y vídeos"
 
-#: src/i18n.js:90
+#: src/i18n.js:91
 msgid "Page"
 msgstr "Página"
 
@@ -255,19 +259,19 @@ msgstr "Por favor seleccione una fecha de finalización"
 msgid "Please select departure and arrival cities from the list"
 msgstr "Selecciona las ciudades de salida y llegada de la lista"
 
-#: src/i18n.js:88
+#: src/i18n.js:89
 msgid "Previous"
 msgstr "Anterior"
 
-#: src/i18n.js:97
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "Propuesto"
 
-#: src/i18n.js:80
+#: src/i18n.js:81
 msgid "Reactivate request"
 msgstr "Reactivar solicitud"
 
-#: src/i18n.js:100
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "Rechazado"
 
@@ -275,15 +279,15 @@ msgstr "Rechazado"
 msgid "Remove"
 msgstr "Eliminar"
 
-#: src/i18n.js:87
+#: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Solicitar paginación"
 
-#: src/i18n.js:101
+#: src/i18n.js:102
 msgid "Role"
 msgstr "Rol"
 
-#: src/i18n.js:106
+#: src/i18n.js:107
 msgid "Send"
 msgstr "Enviar"
 
@@ -291,15 +295,15 @@ msgstr "Enviar"
 msgid "Sender"
 msgstr "Remitente"
 
-#: src/i18n.js:107
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "Enviando..."
 
-#: src/i18n.js:117
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Enviado. El soporte responderá en el bot de Telegram."
 
-#: src/i18n.js:86
+#: src/i18n.js:87
 msgid "Status"
 msgstr "Estado"
 
@@ -319,42 +323,42 @@ msgstr "Hasta la fecha"
 msgid "To date (optional)"
 msgstr "Fecha final (opcional)"
 
-#: src/i18n.js:120
+#: src/i18n.js:121
 msgid "Too many messages. Try again later"
 msgstr "Demasiados mensajes. Inténtelo de nuevo más tarde"
 
-#: src/i18n.js:110
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "Mensajes no leídos"
 
-#: src/i18n.js:116
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Hasta 5 archivos, 50 MB en total"
 
-#: src/i18n.js:81
+#: src/i18n.js:82
 msgid "Updating..."
 msgstr "Actualizando..."
 
-#: src/i18n.js:67
+#: src/i18n.js:68
 msgid "User Not Found"
 msgstr "Usuario no encontrado"
 
-#: src/i18n.js:103
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "Escribir mensaje"
 
-#: src/i18n.js:105
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "Escribe tu mensaje..."
 
-#: src/i18n.js:108
+#: src/i18n.js:109
 msgid "You"
 msgstr "Tú"
 
-#: src/i18n.js:68
+#: src/i18n.js:69
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "No estás registrado en el sistema. Primero regístrese a través del bot de Telegram."
 
-#: src/i18n.js:96
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "Tu solicitud"

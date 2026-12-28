@@ -11,15 +11,15 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:99
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "Ditampa"
 
-#: src/i18n.js:71
+#: src/i18n.js:72
 msgid "Active"
 msgstr "Aktif"
 
-#: src/i18n.js:70
+#: src/i18n.js:71
 msgid "All statuses"
 msgstr "Kabeh status"
 
@@ -35,11 +35,11 @@ msgstr "Kutha rawuh"
 msgid "Arrival country"
 msgstr "Negara rawuh"
 
-#: src/i18n.js:115
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "Lampirake foto utawa video"
 
-#: src/i18n.js:109
+#: src/i18n.js:110
 msgid "Back"
 msgstr "Bali"
 
@@ -47,11 +47,11 @@ msgstr "Bali"
 msgid "Baggage comments"
 msgstr "Komentar bagasi"
 
-#: src/i18n.js:79
+#: src/i18n.js:80
 msgid "Cancel request"
 msgstr "Batalake panjaluk"
 
-#: src/i18n.js:72
+#: src/i18n.js:73
 msgid "Cancelled"
 msgstr "dibatalake"
 
@@ -63,39 +63,43 @@ msgstr "Pilih kutha dhisik"
 msgid "Choose a country first"
 msgstr "Pilih negara dhisik"
 
-#: src/i18n.js:83
+#: src/i18n.js:84
 msgid "Close"
 msgstr "Nutup"
 
-#: src/i18n.js:84
+#: src/i18n.js:85
 msgid "Comment"
 msgstr "Komentar"
 
-#: src/i18n.js:73
+#: src/i18n.js:74
 msgid "Completed"
 msgstr "Rampung"
 
-#: src/i18n.js:98
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "Wis dikontak"
 
-#: src/i18n.js:95
+#: src/i18n.js:96
 msgid "Could not load your matches."
 msgstr "Ora bisa mbukak kecocokan sampeyan."
 
-#: src/i18n.js:112
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "Pesen sampeyan ora bisa dimuat."
 
-#: src/i18n.js:78
+#: src/i18n.js:79
 msgid "Could not load your requests."
 msgstr "Ora bisa mbukak panjalukan sampeyan."
 
-#: src/i18n.js:113
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "Pesen sampeyan ora bisa dikirim."
 
-#: src/i18n.js:82
+#: src/i18n.js:67
+msgid "Could not submit your request."
+msgstr "Panjaluk sampeyan ora bisa dikirim."
+
+#: src/i18n.js:83
 msgid "Could not update this request."
 msgstr "Panjaluk iki ora bisa dianyari."
 
@@ -107,11 +111,11 @@ msgstr "Panjaluk iki ora bisa dianyari."
 msgid "Courier"
 msgstr "Kurir"
 
-#: src/i18n.js:118
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. Kabeh hak dilindhungi."
 
-#: src/i18n.js:85
+#: src/i18n.js:86
 msgid "Created"
 msgstr "Digawe"
 
@@ -143,7 +147,7 @@ msgstr "Ketik negara"
 msgid "Enter or choose a city"
 msgstr "Ketik utawa pilih kutha"
 
-#: src/i18n.js:74
+#: src/i18n.js:75
 msgid "Expired"
 msgstr "kadaluwarsa"
 
@@ -159,11 +163,11 @@ msgstr "Formulir dikirim!"
 msgid "From date"
 msgstr "Saka tanggal"
 
-#: src/i18n.js:114
+#: src/i18n.js:115
 msgid "Help"
 msgstr "Pitulung"
 
-#: src/i18n.js:76
+#: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "Aku bakal nggawa bagasi"
 
@@ -171,19 +175,19 @@ msgstr "Aku bakal nggawa bagasi"
 msgid "Loading..."
 msgstr "Ngemot..."
 
-#: src/i18n.js:75
+#: src/i18n.js:76
 msgid "Looking for courier"
 msgstr "Nggoleki kurir"
 
-#: src/i18n.js:92
+#: src/i18n.js:93
 msgid "Matches"
 msgstr "Kecocokan"
 
-#: src/i18n.js:104
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "Pesen kanggo"
 
-#: src/i18n.js:102
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "Pesen"
 
@@ -195,19 +199,19 @@ msgstr "dd/mm/yyyy"
 msgid "MM/dd/yyyy"
 msgstr "dd/MM/yyyy"
 
-#: src/i18n.js:69
+#: src/i18n.js:70
 msgid "My Requests"
 msgstr "Panjalukku"
 
-#: src/i18n.js:91
+#: src/i18n.js:92
 msgid "New"
 msgstr "Anyar"
 
-#: src/i18n.js:93
+#: src/i18n.js:94
 msgid "New matches"
 msgstr "Kecocokan anyar"
 
-#: src/i18n.js:89
+#: src/i18n.js:90
 msgid "Next"
 msgstr "Sabanjure"
 
@@ -215,7 +219,7 @@ msgstr "Sabanjure"
 msgid "No end date"
 msgstr "Ora ana tanggal pungkasan"
 
-#: src/i18n.js:94
+#: src/i18n.js:95
 msgid "No matches yet."
 msgstr "Durung ana kecocokan."
 
@@ -223,19 +227,19 @@ msgstr "Durung ana kecocokan."
 msgid "no matching cities found, try to write in english"
 msgstr "Ora ana kutha sing cocog, coba tulis nganggo basa Inggris"
 
-#: src/i18n.js:111
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "Durung ana pesen."
 
-#: src/i18n.js:77
+#: src/i18n.js:78
 msgid "No requests with this status."
 msgstr "Ora ana panjaluk karo status iki."
 
-#: src/i18n.js:119
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "Mung foto lan video sing bisa dilampirake"
 
-#: src/i18n.js:90
+#: src/i18n.js:91
 msgid "Page"
 msgstr "kaca"
 
@@ -255,19 +259,19 @@ msgstr "Mangga pilih tanggal pungkasan"
 msgid "Please select departure and arrival cities from the list"
 msgstr "Mangga pilih kutha mangkat lan tekan saka dhaptar"
 
-#: src/i18n.js:88
+#: src/i18n.js:89
 msgid "Previous"
 msgstr "Sadurunge"
 
-#: src/i18n.js:97
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "Diusulake"
 
-#: src/i18n.js:80
+#: src/i18n.js:81
 msgid "Reactivate request"
 msgstr "Aktifake maneh panjaluk"
 
-#: src/i18n.js:100
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "Ditolak"
 
@@ -275,15 +279,15 @@ msgstr "Ditolak"
 msgid "Remove"
 msgstr "Busak"
 
-#: src/i18n.js:87
+#: src/i18n.js:88
 msgid "Request pagination"
 msgstr "Njaluk pagination"
 
-#: src/i18n.js:101
+#: src/i18n.js:102
 msgid "Role"
 msgstr "peran"
 
-#: src/i18n.js:106
+#: src/i18n.js:107
 msgid "Send"
 msgstr "Kirim"
 
@@ -291,15 +295,15 @@ msgstr "Kirim"
 msgid "Sender"
 msgstr "Pangirim"
 
-#: src/i18n.js:107
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "Lagi ngirim..."
 
-#: src/i18n.js:117
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "Wis dikirim. Tim dhukungan bakal mbales ing bot Telegram."
 
-#: src/i18n.js:86
+#: src/i18n.js:87
 msgid "Status"
 msgstr "Status"
 
@@ -319,42 +323,42 @@ msgstr "Nganti saiki"
 msgid "To date (optional)"
 msgstr "Nganti tanggal (opsional)"
 
-#: src/i18n.js:120
+#: src/i18n.js:121
 msgid "Too many messages. Try again later"
 msgstr "Pesen kakehan. Coba maneh mengko"
 
-#: src/i18n.js:110
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "Pesen durung diwaca"
 
-#: src/i18n.js:116
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "Paling akeh 5 berkas, gunggunge 50 MB"
 
-#: src/i18n.js:81
+#: src/i18n.js:82
 msgid "Updating..."
 msgstr "Nganyari..."
 
-#: src/i18n.js:67
+#: src/i18n.js:68
 msgid "User Not Found"
 msgstr "Pangguna Ora Ditemokake"
 
-#: src/i18n.js:103
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "Tulis pesen"
 
-#: src/i18n.js:105
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "Tulis pesen sampeyan..."
 
-#: src/i18n.js:108
+#: src/i18n.js:109
 msgid "You"
 msgstr "Sampeyan"
 
-#: src/i18n.js:68
+#: src/i18n.js:69
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "Sampeyan ora kadhaptar ing sistem. Mangga ndhaftar liwat bot Telegram dhisik."
 
-#: src/i18n.js:96
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "Panjalukan sampeyan"

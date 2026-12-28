@@ -11,15 +11,15 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:99
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "已接受"
 
-#: src/i18n.js:71
+#: src/i18n.js:72
 msgid "Active"
 msgstr "活跃"
 
-#: src/i18n.js:70
+#: src/i18n.js:71
 msgid "All statuses"
 msgstr "所有状态"
 
@@ -35,11 +35,11 @@ msgstr "到达城市"
 msgid "Arrival country"
 msgstr "到达国家"
 
-#: src/i18n.js:115
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "添加照片或视频"
 
-#: src/i18n.js:109
+#: src/i18n.js:110
 msgid "Back"
 msgstr "返回"
 
@@ -47,11 +47,11 @@ msgstr "返回"
 msgid "Baggage comments"
 msgstr "行李备注"
 
-#: src/i18n.js:79
+#: src/i18n.js:80
 msgid "Cancel request"
 msgstr "取消请求"
 
-#: src/i18n.js:72
+#: src/i18n.js:73
 msgid "Cancelled"
 msgstr "取消"
 
@@ -63,39 +63,43 @@ msgstr "首先选择城市"
 msgid "Choose a country first"
 msgstr "首先选择一个国家"
 
-#: src/i18n.js:83
+#: src/i18n.js:84
 msgid "Close"
 msgstr "关闭"
 
-#: src/i18n.js:84
+#: src/i18n.js:85
 msgid "Comment"
 msgstr "评论"
 
-#: src/i18n.js:73
+#: src/i18n.js:74
 msgid "Completed"
 msgstr "已完成"
 
-#: src/i18n.js:98
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "已联系"
 
-#: src/i18n.js:95
+#: src/i18n.js:96
 msgid "Could not load your matches."
 msgstr "无法加载您的匹配结果。"
 
-#: src/i18n.js:112
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "无法加载您的消息。"
 
-#: src/i18n.js:78
+#: src/i18n.js:79
 msgid "Could not load your requests."
 msgstr "无法加载您的请求。"
 
-#: src/i18n.js:113
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "无法发送您的消息。"
 
-#: src/i18n.js:82
+#: src/i18n.js:67
+msgid "Could not submit your request."
+msgstr "无法提交您的请求。"
+
+#: src/i18n.js:83
 msgid "Could not update this request."
 msgstr "无法更新此请求。"
 
@@ -107,11 +111,11 @@ msgstr "无法更新此请求。"
 msgid "Courier"
 msgstr "导游"
 
-#: src/i18n.js:118
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. 版权所有。"
 
-#: src/i18n.js:85
+#: src/i18n.js:86
 msgid "Created"
 msgstr "已创建"
 
@@ -143,7 +147,7 @@ msgstr "入境"
 msgid "Enter or choose a city"
 msgstr "输入或选择城市"
 
-#: src/i18n.js:74
+#: src/i18n.js:75
 msgid "Expired"
 msgstr "已过期"
 
@@ -159,11 +163,11 @@ msgstr "表格已提交！"
 msgid "From date"
 msgstr "开始日期"
 
-#: src/i18n.js:114
+#: src/i18n.js:115
 msgid "Help"
 msgstr "帮助"
 
-#: src/i18n.js:76
+#: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "我会携带行李"
 
@@ -171,19 +175,19 @@ msgstr "我会携带行李"
 msgid "Loading..."
 msgstr "加载中..."
 
-#: src/i18n.js:75
+#: src/i18n.js:76
 msgid "Looking for courier"
 msgstr "寻找配送员"
 
-#: src/i18n.js:92
+#: src/i18n.js:93
 msgid "Matches"
 msgstr "匹配"
 
-#: src/i18n.js:104
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "发送消息给"
 
-#: src/i18n.js:102
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "消息"
 
@@ -195,19 +199,19 @@ msgstr "dd/mm/yyyy"
 msgid "MM/dd/yyyy"
 msgstr "dd/MM/yyyy"
 
-#: src/i18n.js:69
+#: src/i18n.js:70
 msgid "My Requests"
 msgstr "我的要求"
 
-#: src/i18n.js:91
+#: src/i18n.js:92
 msgid "New"
 msgstr "新"
 
-#: src/i18n.js:93
+#: src/i18n.js:94
 msgid "New matches"
 msgstr "新匹配"
 
-#: src/i18n.js:89
+#: src/i18n.js:90
 msgid "Next"
 msgstr "下一步"
 
@@ -215,7 +219,7 @@ msgstr "下一步"
 msgid "No end date"
 msgstr "无结束日期"
 
-#: src/i18n.js:94
+#: src/i18n.js:95
 msgid "No matches yet."
 msgstr "暂无匹配。"
 
@@ -223,19 +227,19 @@ msgstr "暂无匹配。"
 msgid "no matching cities found, try to write in english"
 msgstr "未找到匹配的城市，请尝试使用英语输入"
 
-#: src/i18n.js:111
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "暂无消息。"
 
-#: src/i18n.js:77
+#: src/i18n.js:78
 msgid "No requests with this status."
 msgstr "没有此状态的请求。"
 
-#: src/i18n.js:119
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "只能添加照片和视频"
 
-#: src/i18n.js:90
+#: src/i18n.js:91
 msgid "Page"
 msgstr "页面"
 
@@ -255,19 +259,19 @@ msgstr "请选择结束日期"
 msgid "Please select departure and arrival cities from the list"
 msgstr "请从列表中选择出发城市和到达城市"
 
-#: src/i18n.js:88
+#: src/i18n.js:89
 msgid "Previous"
 msgstr "上一页"
 
-#: src/i18n.js:97
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "已提议"
 
-#: src/i18n.js:80
+#: src/i18n.js:81
 msgid "Reactivate request"
 msgstr "重新激活请求"
 
-#: src/i18n.js:100
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "已拒绝"
 
@@ -275,15 +279,15 @@ msgstr "已拒绝"
 msgid "Remove"
 msgstr "移除"
 
-#: src/i18n.js:87
+#: src/i18n.js:88
 msgid "Request pagination"
 msgstr "请求分页"
 
-#: src/i18n.js:101
+#: src/i18n.js:102
 msgid "Role"
 msgstr "角色"
 
-#: src/i18n.js:106
+#: src/i18n.js:107
 msgid "Send"
 msgstr "发送"
 
@@ -291,15 +295,15 @@ msgstr "发送"
 msgid "Sender"
 msgstr "发件人"
 
-#: src/i18n.js:107
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "正在发送..."
 
-#: src/i18n.js:117
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "已发送。客服将在 Telegram 机器人中回复。"
 
-#: src/i18n.js:86
+#: src/i18n.js:87
 msgid "Status"
 msgstr "状态"
 
@@ -319,42 +323,42 @@ msgstr "迄今为止"
 msgid "To date (optional)"
 msgstr "结束日期（可选）"
 
-#: src/i18n.js:120
+#: src/i18n.js:121
 msgid "Too many messages. Try again later"
 msgstr "消息过多，请稍后再试"
 
-#: src/i18n.js:110
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "未读消息"
 
-#: src/i18n.js:116
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "最多 5 个文件，总计不超过 50 MB"
 
-#: src/i18n.js:81
+#: src/i18n.js:82
 msgid "Updating..."
 msgstr "正在更新..."
 
-#: src/i18n.js:67
+#: src/i18n.js:68
 msgid "User Not Found"
 msgstr "未找到用户"
 
-#: src/i18n.js:103
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "撰写消息"
 
-#: src/i18n.js:105
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "请输入您的消息..."
 
-#: src/i18n.js:108
+#: src/i18n.js:109
 msgid "You"
 msgstr "您"
 
-#: src/i18n.js:68
+#: src/i18n.js:69
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "您尚未在系统中注册。请先通过 Telegram 机器人注册。"
 
-#: src/i18n.js:96
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "您的请求"

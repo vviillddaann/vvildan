@@ -11,15 +11,15 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:99
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "ଗ୍ରହଣ କରାଯାଇଛି"
 
-#: src/i18n.js:71
+#: src/i18n.js:72
 msgid "Active"
 msgstr "ସକ୍ରିୟ |"
 
-#: src/i18n.js:70
+#: src/i18n.js:71
 msgid "All statuses"
 msgstr "ସମସ୍ତ ସ୍ଥିତି"
 
@@ -35,11 +35,11 @@ msgstr "ଆଗମନ ସହର"
 msgid "Arrival country"
 msgstr "ଆଗମନ ଦେଶ |"
 
-#: src/i18n.js:115
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "ଫଟୋ କିମ୍ବା ଭିଡିଓ ସଂଲଗ୍ନ କରନ୍ତୁ"
 
-#: src/i18n.js:109
+#: src/i18n.js:110
 msgid "Back"
 msgstr "ପଛକୁ"
 
@@ -47,11 +47,11 @@ msgstr "ପଛକୁ"
 msgid "Baggage comments"
 msgstr "ବ୍ୟାଗେଜ୍ ମନ୍ତବ୍ୟଗୁଡିକ |"
 
-#: src/i18n.js:79
+#: src/i18n.js:80
 msgid "Cancel request"
 msgstr "ଅନୁରୋଧ ବାତିଲ କରନ୍ତୁ"
 
-#: src/i18n.js:72
+#: src/i18n.js:73
 msgid "Cancelled"
 msgstr "ବାତିଲ"
 
@@ -63,39 +63,43 @@ msgstr "ପ୍ରଥମେ ଏକ ସହର ବାଛନ୍ତୁ |"
 msgid "Choose a country first"
 msgstr "ପ୍ରଥମେ ଏକ ଦେଶ ବାଛନ୍ତୁ |"
 
-#: src/i18n.js:83
+#: src/i18n.js:84
 msgid "Close"
 msgstr "ବନ୍ଦ"
 
-#: src/i18n.js:84
+#: src/i18n.js:85
 msgid "Comment"
 msgstr "ମନ୍ତବ୍ୟ ଦିଅନ୍ତୁ |"
 
-#: src/i18n.js:73
+#: src/i18n.js:74
 msgid "Completed"
 msgstr "ସମାପ୍ତ"
 
-#: src/i18n.js:98
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "ଯୋଗାଯୋଗ କରାଯାଇଛି"
 
-#: src/i18n.js:95
+#: src/i18n.js:96
 msgid "Could not load your matches."
 msgstr "ଆପଣଙ୍କ ମେଳଗୁଡ଼ିକ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।"
 
-#: src/i18n.js:112
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "ଆପଣଙ୍କ ସନ୍ଦେଶଗୁଡ଼ିକ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।"
 
-#: src/i18n.js:78
+#: src/i18n.js:79
 msgid "Could not load your requests."
 msgstr "ତୁମର ଅନୁରୋଧ ଲୋଡ୍ କରିପାରିଲା ନାହିଁ |"
 
-#: src/i18n.js:113
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "ଆପଣଙ୍କ ସନ୍ଦେଶ ପଠାଯାଇପାରିଲା ନାହିଁ।"
 
-#: src/i18n.js:82
+#: src/i18n.js:67
+msgid "Could not submit your request."
+msgstr "ଆପଣଙ୍କ ଅନୁରୋଧ ଦାଖଲ କରାଯାଇପାରିଲା ନାହିଁ।"
+
+#: src/i18n.js:83
 msgid "Could not update this request."
 msgstr "ଏହି ଅନୁରୋଧକୁ ଅପଡେଟ୍ କରାଯାଇପାରିଲା ନାହିଁ।"
 
@@ -107,11 +111,11 @@ msgstr "ଏହି ଅନୁରୋଧକୁ ଅପଡେଟ୍ କରାଯାଇ
 msgid "Courier"
 msgstr "କ୍ୟୁରିଅର୍ |"
 
-#: src/i18n.js:118
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. ସର୍ବସ୍ୱତ୍ୱ ସଂରକ୍ଷିତ।"
 
-#: src/i18n.js:85
+#: src/i18n.js:86
 msgid "Created"
 msgstr "ସୃଷ୍ଟି ହୋଇଛି |"
 
@@ -143,7 +147,7 @@ msgstr "ଏକ ଦେଶ ପ୍ରବେଶ କରନ୍ତୁ |"
 msgid "Enter or choose a city"
 msgstr "ଏକ ସହର ପ୍ରବେଶ କିମ୍ବା ବାଛନ୍ତୁ |"
 
-#: src/i18n.js:74
+#: src/i18n.js:75
 msgid "Expired"
 msgstr "ମିଆଦ ପୂର୍ଣ୍ଣ ହୋଇଛି"
 
@@ -159,11 +163,11 @@ msgstr "ଫର୍ମ ଦାଖଲ!"
 msgid "From date"
 msgstr "ତାରିଖ ଠାରୁ"
 
-#: src/i18n.js:114
+#: src/i18n.js:115
 msgid "Help"
 msgstr "ସାହାଯ୍ୟ"
 
-#: src/i18n.js:76
+#: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "ମୁଁ ସାମାନ ନେଇଯିବି"
 
@@ -171,19 +175,19 @@ msgstr "ମୁଁ ସାମାନ ନେଇଯିବି"
 msgid "Loading..."
 msgstr "ଲୋଡିଂ ..."
 
-#: src/i18n.js:75
+#: src/i18n.js:76
 msgid "Looking for courier"
 msgstr "କୋରିଅର୍ ଖୋଜାଯାଉଛି"
 
-#: src/i18n.js:92
+#: src/i18n.js:93
 msgid "Matches"
 msgstr "ମେଳଗୁଡ଼ିକ"
 
-#: src/i18n.js:104
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "ଏହାଙ୍କୁ ସନ୍ଦେଶ"
 
-#: src/i18n.js:102
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "ସନ୍ଦେଶଗୁଡ଼ିକ"
 
@@ -195,19 +199,19 @@ msgstr "dd/mm/yyyy"
 msgid "MM/dd/yyyy"
 msgstr "dd/MM/yyyy"
 
-#: src/i18n.js:69
+#: src/i18n.js:70
 msgid "My Requests"
 msgstr "ମୋର ଅନୁରୋଧ"
 
-#: src/i18n.js:91
+#: src/i18n.js:92
 msgid "New"
 msgstr "ନୂତନ"
 
-#: src/i18n.js:93
+#: src/i18n.js:94
 msgid "New matches"
 msgstr "ନୂଆ ମେଳ"
 
-#: src/i18n.js:89
+#: src/i18n.js:90
 msgid "Next"
 msgstr "ପରବର୍ତ୍ତୀ"
 
@@ -215,7 +219,7 @@ msgstr "ପରବର୍ତ୍ତୀ"
 msgid "No end date"
 msgstr "କୌଣସି ଶେଷ ତାରିଖ ନାହିଁ"
 
-#: src/i18n.js:94
+#: src/i18n.js:95
 msgid "No matches yet."
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ମେଳ ନାହିଁ।"
 
@@ -223,19 +227,19 @@ msgstr "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ମେଳ ନାହିଁ
 msgid "no matching cities found, try to write in english"
 msgstr "କୌଣସି ମେଳ ଖାଉଥିବା ସହର ମିଳିଲା ନାହିଁ, ଇଂରାଜୀରେ ଲେଖି ଚେଷ୍ଟା କରନ୍ତୁ"
 
-#: src/i18n.js:111
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ସନ୍ଦେଶ ନାହିଁ।"
 
-#: src/i18n.js:77
+#: src/i18n.js:78
 msgid "No requests with this status."
 msgstr "ଏହି ସ୍ଥିତି ସହିତ କ No ଣସି ଅନୁରୋଧ ନାହିଁ |"
 
-#: src/i18n.js:119
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "କେବଳ ଫଟୋ ଏବଂ ଭିଡିଓ ସଂଲଗ୍ନ କରାଯାଇପାରିବ"
 
-#: src/i18n.js:90
+#: src/i18n.js:91
 msgid "Page"
 msgstr "ପୃଷ୍ଠା"
 
@@ -255,19 +259,19 @@ msgstr "ଦୟାକରି ଏକ ଶେଷ ତାରିଖ ଚୟନ କରନ�
 msgid "Please select departure and arrival cities from the list"
 msgstr "ଦୟାକରି ତାଲିକାରୁ ପ୍ରସ୍ଥାନ ଓ ପହଞ୍ଚିବା ସହର ବାଛନ୍ତୁ"
 
-#: src/i18n.js:88
+#: src/i18n.js:89
 msgid "Previous"
 msgstr "ପୂର୍ବ"
 
-#: src/i18n.js:97
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "ପ୍ରସ୍ତାବିତ"
 
-#: src/i18n.js:80
+#: src/i18n.js:81
 msgid "Reactivate request"
 msgstr "ଅନୁରୋଧ ପୁନଃ ସକ୍ରିୟ କରନ୍ତୁ"
 
-#: src/i18n.js:100
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "ପ୍ରତ୍ୟାଖ୍ୟାନ"
 
@@ -275,15 +279,15 @@ msgstr "ପ୍ରତ୍ୟାଖ୍ୟାନ"
 msgid "Remove"
 msgstr "ହଟାନ୍ତୁ"
 
-#: src/i18n.js:87
+#: src/i18n.js:88
 msgid "Request pagination"
 msgstr "ପୃଷ୍ଠା ଅନୁରୋଧ |"
 
-#: src/i18n.js:101
+#: src/i18n.js:102
 msgid "Role"
 msgstr "ଭୂମିକା"
 
-#: src/i18n.js:106
+#: src/i18n.js:107
 msgid "Send"
 msgstr "ପଠାନ୍ତୁ"
 
@@ -291,15 +295,15 @@ msgstr "ପଠାନ୍ତୁ"
 msgid "Sender"
 msgstr "ପ୍ରେରକ"
 
-#: src/i18n.js:107
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "ପଠାଯାଉଛି..."
 
-#: src/i18n.js:117
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "ପଠାଗଲା। ସହାୟତା ଦଳ Telegram ବଟ୍‌ରେ ଉତ୍ତର ଦେବେ।"
 
-#: src/i18n.js:86
+#: src/i18n.js:87
 msgid "Status"
 msgstr "ସ୍ଥିତି"
 
@@ -319,42 +323,42 @@ msgstr "ଆଜି ପର୍ଯ୍ୟନ୍ତ"
 msgid "To date (optional)"
 msgstr "ଶେଷ ତାରିଖ (ଇଚ୍ଛାଧୀନ)"
 
-#: src/i18n.js:120
+#: src/i18n.js:121
 msgid "Too many messages. Try again later"
 msgstr "ଅତ୍ୟଧିକ ବାର୍ତ୍ତା। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"
 
-#: src/i18n.js:110
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "ପଢ଼ା ହୋଇନଥିବା ସନ୍ଦେଶ"
 
-#: src/i18n.js:116
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "ସର୍ବାଧିକ 5ଟି ଫାଇଲ୍, ମୋଟ 50 MB"
 
-#: src/i18n.js:81
+#: src/i18n.js:82
 msgid "Updating..."
 msgstr "ଅପଡେଟ୍ ହେଉଛି..."
 
-#: src/i18n.js:67
+#: src/i18n.js:68
 msgid "User Not Found"
 msgstr "ଉପଯୋଗକର୍ତ୍ତା ମିଳିଲା ନାହିଁ |"
 
-#: src/i18n.js:103
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "ସନ୍ଦେଶ ଲେଖନ୍ତୁ"
 
-#: src/i18n.js:105
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "ଆପଣଙ୍କ ସନ୍ଦେଶ ଲେଖନ୍ତୁ..."
 
-#: src/i18n.js:108
+#: src/i18n.js:109
 msgid "You"
 msgstr "ଆପଣ"
 
-#: src/i18n.js:68
+#: src/i18n.js:69
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "ଆପଣ ସିଷ୍ଟମରେ ପଞ୍ଜିକୃତ ନୁହଁନ୍ତି | ଦୟାକରି ପ୍ରଥମେ ଟେଲିଗ୍ରାମ ବଟ୍ ମାଧ୍ୟମରେ ପଞ୍ଜିକରଣ କର |"
 
-#: src/i18n.js:96
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "ଆପଣଙ୍କ ଅନୁରୋଧ"

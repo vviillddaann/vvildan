@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { failure, fakeBackend, page } from './backend'
 import { request } from './data'
@@ -55,6 +55,19 @@ describe('my requests', () => {
     await user.click(within(details).getByRole('button', { name: 'Close' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: /#7/ })).toHaveTextContent('Cancelled')
+  })
+
+  it('shows a readable message when a change of status is refused', async () => {
+    fakeBackend({
+      'GET /api/requests': page([request()]),
+      'PATCH /api/requests/7/status': failure(422, [{ msg: 'Input should be a valid string' }]),
+    })
+    const user = await openMyRequests()
+
+    await user.click(await screen.findByRole('button', { name: /#7/ }))
+    await user.click(screen.getByRole('button', { name: 'Cancel request' }))
+
+    await waitFor(() => expect(window.alert).toHaveBeenCalledWith('Could not update this request.'))
   })
 
   it('renews an expired sign-in and loads the requests', async () => {

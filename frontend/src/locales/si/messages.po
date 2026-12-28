@@ -11,15 +11,15 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:99
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "පිළිගන්නා ලදී"
 
-#: src/i18n.js:71
+#: src/i18n.js:72
 msgid "Active"
 msgstr "ක්රියාකාරී"
 
-#: src/i18n.js:70
+#: src/i18n.js:71
 msgid "All statuses"
 msgstr "සියලුම තත්ව"
 
@@ -35,11 +35,11 @@ msgstr "පැමිණීමේ නගරය"
 msgid "Arrival country"
 msgstr "පැමිණීමේ රට"
 
-#: src/i18n.js:115
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "ඡායාරූප හෝ වීඩියෝ අමුණන්න"
 
-#: src/i18n.js:109
+#: src/i18n.js:110
 msgid "Back"
 msgstr "ආපසු"
 
@@ -47,11 +47,11 @@ msgstr "ආපසු"
 msgid "Baggage comments"
 msgstr "ගමන් මලු අදහස්"
 
-#: src/i18n.js:79
+#: src/i18n.js:80
 msgid "Cancel request"
 msgstr "ඉල්ලීම අවලංගු කරන්න"
 
-#: src/i18n.js:72
+#: src/i18n.js:73
 msgid "Cancelled"
 msgstr "අවලංගු කළා"
 
@@ -63,39 +63,43 @@ msgstr "මුලින්ම නගරයක් තෝරන්න"
 msgid "Choose a country first"
 msgstr "මුලින්ම රටක් තෝරන්න"
 
-#: src/i18n.js:83
+#: src/i18n.js:84
 msgid "Close"
 msgstr "වසන්න"
 
-#: src/i18n.js:84
+#: src/i18n.js:85
 msgid "Comment"
 msgstr "අදහස් දක්වන්න"
 
-#: src/i18n.js:73
+#: src/i18n.js:74
 msgid "Completed"
 msgstr "සම්පූර්ණ කළා"
 
-#: src/i18n.js:98
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "සම්බන්ධ කර ගන්නා ලදී"
 
-#: src/i18n.js:95
+#: src/i18n.js:96
 msgid "Could not load your matches."
 msgstr "ඔබගේ ගැළපීම් පූරණය කළ නොහැකි විය."
 
-#: src/i18n.js:112
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "ඔබගේ පණිවිඩ පූරණය කළ නොහැකි විය."
 
-#: src/i18n.js:78
+#: src/i18n.js:79
 msgid "Could not load your requests."
 msgstr "ඔබගේ ඉල්ලීම් පූරණය කළ නොහැකි විය."
 
-#: src/i18n.js:113
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "ඔබගේ පණිවිඩය යැවීමට නොහැකි විය."
 
-#: src/i18n.js:82
+#: src/i18n.js:67
+msgid "Could not submit your request."
+msgstr "ඔබගේ ඉල්ලීම ඉදිරිපත් කිරීමට නොහැකි විය."
+
+#: src/i18n.js:83
 msgid "Could not update this request."
 msgstr "මෙම ඉල්ලීම යාවත්කාලීන කළ නොහැකි විය."
 
@@ -107,11 +111,11 @@ msgstr "මෙම ඉල්ලීම යාවත්කාලීන කළ න�
 msgid "Courier"
 msgstr "කුරියර්"
 
-#: src/i18n.js:118
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. සියලුම හිමිකම් ඇවිරිණි."
 
-#: src/i18n.js:85
+#: src/i18n.js:86
 msgid "Created"
 msgstr "නිර්මාණය කළා"
 
@@ -143,7 +147,7 @@ msgstr "රටක් ඇතුළු කරන්න"
 msgid "Enter or choose a city"
 msgstr "නගරයක් ඇතුළු කරන්න හෝ තෝරන්න"
 
-#: src/i18n.js:74
+#: src/i18n.js:75
 msgid "Expired"
 msgstr "කල් ඉකුත් වී ඇත"
 
@@ -159,11 +163,11 @@ msgstr "පෝරමය ඉදිරිපත් කළා!"
 msgid "From date"
 msgstr "දින සිට"
 
-#: src/i18n.js:114
+#: src/i18n.js:115
 msgid "Help"
 msgstr "උදව්"
 
-#: src/i18n.js:76
+#: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "මම ගමන් මලු රැගෙන යන්නම්"
 
@@ -171,19 +175,19 @@ msgstr "මම ගමන් මලු රැගෙන යන්නම්"
 msgid "Loading..."
 msgstr "පූරණය වෙමින්..."
 
-#: src/i18n.js:75
+#: src/i18n.js:76
 msgid "Looking for courier"
 msgstr "කුරියර්වරයෙකු සොයමින්"
 
-#: src/i18n.js:92
+#: src/i18n.js:93
 msgid "Matches"
 msgstr "ගැළපීම්"
 
-#: src/i18n.js:104
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "වෙත පණිවිඩය"
 
-#: src/i18n.js:102
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "පණිවිඩ"
 
@@ -195,19 +199,19 @@ msgstr "dd/mm/yyyy"
 msgid "MM/dd/yyyy"
 msgstr "dd/MM/yyyy"
 
-#: src/i18n.js:69
+#: src/i18n.js:70
 msgid "My Requests"
 msgstr "මගේ ඉල්ලීම්"
 
-#: src/i18n.js:91
+#: src/i18n.js:92
 msgid "New"
 msgstr "අලුත්"
 
-#: src/i18n.js:93
+#: src/i18n.js:94
 msgid "New matches"
 msgstr "නව ගැළපීම්"
 
-#: src/i18n.js:89
+#: src/i18n.js:90
 msgid "Next"
 msgstr "ඊළඟට"
 
@@ -215,7 +219,7 @@ msgstr "ඊළඟට"
 msgid "No end date"
 msgstr "අවසන් දිනයක් නැත"
 
-#: src/i18n.js:94
+#: src/i18n.js:95
 msgid "No matches yet."
 msgstr "තවම ගැළපීම් නොමැත."
 
@@ -223,19 +227,19 @@ msgstr "තවම ගැළපීම් නොමැත."
 msgid "no matching cities found, try to write in english"
 msgstr "ගැළපෙන නගර හමු නොවීය, ඉංග්‍රීසියෙන් ලිවීමට උත්සාහ කරන්න"
 
-#: src/i18n.js:111
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "තවම පණිවිඩ නොමැත."
 
-#: src/i18n.js:77
+#: src/i18n.js:78
 msgid "No requests with this status."
 msgstr "මෙම තත්ත්වය සමඟ ඉල්ලීම් නැත."
 
-#: src/i18n.js:119
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "ඇමිණිය හැක්කේ ඡායාරූප සහ වීඩියෝ පමණි"
 
-#: src/i18n.js:90
+#: src/i18n.js:91
 msgid "Page"
 msgstr "පිටුව"
 
@@ -255,19 +259,19 @@ msgstr "කරුණාකර අවසන් දිනයක් තෝරන්
 msgid "Please select departure and arrival cities from the list"
 msgstr "කරුණාකර ලැයිස්තුවෙන් පිටත්වීමේ සහ පැමිණීමේ නගර තෝරන්න"
 
-#: src/i18n.js:88
+#: src/i18n.js:89
 msgid "Previous"
 msgstr "පෙර"
 
-#: src/i18n.js:97
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "යෝජිත"
 
-#: src/i18n.js:80
+#: src/i18n.js:81
 msgid "Reactivate request"
 msgstr "ඉල්ලීම නැවත සක්‍රිය කරන්න"
 
-#: src/i18n.js:100
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "ප්‍රතික්ෂේපිත"
 
@@ -275,15 +279,15 @@ msgstr "ප්‍රතික්ෂේපිත"
 msgid "Remove"
 msgstr "ඉවත් කරන්න"
 
-#: src/i18n.js:87
+#: src/i18n.js:88
 msgid "Request pagination"
 msgstr "පේජිනේෂන් ඉල්ලන්න"
 
-#: src/i18n.js:101
+#: src/i18n.js:102
 msgid "Role"
 msgstr "භූමිකාව"
 
-#: src/i18n.js:106
+#: src/i18n.js:107
 msgid "Send"
 msgstr "යවන්න"
 
@@ -291,15 +295,15 @@ msgstr "යවන්න"
 msgid "Sender"
 msgstr "යවන්නා"
 
-#: src/i18n.js:107
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "යවමින්..."
 
-#: src/i18n.js:117
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "යවන ලදී. සහාය කණ්ඩායම Telegram බොට් තුළ පිළිතුරු දෙනු ඇත."
 
-#: src/i18n.js:86
+#: src/i18n.js:87
 msgid "Status"
 msgstr "තත්ත්වය"
 
@@ -319,42 +323,42 @@ msgstr "අදට"
 msgid "To date (optional)"
 msgstr "අවසන් දිනය (විකල්ප)"
 
-#: src/i18n.js:120
+#: src/i18n.js:121
 msgid "Too many messages. Try again later"
 msgstr "පණිවිඩ වැඩියි. පසුව නැවත උත්සාහ කරන්න"
 
-#: src/i18n.js:110
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "නොකියවූ පණිවිඩ"
 
-#: src/i18n.js:116
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "ගොනු 5ක් දක්වා, මුළු එකතුව 50 MB"
 
-#: src/i18n.js:81
+#: src/i18n.js:82
 msgid "Updating..."
 msgstr "යාවත්කාලීන වෙමින්..."
 
-#: src/i18n.js:67
+#: src/i18n.js:68
 msgid "User Not Found"
 msgstr "පරිශීලක හමු නොවීය"
 
-#: src/i18n.js:103
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "පණිවිඩයක් ලියන්න"
 
-#: src/i18n.js:105
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "ඔබගේ පණිවිඩය ලියන්න..."
 
-#: src/i18n.js:108
+#: src/i18n.js:109
 msgid "You"
 msgstr "ඔබ"
 
-#: src/i18n.js:68
+#: src/i18n.js:69
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "ඔබ පද්ධතියේ ලියාපදිංචි වී නොමැත. කරුණාකර පළමුව Telegram bot හරහා ලියාපදිංචි වන්න."
 
-#: src/i18n.js:96
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "ඔබගේ ඉල්ලීම"

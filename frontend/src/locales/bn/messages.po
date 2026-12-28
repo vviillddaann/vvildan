@@ -11,15 +11,15 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:99
+#: src/i18n.js:100
 msgid "Accepted"
 msgstr "গৃহীত"
 
-#: src/i18n.js:71
+#: src/i18n.js:72
 msgid "Active"
 msgstr "সক্রিয়"
 
-#: src/i18n.js:70
+#: src/i18n.js:71
 msgid "All statuses"
 msgstr "সব স্ট্যাটাস"
 
@@ -35,11 +35,11 @@ msgstr "আগমন শহর"
 msgid "Arrival country"
 msgstr "আগমনের দেশ"
 
-#: src/i18n.js:115
+#: src/i18n.js:116
 msgid "Attach photos or videos"
 msgstr "ছবি বা ভিডিও যুক্ত করুন"
 
-#: src/i18n.js:109
+#: src/i18n.js:110
 msgid "Back"
 msgstr "পেছনে"
 
@@ -47,11 +47,11 @@ msgstr "পেছনে"
 msgid "Baggage comments"
 msgstr "লাগেজ মন্তব্য"
 
-#: src/i18n.js:79
+#: src/i18n.js:80
 msgid "Cancel request"
 msgstr "অনুরোধ বাতিল করুন"
 
-#: src/i18n.js:72
+#: src/i18n.js:73
 msgid "Cancelled"
 msgstr "বাতিল"
 
@@ -63,39 +63,43 @@ msgstr "প্রথমে একটি শহর বেছে নিন"
 msgid "Choose a country first"
 msgstr "প্রথমে একটি দেশ বেছে নিন"
 
-#: src/i18n.js:83
+#: src/i18n.js:84
 msgid "Close"
 msgstr "বন্ধ"
 
-#: src/i18n.js:84
+#: src/i18n.js:85
 msgid "Comment"
 msgstr "মন্তব্য করুন"
 
-#: src/i18n.js:73
+#: src/i18n.js:74
 msgid "Completed"
 msgstr "সম্পন্ন"
 
-#: src/i18n.js:98
+#: src/i18n.js:99
 msgid "Contacted"
 msgstr "যোগাযোগ করা হয়েছে"
 
-#: src/i18n.js:95
+#: src/i18n.js:96
 msgid "Could not load your matches."
 msgstr "আপনার মিলগুলো লোড করা যায়নি।"
 
-#: src/i18n.js:112
+#: src/i18n.js:113
 msgid "Could not load your messages."
 msgstr "আপনার বার্তাগুলি লোড করা যায়নি।"
 
-#: src/i18n.js:78
+#: src/i18n.js:79
 msgid "Could not load your requests."
 msgstr "আপনার অনুরোধ লোড করা যায়নি."
 
-#: src/i18n.js:113
+#: src/i18n.js:114
 msgid "Could not send your message."
 msgstr "আপনার বার্তা পাঠানো যায়নি।"
 
-#: src/i18n.js:82
+#: src/i18n.js:67
+msgid "Could not submit your request."
+msgstr "আপনার অনুরোধ জমা দেওয়া যায়নি।"
+
+#: src/i18n.js:83
 msgid "Could not update this request."
 msgstr "এই অনুরোধটি আপডেট করা যায়নি।"
 
@@ -107,11 +111,11 @@ msgstr "এই অনুরোধটি আপডেট করা যায়�
 msgid "Courier"
 msgstr "কুরিয়ার"
 
-#: src/i18n.js:118
+#: src/i18n.js:119
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. সর্বস্বত্ব সংরক্ষিত।"
 
-#: src/i18n.js:85
+#: src/i18n.js:86
 msgid "Created"
 msgstr "তৈরি হয়েছে"
 
@@ -143,7 +147,7 @@ msgstr "একটি দেশ লিখুন"
 msgid "Enter or choose a city"
 msgstr "প্রবেশ করুন বা একটি শহর চয়ন করুন"
 
-#: src/i18n.js:74
+#: src/i18n.js:75
 msgid "Expired"
 msgstr "মেয়াদ শেষ"
 
@@ -159,11 +163,11 @@ msgstr "ফর্ম জমা!"
 msgid "From date"
 msgstr "তারিখ থেকে"
 
-#: src/i18n.js:114
+#: src/i18n.js:115
 msgid "Help"
 msgstr "সাহায্য"
 
-#: src/i18n.js:76
+#: src/i18n.js:77
 msgid "I will take luggage"
 msgstr "আমি লাগেজ নিয়ে যাব"
 
@@ -171,19 +175,19 @@ msgstr "আমি লাগেজ নিয়ে যাব"
 msgid "Loading..."
 msgstr "লোড হচ্ছে..."
 
-#: src/i18n.js:75
+#: src/i18n.js:76
 msgid "Looking for courier"
 msgstr "কুরিয়ার খোঁজা হচ্ছে"
 
-#: src/i18n.js:92
+#: src/i18n.js:93
 msgid "Matches"
 msgstr "মিলসমূহ"
 
-#: src/i18n.js:104
+#: src/i18n.js:105
 msgid "Message to"
 msgstr "যাকে বার্তা"
 
-#: src/i18n.js:102
+#: src/i18n.js:103
 msgid "Messages"
 msgstr "বার্তা"
 
@@ -195,19 +199,19 @@ msgstr "dd/mm/yyyy"
 msgid "MM/dd/yyyy"
 msgstr "dd/MM/yyyy"
 
-#: src/i18n.js:69
+#: src/i18n.js:70
 msgid "My Requests"
 msgstr "আমার অনুরোধ"
 
-#: src/i18n.js:91
+#: src/i18n.js:92
 msgid "New"
 msgstr "নতুন"
 
-#: src/i18n.js:93
+#: src/i18n.js:94
 msgid "New matches"
 msgstr "নতুন মিল"
 
-#: src/i18n.js:89
+#: src/i18n.js:90
 msgid "Next"
 msgstr "পরবর্তী"
 
@@ -215,7 +219,7 @@ msgstr "পরবর্তী"
 msgid "No end date"
 msgstr "কোনো শেষ তারিখ নেই"
 
-#: src/i18n.js:94
+#: src/i18n.js:95
 msgid "No matches yet."
 msgstr "এখনও কোনো মিল নেই।"
 
@@ -223,19 +227,19 @@ msgstr "এখনও কোনো মিল নেই।"
 msgid "no matching cities found, try to write in english"
 msgstr "কোনো মিলযুক্ত শহর পাওয়া যায়নি, ইংরেজিতে লেখার চেষ্টা করুন"
 
-#: src/i18n.js:111
+#: src/i18n.js:112
 msgid "No messages yet."
 msgstr "এখনও কোনো বার্তা নেই।"
 
-#: src/i18n.js:77
+#: src/i18n.js:78
 msgid "No requests with this status."
 msgstr "এই অবস্থার সাথে কোন অনুরোধ নেই."
 
-#: src/i18n.js:119
+#: src/i18n.js:120
 msgid "Only photos and videos can be attached"
 msgstr "শুধু ছবি ও ভিডিও যুক্ত করা যাবে"
 
-#: src/i18n.js:90
+#: src/i18n.js:91
 msgid "Page"
 msgstr "পাতা"
 
@@ -255,19 +259,19 @@ msgstr "একটি শেষ তারিখ নির্বাচন কর�
 msgid "Please select departure and arrival cities from the list"
 msgstr "তালিকা থেকে প্রস্থান ও গন্তব্য শহর নির্বাচন করুন"
 
-#: src/i18n.js:88
+#: src/i18n.js:89
 msgid "Previous"
 msgstr "আগের"
 
-#: src/i18n.js:97
+#: src/i18n.js:98
 msgid "Proposed"
 msgstr "প্রস্তাবিত"
 
-#: src/i18n.js:80
+#: src/i18n.js:81
 msgid "Reactivate request"
 msgstr "অনুরোধ পুনরায় সক্রিয় করুন"
 
-#: src/i18n.js:100
+#: src/i18n.js:101
 msgid "Rejected"
 msgstr "প্রত্যাখ্যাত"
 
@@ -275,15 +279,15 @@ msgstr "প্রত্যাখ্যাত"
 msgid "Remove"
 msgstr "সরান"
 
-#: src/i18n.js:87
+#: src/i18n.js:88
 msgid "Request pagination"
 msgstr "পেজিনেশনের জন্য অনুরোধ করুন"
 
-#: src/i18n.js:101
+#: src/i18n.js:102
 msgid "Role"
 msgstr "ভূমিকা"
 
-#: src/i18n.js:106
+#: src/i18n.js:107
 msgid "Send"
 msgstr "পাঠান"
 
@@ -291,15 +295,15 @@ msgstr "পাঠান"
 msgid "Sender"
 msgstr "প্রেরক"
 
-#: src/i18n.js:107
+#: src/i18n.js:108
 msgid "Sending..."
 msgstr "পাঠানো হচ্ছে..."
 
-#: src/i18n.js:117
+#: src/i18n.js:118
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "পাঠানো হয়েছে। সাপোর্ট টিম Telegram বটে উত্তর দেবে।"
 
-#: src/i18n.js:86
+#: src/i18n.js:87
 msgid "Status"
 msgstr "স্ট্যাটাস"
 
@@ -319,42 +323,42 @@ msgstr "আজ পর্যন্ত"
 msgid "To date (optional)"
 msgstr "শেষ তারিখ (ঐচ্ছিক)"
 
-#: src/i18n.js:120
+#: src/i18n.js:121
 msgid "Too many messages. Try again later"
 msgstr "অনেক বেশি বার্তা। পরে আবার চেষ্টা করুন"
 
-#: src/i18n.js:110
+#: src/i18n.js:111
 msgid "Unread messages"
 msgstr "অপঠিত বার্তা"
 
-#: src/i18n.js:116
+#: src/i18n.js:117
 msgid "Up to 5 files, 50 MB in total"
 msgstr "সর্বোচ্চ ৫টি ফাইল, মোট ৫০ MB"
 
-#: src/i18n.js:81
+#: src/i18n.js:82
 msgid "Updating..."
 msgstr "আপডেট করা হচ্ছে..."
 
-#: src/i18n.js:67
+#: src/i18n.js:68
 msgid "User Not Found"
 msgstr "ব্যবহারকারী পাওয়া যায়নি"
 
-#: src/i18n.js:103
+#: src/i18n.js:104
 msgid "Write message"
 msgstr "বার্তা লিখুন"
 
-#: src/i18n.js:105
+#: src/i18n.js:106
 msgid "Write your message..."
 msgstr "আপনার বার্তা লিখুন..."
 
-#: src/i18n.js:108
+#: src/i18n.js:109
 msgid "You"
 msgstr "আপনি"
 
-#: src/i18n.js:68
+#: src/i18n.js:69
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "আপনি সিস্টেমে নিবন্ধিত নন। প্রথমে টেলিগ্রাম বটের মাধ্যমে নিবন্ধন করুন।"
 
-#: src/i18n.js:96
+#: src/i18n.js:97
 msgid "Your request"
 msgstr "আপনার অনুরোধ"
