@@ -8,7 +8,7 @@ from httpx import AsyncClient
 from pydantic import SecretStr
 from sqlalchemy import select
 
-from src.database import Match, RequestRole, User, async_session_maker
+from src.database import CityName, Match, RequestRole, User, async_session_maker
 from src.matches.service import (
     get_user_matches,
     notify_match_users,
@@ -234,6 +234,15 @@ async def test_notify_match_users_sends_details_and_webapp_button(
     assert "Courier" in sender_message["text"]
     assert "Jakarta → Singapore" in sender_message["text"]
     assert "Documents" in sender_message["text"]
+    assert sender_message["text"].startswith(
+        "A new match was found for your request:\n"
+        "Jakarta → Singapore, 2026-09-01 – 2026-09-02\n\n"
+    )
+    assert "#" not in sender_message["text"]
+    courier_message = fake_bot.send_message.await_args_list[1].kwargs
+    assert courier_message["text"].startswith(
+        "A new match was found for your request:\nJakarta → Singapore, 2026-09-01\n\n"
+    )
     button = sender_message["reply_markup"].inline_keyboard[0][0]
     assert button.web_app.url == (
         f"https://example.com/custom-app/?tab=matches&candidate={courier_request.id}"
@@ -250,7 +259,7 @@ async def test_notify_request_candidates_sends_new_request_and_matches_link(
     courier = await factory.User(tg_id=2002, name="New Courier")
     departure = await factory.City(name="Moscow")
     arrival = await factory.City(name="Istanbul")
-    sender_request = await factory.Request(
+    await factory.Request(
         user=sender,
         role=RequestRole.sender,
         date_from=date(2026, 9, 12),
@@ -282,8 +291,11 @@ async def test_notify_request_candidates_sends_new_request_and_matches_link(
     fake_bot.send_message.assert_awaited_once()
     notification = fake_bot.send_message.await_args.kwargs
     assert notification["chat_id"] == sender.tg_id
-    assert f"#{sender_request.id}" in notification["text"]
-    assert "Новый кандидат" in notification["text"]
+    assert notification["text"].startswith(
+        "Новый кандидат подходит для ваших запросов:\n"
+        "Moscow → Istanbul, 12.09.2026 – без даты окончания\n\n"
+    )
+    assert "#" not in notification["text"]
     assert "Кандидат: New Courier" in notification["text"]
     assert "Moscow → Istanbul" in notification["text"]
     assert "Electronics only" in notification["text"]
@@ -293,6 +305,65 @@ async def test_notify_request_candidates_sends_new_request_and_matches_link(
         f"https://example.com/custom-app/?tab=matches&candidate={courier_request.id}"
     )
     fake_bot.session.close.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_notify_request_candidates_lists_each_own_request_in_recipient_language(
+    factory: FactoryNamespace,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    sender = await factory.User(tg_id=3001, language_code="ru")
+    moscow = await factory.City(name="Moscow")
+    kazan = await factory.City(name="Kazan")
+    istanbul = await factory.City(name="Istanbul")
+    async with async_session_maker() as session:
+        session.add_all(
+            [
+                CityName(city_id=city.id, language_code="ru", name=name)
+                for city, name in ((moscow, "Москва"), (kazan, "Казань"), (istanbul, "Стамбул"))
+            ]
+        )
+        await session.commit()
+    await factory.Request(
+        user=sender,
+        date_from=date(2026, 9, 13),
+        date_to=date(2026, 9, 13),
+        departure_cities=[moscow],
+        arrival_cities=[istanbul],
+    )
+    await factory.Request(
+        user=sender,
+        date_from=date(2026, 9, 12),
+        date_to=None,
+        departure_cities=[kazan],
+        arrival_cities=[istanbul],
+    )
+    courier_request = await factory.Request(
+        role=RequestRole.courier,
+        date_from=date(2026, 9, 13),
+        date_to=date(2026, 9, 13),
+        departure_cities=[moscow, kazan],
+        arrival_cities=[istanbul],
+    )
+    fake_bot = SimpleNamespace(
+        send_message=AsyncMock(),
+        session=SimpleNamespace(close=AsyncMock()),
+    )
+    monkeypatch.setattr("src.matches.service.Bot", lambda token: fake_bot)
+    settings = SimpleNamespace(
+        BOT_TOKEN=SecretStr("123:test"),
+        WEBAPP_URL="https://example.com/custom-app/",
+    )
+
+    await notify_request_candidates(courier_request.id, settings)
+
+    fake_bot.send_message.assert_awaited_once()
+    text = fake_bot.send_message.await_args.kwargs["text"]
+    own_lines = text.split("\n\n")[0].split("\n")[1:]
+    assert sorted(own_lines) == [
+        "Казань → Стамбул, 12.09.2026 – без даты окончания",
+        "Москва → Стамбул, 13.09.2026",
+    ]
 
 
 @pytest.mark.asyncio
