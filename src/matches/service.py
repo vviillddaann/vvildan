@@ -8,6 +8,7 @@ from sqlalchemy import and_, or_, select, update
 from sqlalchemy.orm import selectinload
 
 from bot.notifications import (
+    describe_request,
     get_candidate_notification,
     get_match_notification,
     normalize_language,
@@ -283,6 +284,23 @@ async def mark_user_matches_seen(user_id: int) -> None:
         await session.commit()
 
 
+def _route(request: TravelRequest | RequestSchema) -> tuple[str, str]:
+    departure = ", ".join(city.name for city in request.departure_cities)
+    arrival = ", ".join(city.name for city in request.arrival_cities)
+    return departure, arrival
+
+
+def _describe_request(language_code: str | None, request: TravelRequest | RequestSchema) -> str:
+    departure, arrival = _route(request)
+    return describe_request(
+        language_code,
+        departure=departure,
+        arrival=arrival,
+        date_from=request.date_from,
+        date_to=request.date_to,
+    )
+
+
 def _matches_webapp_url(
     settings: Settings,
     candidate_request_id: int | None = None,
@@ -318,9 +336,9 @@ async def notify_request_candidates(
         candidates = (await session.scalars(statement)).all()
         localized_requests = {}
         for language in {normalize_language(item.user.language_code) for item in candidates}:
-            localized_requests[language] = (
-                await _localized_requests(session, [request], language)
-            )[request.id]
+            localized_requests[language] = await _localized_requests(
+                session, [request, *candidates], language
+            )
 
     requests_by_user = {}
     for candidate in candidates:
@@ -332,15 +350,19 @@ async def notify_request_candidates(
     bot = Bot(token=settings.BOT_TOKEN.get_secret_value())
     try:
         for tg_id, matching_requests in requests_by_user.items():
-            request_numbers = ", ".join(f"#{item.id}" for item in matching_requests)
             recipient = matching_requests[0].user
-            localized_request = localized_requests[normalize_language(recipient.language_code)]
+            localized = localized_requests[normalize_language(recipient.language_code)]
+            localized_request = localized[request.id]
+            departure, arrival = _route(localized_request)
             notification, button_text = get_candidate_notification(
                 recipient.language_code,
-                request_numbers=request_numbers,
+                own_requests=[
+                    _describe_request(recipient.language_code, localized[item.id])
+                    for item in matching_requests
+                ],
                 candidate_name=request.user.name,
-                departure=", ".join(city.name for city in localized_request.departure_cities),
-                arrival=", ".join(city.name for city in localized_request.arrival_cities),
+                departure=departure,
+                arrival=arrival,
                 date_from=localized_request.date_from,
                 date_to=localized_request.date_to,
                 comment=localized_request.comment,
@@ -387,25 +409,27 @@ async def notify_match_users(match_id: int, settings: Settings | None = None) ->
         ):
             localized = await _localized_requests(
                 session,
-                [matching_request],
+                [own_request, matching_request],
                 normalize_language(own_request.user.language_code),
             )
-            recipients.append((own_request, matching_request, localized[matching_request.id]))
+            recipients.append((own_request, matching_request, localized))
 
     bot = Bot(token=settings.BOT_TOKEN.get_secret_value())
     try:
         delivered_to = set()
-        for own_request, matching_request, localized_request in recipients:
+        for own_request, matching_request, localized in recipients:
             user = own_request.user
             if user.tg_id in delivered_to:
                 continue
             delivered_to.add(user.tg_id)
+            localized_request = localized[matching_request.id]
+            departure, arrival = _route(localized_request)
             notification, button_text = get_match_notification(
                 user.language_code,
-                request_number=own_request.id,
+                own_request=_describe_request(user.language_code, localized[own_request.id]),
                 matched_name=matching_request.user.name,
-                departure=", ".join(city.name for city in localized_request.departure_cities),
-                arrival=", ".join(city.name for city in localized_request.arrival_cities),
+                departure=departure,
+                arrival=arrival,
                 date_from=localized_request.date_from,
                 date_to=localized_request.date_to,
                 comment=localized_request.comment,
