@@ -258,6 +258,15 @@ def test_a_long_line_is_cut_in_the_middle(read_logs, filler):
     assert len(line.encode()) < 600
 
 
+def test_a_cut_request_line_keeps_its_status(read_logs):
+    url = "a" * 5000
+    agent = "b" * 250
+
+    output = read_logs(f'frontend-1  | "GET /api/{url} HTTP/1.1" 502 157 "-" "{agent}"\n')
+
+    assert '" 502 157 ' in output
+
+
 def test_a_match_in_the_cut_part_still_shows_the_line(read_logs):
     before = "a " * 400
     after = " b" * 400
@@ -268,7 +277,7 @@ def test_a_match_in_the_cut_part_still_shows_the_line(read_logs):
     assert "b b end" in output
 
 
-@pytest.mark.parametrize("padding", range(260, 301, 4))
+@pytest.mark.parametrize("padding", range(160, 201, 4))
 def test_a_line_is_masked_before_it_is_cut(read_logs, padding):
     before = "." * padding
     after = "." * 600

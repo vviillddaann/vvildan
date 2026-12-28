@@ -86,14 +86,14 @@ mask() {
         -e "s/(^|[^0-9A-Za-z\$])$ipv6/\1<ip>/g"
 }
 
-# Cuts the middle out of long lines, keeping the end of a request line, which has its status. Keeps
-# the last 150 lines and says so when earlier ones are left out. It reads masked lines only: a value
+# Cuts the middle out of long lines. More of the end is kept than of the start: a request line has
+# its status there, before the referer and user agent. Keeps the last 150 lines and says so when earlier ones are left out. It reads masked lines only: a value
 # cut in two could slip past its pattern.
 shorten() {
     LC_ALL=C awk '
         length($0) > 500 {
-            head = substr($0, 1, 300)
-            tail = substr($0, length($0) - 199)
+            head = substr($0, 1, 200)
+            tail = substr($0, length($0) - 299)
             # Never half of a UTF-8 character.
             sub(/[\300-\367][\200-\277]*$/, "", head)
             sub(/^[\200-\277]+/, "", tail)
