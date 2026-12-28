@@ -145,7 +145,7 @@ def test_local_merge_keeps_the_branch_until_origin_has_it(worktree, env, merge):
 
     output = run(env, main, sys.executable, ".claude/task.py", "done")
 
-    assert f"Kept {BRANCH}: it is merged into dev here but not on GitHub" in output
+    assert f"Kept {BRANCH}: it is merged into dev here, but not into origin/dev" in output
     assert run(env, main, "git", "branch", "--list", BRANCH) != ""
     assert run(env, main, "git", "ls-remote", "--heads", "origin", BRANCH) != ""
     assert calls(worktree) == []

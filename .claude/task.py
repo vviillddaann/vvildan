@@ -99,10 +99,12 @@ def merged_branches() -> list[str]:
             merged.append(branch)
         elif is_ancestor(branch, "dev"):
             print(
-                f"Kept {branch}: it is merged into dev here but not on GitHub, which takes "
-                "changes to dev only through a pull request. Undo the local merge (on dev: "
-                "git reset --keep origin/dev, which drops every commit that only the local dev "
-                "has), push the branch, merge its pull request on GitHub, then git pull."
+                f"Kept {branch}: it is merged into dev here, but not into origin/dev. If its "
+                "pull request is already merged, run git fetch, then done again. If not, merge "
+                "it on GitHub, which takes changes to dev only that way: check what only the "
+                "local dev has (git log origin/dev..dev), undo the local merge (on dev: git "
+                "reset --keep origin/dev, which drops all of that), push the branch, merge the "
+                "pull request, then git pull."
             )
     return merged
 
