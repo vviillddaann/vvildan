@@ -13,6 +13,5 @@ export default defineConfig({
     path: '<rootDir>/src/locales/{locale}/messages',
     include: ['<rootDir>/src'],
   }],
-  format: 'po',
   compileNamespace: 'es',
 })
