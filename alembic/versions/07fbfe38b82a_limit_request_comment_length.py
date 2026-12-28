@@ -1,8 +1,8 @@
 """limit request comment length
 
 The model and the web API limit a comment to 512 characters, but the column had no limit.
-If a comment is already longer, PostgreSQL refuses the change and every row stays as it is:
-cutting users' text is left to a person.
+If a comment has other than spaces past the limit, PostgreSQL refuses the change and every row
+stays as it is: cutting users' text is left to a person. Extra trailing spaces are trimmed.
 
 Revision ID: 07fbfe38b82a
 Revises: c7a1e5d9b243
