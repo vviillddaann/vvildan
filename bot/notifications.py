@@ -68,7 +68,7 @@ def describe_request(
     date_from: date | None,
     date_to: date | None,
 ) -> str:
-    """Name a request by its route and dates, as its card in the web app does."""
+    """Name a request by its route and dates, so that its card can be found."""
     dates = _format_dates(date_from, date_to, _supported_language(language_code))
     return f"{departure} → {arrival}, {dates}"
 
