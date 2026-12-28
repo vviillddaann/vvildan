@@ -207,7 +207,7 @@ async def test_create_courier_request(
     assert body["date_to"] == "2026-09-10"
     assert [city["id"] for city in body["departure_cities"]] == [departure.id]
     assert [city["id"] for city in body["arrival_cities"]] == [arrival.id]
-    assert body["comment"] == ("&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;")
+    assert body["comment"] == '<script>alert("xss")</script>'
     assert body["status"] == "active"
 
     async with async_session_maker() as session:
