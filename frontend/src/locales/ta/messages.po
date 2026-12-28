@@ -319,6 +319,10 @@ msgstr "இன்றுவரை"
 msgid "To date (optional)"
 msgstr "முடிவு தேதி (விருப்பத்தேர்வு)"
 
+#: src/i18n.js:120
+msgid "Too many messages. Try again later"
+msgstr "மிக அதிகமான செய்திகள். பின்னர் மீண்டும் முயற்சிக்கவும்"
+
 #: src/i18n.js:110
 msgid "Unread messages"
 msgstr "படிக்காத செய்திகள்"

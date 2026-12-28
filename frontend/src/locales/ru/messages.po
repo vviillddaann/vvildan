@@ -319,6 +319,10 @@ msgstr "До даты"
 msgid "To date (optional)"
 msgstr "Дата окончания (необязательно)"
 
+#: src/i18n.js:120
+msgid "Too many messages. Try again later"
+msgstr "Слишком много сообщений. Попробуйте позже"
+
 #: src/i18n.js:110
 msgid "Unread messages"
 msgstr "Непрочитанные сообщения"

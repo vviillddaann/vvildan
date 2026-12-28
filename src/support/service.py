@@ -9,7 +9,7 @@ from bot import topics, translation, utils
 from src.background import run_in_background
 from src.config import get_settings
 from src.database import User
-from src.support import limits, schemas
+from src.support import schemas
 from src.support.attachments import read_attachments
 from src.support.delivery import retry_after_flood_limit, send_attachments
 
@@ -18,21 +18,11 @@ HEADING = "🆘 Help request (web app)"
 DELIVERY_TIMEOUT_SECONDS = 2100
 
 
-async def send_support_message(user: User, form: schemas.SupportForm) -> None:
+async def send_support_message(user: User, form: schemas.SupportForm):
+    """Check the message and return the task that delivers it, which outlives the request."""
     form.body = form.body.strip()
     if not form.body:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Message cannot be empty")
-    # Before the files are read into memory.
-    limits.reserve(user.id)
-    try:
-        delivery = await _start_delivery(user, form)
-    except Exception:
-        limits.release(user.id)
-        raise
-    delivery.add_done_callback(lambda _: limits.release(user.id))
-
-
-async def _start_delivery(user: User, form: schemas.SupportForm):
     attachments = await read_attachments(form.files)
     return run_in_background(
         deliver_support_message(user, form, attachments),

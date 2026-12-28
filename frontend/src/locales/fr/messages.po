@@ -319,6 +319,10 @@ msgstr "À ce jour"
 msgid "To date (optional)"
 msgstr "Date de fin (facultative)"
 
+#: src/i18n.js:120
+msgid "Too many messages. Try again later"
+msgstr "Trop de messages. Réessayez plus tard"
+
 #: src/i18n.js:110
 msgid "Unread messages"
 msgstr "Messages non lus"

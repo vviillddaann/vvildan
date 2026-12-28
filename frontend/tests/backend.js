@@ -36,7 +36,8 @@ export function fakeBackend(routes = {}) {
     const call = {
       route: `${config.method.toUpperCase()} ${config.url}`,
       params: config.params,
-      body: config.data ? JSON.parse(config.data) : undefined,
+      // Uploads stay as the form they are; other bodies arrive as JSON text.
+      body: typeof config.data === 'string' ? JSON.parse(config.data) : config.data,
       authorization: config.headers.Authorization,
     }
     calls.push(call)

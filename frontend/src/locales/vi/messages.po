@@ -319,6 +319,10 @@ msgstr "Đến nay"
 msgid "To date (optional)"
 msgstr "Đến ngày (không bắt buộc)"
 
+#: src/i18n.js:120
+msgid "Too many messages. Try again later"
+msgstr "Quá nhiều tin nhắn. Vui lòng thử lại sau"
+
 #: src/i18n.js:110
 msgid "Unread messages"
 msgstr "Tin nhắn chưa đọc"
