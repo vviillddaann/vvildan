@@ -11,9 +11,17 @@ The input is `$ARGUMENTS`: a card title, part of one, or a description of the wo
 1. Find the card on the `courier` MCP server. A card matches when its title names the same work as
    the input; a shared word or area is not enough.
    - Call `list_doing`. One card matches: take it.
-   - Else call `list_todo`. One card matches: move it with `start_todo`.
-   - No card matches in either: create one without asking, as in "Write a card" below, move it with
-     `start_todo` and tell the user its title and type. If you came here from the `fix` or
+   - Else call `list_todo`. One card matches: move it with `start_todo`. If that is refused because
+     `blocked` or `done` has the title, go on as for a match there. An empty card can be a copy left
+     behind when the card moved on.
+   - Before creating a card, call `list_blocked` and `list_done`:
+     - A card in `blocked` matches: its work is waiting. Tell the user and stop. To go on with it,
+       they move it back to `todo` in Obsidian; if it is other work, create a card with another title.
+     - A card in `done` matches: the work was finished. If it is needed again (a bug that came back,
+       more to do), create a card with a title that no column has, such as with today's date, and
+       name the finished one in its text. If you cannot tell whether it is needed again, ask.
+   - No card matches in any column: create one without asking, as in "Write a card" below, move it
+     with `start_todo` and tell the user its title and type. If you came here from the `fix` or
      `feature` skill, leave this to that skill.
    - Several cards match, or you cannot tell whether one is the same work: show them and ask which
      one, or whether to create a new one. Stop until the user answers.
@@ -21,7 +29,7 @@ The input is `$ARGUMENTS`: a card title, part of one, or a description of the wo
 2. Call `read_doing` for that note.
 3. Run `python3 .claude/task.py start "<note file name>"`. If it reports uncommitted changes, show them and ask the user what to do.
    If the branch already exists for a card you have just created, stop and tell the user: a card
-   with that title, perhaps now in `blocked`, was worked on before.
+   with that title was worked on before.
 4. Tell the user the branch name and summarise the task in a few lines.
 5. Choose how to work from the `type` property at the top of the note. Ask if the note leaves the goal
    unclear.
@@ -56,7 +64,9 @@ the user's action, or other work that does not belong on the current branch, cre
 `add_todo` straight away, without asking first. Examples: a manual check, a setting or access only
 they have, a decision that can wait, or a problem outside this task.
 
-- Check `list_todo` and `list_doing` first, so that the same thing does not get a second card.
+- Check `list_todo`, `list_doing`, `list_blocked` and `list_done` first, so that the same thing
+  does not get a second card. A card in `blocked` already covers it. If the card is in `done` and the
+  problem is back, create one with a new title.
 - Write it as in "Write a card". Add why it needs the user or is separate work, the steps to take
   and which task it came from. Leave the card in `todo`.
 - Tell the user which cards you created.

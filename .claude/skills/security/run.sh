@@ -72,6 +72,7 @@ main() {
     # Only what the skill needs. This is a guard against mistakes, not a sandbox: the tests and
     # package scripts that it runs are code, with this user's access.
     set -- Skill Glob Grep mcp__courier__list_todo mcp__courier__list_doing \
+        mcp__courier__list_blocked mcp__courier__list_done \
         "Bash(python3 .claude/skills/security/scan.py)" \
         "Bash(python3 .claude/skills/security/scan.py *)" "Bash(git status *)" "Bash(git log *)"
     if [ -z "$dry_run" ]; then

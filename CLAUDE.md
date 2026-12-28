@@ -110,7 +110,7 @@ configured in `.mcp.json` and needs `../obsidian-vps` with its `.env`.
 | Need | Tools | When to use |
 | --- | --- | --- |
 | Project docs | `list_docs`, `read_doc` | The code and this file leave a question open |
-| Look at the board | `list_todo`, `list_doing`, `read_doing` | The user asks about tasks |
+| Look at the board | `list_todo`, `list_doing`, `list_blocked`, `list_done`, `read_doing` | The user asks about tasks; before creating a card |
 | Start a card | `start_todo` | The user asks for that task |
 | Mark a card's risk | `set_risk` | Before a task is finished (`.claude/skills/task/ship.md`) |
 | New card | `add_todo` | The user asks for one, `/task` finds no card for its argument, or a task turns up something that needs their action or work that does not belong on the current branch: add it without asking (see the `task` skill) |
