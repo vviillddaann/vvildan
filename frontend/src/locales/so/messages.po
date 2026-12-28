@@ -319,6 +319,10 @@ msgstr "Ilaa hadda"
 msgid "To date (optional)"
 msgstr "Taariikhda dhammaadka (ikhtiyaari)"
 
+#: src/i18n.js:120
+msgid "Too many messages. Try again later"
+msgstr "Farriimo aad u badan. Mar dambe isku day"
+
 #: src/i18n.js:110
 msgid "Unread messages"
 msgstr "Farriimaha aan la akhriyin"

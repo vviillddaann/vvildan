@@ -117,6 +117,7 @@ export const getMessages = (_) => ({
   supportSent: _(msg`Sent. Support will reply in the Telegram bot.`),
   rightsReserved: _(msg`Courier Bot. All rights reserved.`),
   onlyMedia: _(msg`Only photos and videos can be attached`),
+  tooManyMessages: _(msg`Too many messages. Try again later`),
 })
 
 export { i18n }

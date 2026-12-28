@@ -319,6 +319,10 @@ msgstr "آج تک"
 msgid "To date (optional)"
 msgstr "آخری تاریخ (اختیاری)"
 
+#: src/i18n.js:120
+msgid "Too many messages. Try again later"
+msgstr "بہت زیادہ پیغامات۔ بعد میں دوبارہ کوشش کریں"
+
 #: src/i18n.js:110
 msgid "Unread messages"
 msgstr "بغیر پڑھے پیغامات"

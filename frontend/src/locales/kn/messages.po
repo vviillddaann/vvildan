@@ -319,6 +319,10 @@ msgstr "ಇಲ್ಲಿಯವರೆಗೆ"
 msgid "To date (optional)"
 msgstr "ಕೊನೆಯ ದಿನಾಂಕ (ಐಚ್ಛಿಕ)"
 
+#: src/i18n.js:120
+msgid "Too many messages. Try again later"
+msgstr "ಹಲವಾರು ಸಂದೇಶಗಳು. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+
 #: src/i18n.js:110
 msgid "Unread messages"
 msgstr "ಓದದ ಸಂದೇಶಗಳು"

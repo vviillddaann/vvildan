@@ -319,6 +319,10 @@ msgstr "현재까지"
 msgid "To date (optional)"
 msgstr "종료일(선택 사항)"
 
+#: src/i18n.js:120
+msgid "Too many messages. Try again later"
+msgstr "메시지가 너무 많습니다. 나중에 다시 시도하세요"
+
 #: src/i18n.js:110
 msgid "Unread messages"
 msgstr "읽지 않은 메시지"

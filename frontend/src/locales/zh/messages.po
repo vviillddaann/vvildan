@@ -319,6 +319,10 @@ msgstr "迄今为止"
 msgid "To date (optional)"
 msgstr "结束日期（可选）"
 
+#: src/i18n.js:120
+msgid "Too many messages. Try again later"
+msgstr "消息过多，请稍后再试"
+
 #: src/i18n.js:110
 msgid "Unread messages"
 msgstr "未读消息"

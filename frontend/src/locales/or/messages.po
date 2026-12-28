@@ -319,6 +319,10 @@ msgstr "ଆଜି ପର୍ଯ୍ୟନ୍ତ"
 msgid "To date (optional)"
 msgstr "ଶେଷ ତାରିଖ (ଇଚ୍ଛାଧୀନ)"
 
+#: src/i18n.js:120
+msgid "Too many messages. Try again later"
+msgstr "ଅତ୍ୟଧିକ ବାର୍ତ୍ତା। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"
+
 #: src/i18n.js:110
 msgid "Unread messages"
 msgstr "ପଢ଼ା ହୋଇନଥିବା ସନ୍ଦେଶ"

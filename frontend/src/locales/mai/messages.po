@@ -319,6 +319,10 @@ msgstr "आज तक"
 msgid "To date (optional)"
 msgstr "अन्तिम तारीख (वैकल्पिक)"
 
+#: src/i18n.js:120
+msgid "Too many messages. Try again later"
+msgstr "बहुत बेसी सन्देश। बादमे फेर प्रयास करू"
+
 #: src/i18n.js:110
 msgid "Unread messages"
 msgstr "बिनु पढ़ल संदेश"
