@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react'
 import { addDays, format } from 'date-fns'
 import { describe, expect, it } from 'vitest'
-import { failure, fakeBackend } from './backend'
+import { failure, fakeBackend, page } from './backend'
 import { dubai, kazan, request, searchResult } from './data'
 import { renderApp } from './render'
 
@@ -33,7 +33,15 @@ const submit = (user) => user.click(screen.getByRole('button', { name: 'Submit r
 
 describe('new request', () => {
   it('sends what a sender filled in and clears the form', async () => {
-    const calls = fakeBackend({ 'GET /api/search': search, 'POST /api/requests': request() })
+    const saved = []
+    const calls = fakeBackend({
+      'GET /api/search': search,
+      'GET /api/requests': () => page(saved),
+      'POST /api/requests': () => {
+        saved.push(request())
+        return request()
+      },
+    })
     const user = renderApp()
 
     await enterDate(user, 'From date', inTenDays)
@@ -61,6 +69,8 @@ describe('new request', () => {
     expect(screen.getByLabelText('From date')).toHaveValue('')
     expect(screen.getByLabelText('Baggage comments')).toHaveValue('')
     expect(screen.queryByText('Kazan, Russia')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'My Requests' }))
+    expect(screen.getByRole('button', { name: /#7/ })).toHaveTextContent('Kazan → Dubai')
   })
 
   it('sends a courier one date and one city each way', async () => {
