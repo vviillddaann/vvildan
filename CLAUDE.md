@@ -4,8 +4,17 @@
 
 A service that matches people who need something delivered (**senders**) with travellers
 who can carry it (**couriers**) between cities. Users register through a Telegram bot and
-use a web app, both as a Telegram Mini App and in the browser. Production:
+use a web app, both as a Telegram Mini App and in the browser. Development site:
 <https://labhealth.pro/webapp/>.
+
+## Development and production
+
+- The VPS in this file runs the `dev` branch and serves the development site. No real users use it.
+  It is open to the internet all the same, so it keeps `MODE=PROD`.
+- Production is on another VPS, which the user manages by hand. Claude has no access to it and no
+  information about it.
+- Claude works only with the `dev` branch and the development VPS: task branches start from `dev`
+  and merge back into it. Leave `main` to the user: do not merge into it, push to it or delete it.
 
 ## Services
 
@@ -60,7 +69,7 @@ cd frontend && npm ci && npm run lint && npm test && npm run build
 
 - Telegram is blocked for some users, so API requests send Telegram calls through
   `run_in_background` (`src/background.py`) and respond without waiting.
-- Tests run on SQLite and production on PostgreSQL. Verify PostgreSQL-specific queries
+- Tests run on SQLite and the app on PostgreSQL. Verify PostgreSQL-specific queries
   against the compose database.
 - `.flake8` lists the wemake violations each old file already had. Fix new ones in the code
   instead of adding them to the list.
@@ -146,7 +155,7 @@ app, look at it there before finishing; use it too to reproduce a UI bug.
    `browser_take_screenshot` without `filename` saves to `.playwright-mcp/`, which git ignores.
 4. `sh scripts/ui_stack.sh down` when done.
 
-Open only this local stack, never production. The server blocks requests to other sites, but that is
+Open only this local stack, never a deployed site. The server blocks requests to other sites, but that is
 a guard against mistakes, not a security boundary: it does not cover redirects.
 
 ### `google-drive` MCP server
@@ -179,8 +188,8 @@ installed version and need `uv sync` first.
 - Validate every change. Cover new behaviour and fixed bugs with tests. Where pytest cannot reach,
   add another kind of check: PostgreSQL queries and migrations against the compose database, UI in
   the running app, scripts and config by running them locally (compose stack, dry run, syntax
-  check), never against the VPS, production data or the production Telegram bot: run `bot` or
-  `api` only with a test `BOT_TOKEN`. If no check exists, build one. In the pull request, say what
+  check), never against the VPS or production, their data or their Telegram bots: run
+  `bot` or `api` only with a test `BOT_TOKEN`. If no check exists, build one. In the pull request, say what
   was verified and what was not.
 - For a task, commit, push and open the pull request without asking. A `low` risk change is then
   merged and deployed, with no link sent. For `medium` and `high`, send the pull request link, adding
@@ -216,7 +225,7 @@ installed version and need `uv sync` first.
 - The sudo password is in the local `.env` file (variable `SUDO_PASSWORD`). Use it
   directly from the file, keeping it out of output and commits.
 - The project on the VPS is located at `/home/bikmetle/vvildan`
-- Logs hold users' data. Read production logs only with `sh .claude/skills/fix/logs.sh`, which masks
+- Logs hold users' data. Read the VPS logs only with `sh .claude/skills/fix/logs.sh`, which masks
   it: not with `docker compose logs` or from the files on the VPS.
 - `/logs` reports the state of each service and the recent errors, changing nothing.
 
