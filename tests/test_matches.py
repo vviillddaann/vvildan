@@ -423,3 +423,58 @@ async def test_creating_request_triggers_candidate_notifications(
     assert response.status_code == 201
     await asyncio.sleep(0)
     notify.assert_awaited_once_with(response.json()["id"])
+
+
+@pytest.mark.asyncio
+async def test_notify_request_candidates_names_cities_in_the_language_of_the_text(
+    factory: FactoryNamespace,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    sender = await factory.User(tg_id=3201, language_code="ar-EG")
+    departure = await factory.City(name="Moscow")
+    arrival = await factory.City(name="Istanbul")
+    async with async_session_maker() as session:
+        session.add_all(
+            [
+                CityName(city_id=departure.id, language_code="ar", name="موسكو"),
+                CityName(city_id=arrival.id, language_code="ar", name="إسطنبول"),
+            ]
+        )
+        await session.commit()
+    await factory.Request(
+        user=sender,
+        date_from=date(2026, 9, 12),
+        date_to=None,
+        departure_cities=[departure],
+        arrival_cities=[arrival],
+    )
+    courier_request = await factory.Request(
+        user=await factory.User(tg_id=3202, name="Courier"),
+        role=RequestRole.courier,
+        date_from=date(2026, 9, 13),
+        date_to=date(2026, 9, 13),
+        departure_cities=[departure],
+        arrival_cities=[arrival],
+        comment="Documents",
+    )
+    fake_bot = SimpleNamespace(
+        send_message=AsyncMock(),
+        session=SimpleNamespace(close=AsyncMock()),
+    )
+    monkeypatch.setattr("src.matches.service.Bot", lambda token: fake_bot)
+    settings = SimpleNamespace(
+        BOT_TOKEN=SecretStr("123:test"),
+        WEBAPP_URL="https://example.com/custom-app/",
+    )
+
+    await notify_request_candidates(courier_request.id, settings)
+
+    assert fake_bot.send_message.await_args.kwargs["text"] == (
+        "A new candidate matches your request(s):\n"
+        "Moscow → Istanbul, 2026-09-12 – no end date\n\n"
+        "Candidate: Courier\n"
+        "Moscow → Istanbul\n"
+        "Date: 2026-09-13\n"
+        "Comment: Documents\n\n"
+        "Click Open matches to view the candidate in the web app."
+    )

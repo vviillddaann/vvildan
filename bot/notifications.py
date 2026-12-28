@@ -38,7 +38,8 @@ def normalize_language(language_code: str | None) -> str:
     return (language_code or "en").lower().replace("_", "-").split("-", 1)[0]
 
 
-def _supported_language(language_code: str | None) -> str:
+def notification_language(language_code: str | None) -> str:
+    """Language of the notification text, for the names put into it too."""
     language = normalize_language(language_code)
     return language if language in NOTIFICATION_MESSAGES else "en"
 
@@ -62,7 +63,7 @@ def describe_request(
     date_to: date | None,
 ) -> str:
     """Name a request by its route and dates, so that its card can be found."""
-    dates = _format_dates(date_from, date_to, _supported_language(language_code))
+    dates = _format_dates(date_from, date_to, notification_language(language_code))
     return f"{departure} → {arrival}, {dates}"
 
 
@@ -95,7 +96,7 @@ def get_candidate_notification(
     date_to: date | None,
     comment: str | None,
 ) -> tuple[str, str]:
-    language = _supported_language(language_code)
+    language = notification_language(language_code)
     messages = NOTIFICATION_MESSAGES[language]
     lines = [
         messages["headline"],
