@@ -3,8 +3,8 @@
 
 Required columns: entity_type, entity_key, language_code, name.
 
-Keys are an ISO country code (country), ``ISO|English city name`` (city), or an
-OurAirports ident (airport). Running the importer repeatedly is safe.
+Keys are an ISO country code (country) or ``ISO|English city name`` (city).
+Running the importer repeatedly is safe.
 """
 
 import argparse
@@ -30,8 +30,6 @@ def read_rows(path: Path) -> list[dict[str, str]]:
 
 async def import_rows(rows: list[dict[str, str]]) -> tuple[int, int]:
     from src.database import (
-        Airport,
-        AirportName,
         City,
         CityName,
         Country,
@@ -42,7 +40,6 @@ async def import_rows(rows: list[dict[str, str]]) -> tuple[int, int]:
     async with async_session_maker() as session:
         countries = (await session.scalars(select(Country))).all()
         cities = (await session.scalars(select(City))).all()
-        airports = (await session.scalars(select(Airport))).all()
 
         countries_by_code = {
             country.iso_code.upper(): country for country in countries if country.iso_code
@@ -55,19 +52,16 @@ async def import_rows(rows: list[dict[str, str]]) -> tuple[int, int]:
             for city in cities
             if city.country_id in country_codes_by_id
         }
-        airports_by_ident = {airport.ident.upper(): airport for airport in airports}
 
         model_and_entities = {
             "country": (CountryName, countries_by_code, "country"),
             "city": (CityName, city_by_key, "city"),
-            "airport": (AirportName, airports_by_ident, "airport"),
         }
         existing = {
             (model.__tablename__, alias_id, code, name)
             for model, foreign_key in (
                 (CountryName, "country_id"),
                 (CityName, "city_id"),
-                (AirportName, "airport_id"),
             )
             for alias_id, code, name in (
                 await session.execute(

@@ -47,12 +47,12 @@ def save_cache(payload: dict) -> None:
 
 
 async def populate(dry_run: bool, refresh: bool) -> None:
-    from scripts.populate_location_names import load_country_features, normalize
-    from scripts.populate_wikidata_airport_names import (
-        entity_labels,
-        sparql_entities,
+    from scripts.populate_location_names import (
+        load_country_features,
+        normalize,
         supported_languages,
     )
+    from scripts.wikidata_api import entity_labels, sparql_entities
     from src.database import City, CityName, Country, async_session_maker, engine
 
     languages = supported_languages()
@@ -97,7 +97,7 @@ async def populate(dry_run: bool, refresh: bool) -> None:
             unmatched_geonames = 0
             for code, country_cities in sorted(cities_by_country.items()):
                 print(f"Matching cities in {code}", file=sys.stderr)
-                geonames_cities, _ = await asyncio.to_thread(load_country_features, code)
+                geonames_cities = await asyncio.to_thread(load_country_features, code)
                 for city in country_cities:
                     candidates = geonames_cities.get(normalize(city.name), [])
                     if not candidates:

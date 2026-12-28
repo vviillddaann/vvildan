@@ -8,7 +8,6 @@ import argparse
 import asyncio
 import csv
 import io
-import math
 import re
 import sys
 import time
@@ -28,7 +27,6 @@ CACHE_DIR = PROJECT_ROOT / "data" / "geonames"
 BASE_URL = "https://download.geonames.org/export/dump"
 LOCALES_FILE = PROJECT_ROOT / "frontend" / "src" / "i18n.js"
 USER_AGENT = "vvildan-location-importer/1.0"
-AIRPORT_FEATURE_CODES = {"AIRP", "AIRF"}
 DOWNLOAD_DELAY_SECONDS = 1.0
 MAX_DOWNLOAD_ATTEMPTS = 7
 RETRYABLE_HTTP_STATUSES = {429, 500, 502, 503, 504}
@@ -114,17 +112,6 @@ def normalize(value: str) -> str:
     return " ".join(re.sub(r"[^\w]+", " ", value.casefold()).split())
 
 
-def distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
-    lat1, lat2 = math.radians(lat1), math.radians(lat2)
-    delta_lat = lat2 - lat1
-    delta_lon = math.radians(lon2 - lon1)
-    value = (
-        math.sin(delta_lat / 2) ** 2
-        + math.cos(lat1) * math.cos(lat2) * math.sin(delta_lon / 2) ** 2
-    )
-    return 6371.0088 * 2 * math.asin(math.sqrt(value))
-
-
 def country_geoname_ids() -> dict[str, int]:
     path = download(f"{BASE_URL}/countryInfo.txt", CACHE_DIR / "countryInfo.txt")
     result = {}
@@ -141,31 +128,17 @@ def country_geoname_ids() -> dict[str, int]:
 def load_country_features(code: str):
     path = download(f"{BASE_URL}/{code}.zip", CACHE_DIR / f"{code}.zip")
     cities_by_name = defaultdict(list)
-    geo_airports = []
     for columns in zip_rows(path):
         if len(columns) < 15:
             continue
         geoname_id = int(columns[0])
-        feature_class, feature_code = columns[6], columns[7]
-        if feature_class == "P":
+        if columns[6] == "P":
             names = {columns[1], columns[2], *columns[3].split(",")}
             population = int(columns[14] or 0)
             for name in names:
                 if name:
                     cities_by_name[normalize(name)].append((population, geoname_id))
-        elif feature_class == "S" and feature_code in AIRPORT_FEATURE_CODES:
-            geo_airports.append((geoname_id, float(columns[4]), float(columns[5]), columns[1]))
-    return cities_by_name, geo_airports
-
-
-def choose_airport_match(airport, candidates, radius_km: float):
-    nearby = []
-    for geoname_id, latitude, longitude, name in candidates:
-        distance = distance_km(airport.latitude, airport.longitude, latitude, longitude)
-        if distance <= radius_km:
-            name_overlap = bool(set(normalize(airport.name).split()) & set(normalize(name).split()))
-            nearby.append((not name_overlap, distance, geoname_id))
-    return min(nearby)[2] if nearby else None
+    return cities_by_name
 
 
 def load_best_aliases(code: str, languages: set[str], wanted_ids: set[int]):
@@ -196,14 +169,11 @@ def load_best_aliases(code: str, languages: set[str], wanted_ids: set[int]):
 
 
 async def populate(
-    radius_km: float,
     dry_run: bool,
     country_code: str | None = None,
     language_code: str | None = None,
 ) -> None:
     from src.database import (
-        Airport,
-        AirportName,
         City,
         CityName,
         Country,
@@ -223,21 +193,14 @@ async def populate(
     async with async_session_maker() as session:
         countries = (await session.scalars(select(Country))).all()
         cities = (await session.scalars(select(City))).all()
-        airports = (await session.scalars(select(Airport))).all()
         cities_by_country = defaultdict(list)
-        airports_by_country = defaultdict(list)
-        {country.id: country for country in countries}
-        city_by_id = {city.id: city for city in cities}
         for city in cities:
             cities_by_country[city.country_id].append(city)
-        for airport in airports:
-            airports_by_country[city_by_id[airport.city_id].country_id].append(airport)
 
         existing = set()
         for model, foreign_key in (
             (CountryName, "country_id"),
             (CityName, "city_id"),
-            (AirportName, "airport_id"),
         ):
             rows = await session.execute(
                 select(getattr(model, foreign_key), model.language_code, model.name)
@@ -246,7 +209,6 @@ async def populate(
 
         added = defaultdict(int)
         unmatched_cities = 0
-        unmatched_airports = 0
         for country in countries:
             code = (country.iso_code or "").upper()
             if country_code and code != country_code:
@@ -255,7 +217,7 @@ async def populate(
                 print(f"Skipping country without a GeoNames ISO mapping: {country.name}")
                 continue
             print(f"Processing {code} ({country.name})")
-            city_names, geo_airports = await asyncio.to_thread(load_country_features, code)
+            city_names = await asyncio.to_thread(load_country_features, code)
             entity_by_geoname_id = {country_ids[code]: (CountryName, country, "country")}
 
             for city in cities_by_country[country.id]:
@@ -265,13 +227,6 @@ async def populate(
                     continue
                 geoname_id = max(candidates)[1]
                 entity_by_geoname_id[geoname_id] = (CityName, city, "city")
-
-            for airport in airports_by_country[country.id]:
-                geoname_id = choose_airport_match(airport, geo_airports, radius_km)
-                if geoname_id is None:
-                    unmatched_airports += 1
-                    continue
-                entity_by_geoname_id[geoname_id] = (AirportName, airport, "airport")
 
             aliases = await asyncio.to_thread(
                 load_best_aliases, code, languages, set(entity_by_geoname_id)
@@ -289,23 +244,14 @@ async def populate(
 
         if dry_run:
             await session.rollback()
-        print(
-            f"Added country={added['country']}, city={added['city']}, "
-            f"airport={added['airport']} localized names"
-        )
-        print(f"Unmatched cities={unmatched_cities}, airports={unmatched_airports}")
+        print(f"Added country={added['country']}, city={added['city']} localized names")
+        print(f"Unmatched cities={unmatched_cities}")
         if dry_run:
             print("Dry run: database changes were rolled back")
 
 
 async def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--airport-radius-km",
-        type=float,
-        default=15.0,
-        help="Maximum distance for matching an app airport to GeoNames (default: 15)",
-    )
     parser.add_argument(
         "--country",
         type=lambda value: value.strip().upper(),
@@ -321,7 +267,6 @@ async def main() -> None:
     if args.country and (len(args.country) != 2 or not args.country.isalpha()):
         parser.error("--country must be a two-letter ISO country code (for example: RU)")
     await populate(
-        args.airport_radius_km,
         args.dry_run,
         country_code=args.country,
         language_code=args.language,
