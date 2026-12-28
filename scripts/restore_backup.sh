@@ -17,6 +17,12 @@ if [ ! -f "$BACKUP_PATH" ]; then
     exit 1
 fi
 
+# A relative path starts from the caller's folder, which the `cd` below leaves.
+case "$BACKUP_PATH" in
+    /*) ;;
+    *) BACKUP_PATH=$PWD/$BACKUP_PATH ;;
+esac
+
 cd "$PROJECT_DIR"
 
 if ! docker compose ps --status running --services | grep -qx db; then
