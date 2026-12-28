@@ -1,5 +1,3 @@
-import logging
-
 from jinja2 import PackageLoader
 from sqladmin import Admin, ModelView
 from sqladmin.authentication import AuthenticationBackend
@@ -20,7 +18,6 @@ from src.database import (
     async_session_maker,
     engine,
 )
-from src.matches.service import notify_match_users
 
 
 class AdminAuthentication(AuthenticationBackend):
@@ -60,22 +57,19 @@ class UserView(ModelView, model=User):
 
 
 class RequestView(ModelView, model=Request):
-    pass
+    # Picking a match here would move it to this request.
+    form_excluded_columns = [Request.sender_matches, Request.courier_matches]
 
 
 class MatchView(ModelView, model=Match):
-    form_excluded_columns = [Match.sender_seen_at, Match.courier_seen_at]
-
-    async def after_model_change(self, data, model, is_created, request):
-        if not is_created:
-            return None
-        try:
-            await notify_match_users(model.id)
-        except Exception:
-            # The match is already committed; a Telegram outage must not make the
-            # admin retry and accidentally create a duplicate match.
-            logging.exception("Could not notify users about match %s", model.id)
-        return None
+    # A match is saved when a user writes to a candidate; admins do not pair requests.
+    can_create = False
+    form_excluded_columns = [
+        Match.sender_request,
+        Match.courier_request,
+        Match.sender_seen_at,
+        Match.courier_seen_at,
+    ]
 
 
 class CountryView(ModelView, model=Country):

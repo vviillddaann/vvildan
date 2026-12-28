@@ -10,9 +10,6 @@ NOTIFICATION_MESSAGES = {
         "button": "Open matches",
         "any_date": "any date",
         "no_end_date": "no end date",
-        "match_headline": "A new match was found for your request:",
-        "matched_with": "Matched with: {matched_name}",
-        "match_instruction": "Click Open matches to view it in the web app.",
     },
     "ru": {
         "headline": "Новый кандидат подходит для ваших запросов:",
@@ -23,9 +20,6 @@ NOTIFICATION_MESSAGES = {
         "button": "Открыть совпадения",
         "any_date": "любая дата",
         "no_end_date": "без даты окончания",
-        "match_headline": "Найдено новое совпадение для вашего запроса:",
-        "matched_with": "Совпадение с: {matched_name}",
-        "match_instruction": ("Нажмите «Открыть совпадения», чтобы увидеть " "его в приложении."),
     },
     "id": {
         "headline": "Kandidat baru cocok dengan permintaan Anda:",
@@ -36,9 +30,6 @@ NOTIFICATION_MESSAGES = {
         "button": "Buka kecocokan",
         "any_date": "tanggal apa pun",
         "no_end_date": "tanpa tanggal akhir",
-        "match_headline": "Kecocokan baru ditemukan untuk permintaan Anda:",
-        "matched_with": "Cocok dengan: {matched_name}",
-        "match_instruction": "Klik Buka kecocokan untuk melihatnya di aplikasi web.",
     },
 }
 
@@ -121,37 +112,5 @@ def get_candidate_notification(
         ),
         "",
         messages["instruction"],
-    ]
-    return "\n".join(lines), messages["button"]
-
-
-def get_match_notification(
-    language_code: str | None,
-    *,
-    own_request: str,
-    matched_name: str,
-    departure: str,
-    arrival: str,
-    date_from: date | None,
-    date_to: date | None,
-    comment: str | None,
-) -> tuple[str, str]:
-    language = _supported_language(language_code)
-    messages = NOTIFICATION_MESSAGES[language]
-    lines = [
-        messages["match_headline"],
-        own_request,
-        "",
-        messages["matched_with"].format(matched_name=matched_name),
-        *_request_lines(
-            language,
-            departure=departure,
-            arrival=arrival,
-            date_from=date_from,
-            date_to=date_to,
-            comment=comment,
-        ),
-        "",
-        messages["match_instruction"],
     ]
     return "\n".join(lines), messages["button"]
