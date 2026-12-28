@@ -22,6 +22,22 @@ async def _send_unread(client) -> tuple[int, bool]:
     return response.status_code, bool(asked_for)
 
 
+async def _slow_form(asked_for: asyncio.Event, finish: asyncio.Event):
+    asked_for.set()
+    await finish.wait()
+    yield b'--x\r\nContent-Disposition: form-data; name="body"\r\n\r\nHi\r\n--x--\r\n'
+
+
+async def _start_slow_upload(client) -> tuple[asyncio.Task, asyncio.Event]:
+    """Start sending a message whose body stays on its way until `finish` is set."""
+    asked_for, finish = asyncio.Event(), asyncio.Event()
+    headers = {"Content-Type": "multipart/form-data; boundary=x"}
+    form = _slow_form(asked_for, finish)
+    upload = asyncio.create_task(client.post("/api/support", content=form, headers=headers))
+    await asyncio.wait_for(asked_for.wait(), 5)
+    return upload, finish
+
+
 async def _send_and_deliver(client) -> int:
     response = await client.post("/api/support", data={"body": "Hi"})
     await asyncio.gather(*background._tasks)
@@ -72,3 +88,32 @@ async def test_unreadable_form_does_not_count_as_pending(auth_ac, delivery) -> N
         assert broken.status_code == 400
 
     assert await _send_and_deliver(auth_ac.client) == 202
+
+
+@pytest.mark.asyncio
+async def test_upload_still_arriving_takes_no_room(auth_ac, monkeypatch, delivery) -> None:
+    monkeypatch.setattr(limits, "MAX_PENDING", 1)
+    upload, finish = await _start_slow_upload(auth_ac.client)
+
+    meanwhile = await _send_and_deliver(auth_ac.client)
+    finish.set()
+
+    assert meanwhile == 202
+    assert (await upload).status_code == 202
+    await asyncio.gather(*background._tasks)
+
+
+@pytest.mark.asyncio
+async def test_upload_is_refused_if_room_ran_out_meanwhile(auth_ac, monkeypatch) -> None:
+    monkeypatch.setattr(limits, "MAX_PENDING", 1)
+    telegram_answers = asyncio.Event()
+    monkeypatch.setattr(service, "deliver_support_message", lambda *args: telegram_answers.wait())
+    upload, finish = await _start_slow_upload(auth_ac.client)
+
+    meanwhile = await auth_ac.client.post("/api/support", data={"body": "Hi"})
+    finish.set()
+
+    assert meanwhile.status_code == 202
+    assert (await upload).status_code == 429
+    telegram_answers.set()
+    await asyncio.gather(*background._tasks)
