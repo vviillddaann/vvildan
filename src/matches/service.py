@@ -341,7 +341,8 @@ async def notify_request_candidates(
 
     requests_by_user = {}
     for candidate in candidates:
-        requests_by_user.setdefault(candidate.user.tg_id, []).append(candidate)
+        if candidate.user.tg_id is not None:
+            requests_by_user.setdefault(candidate.user.tg_id, []).append(candidate)
     if not requests_by_user:
         return
 

@@ -4,6 +4,7 @@ from unittest.mock import AsyncMock
 import pytest
 
 from src import background
+from src.database import User, async_session_maker
 from src.support import limits, schemas, service
 
 PHOTO_BYTES = b"\xff\xd8\xff photo bytes"
@@ -126,3 +127,18 @@ async def test_signed_out_user_cannot_write_to_support(client) -> None:
     response = await _send(client)
 
     assert response.status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_help_form_needs_a_telegram_account(auth_ac, monkeypatch) -> None:
+    deliver = AsyncMock()
+    monkeypatch.setattr(service, "deliver_support_message", deliver)
+    async with async_session_maker() as session:
+        user = await session.get(User, auth_ac.current_user.id)
+        user.tg_id = None
+        await session.commit()
+
+    response = await _send(auth_ac.client)
+
+    assert response.status_code == 409
+    deliver.assert_not_called()

@@ -286,6 +286,8 @@ async def notify_message_recipient(
     body: str,
     settings: Settings | None = None,
 ) -> None:
+    if recipient.tg_id is None:
+        return
     settings = settings or get_settings()
     bot = Bot(token=settings.BOT_TOKEN.get_secret_value())
     keyboard = InlineKeyboardMarkup(

@@ -19,6 +19,9 @@ DELIVERY_TIMEOUT_SECONDS = 2100
 
 
 async def send_support_message(user: User, form: schemas.SupportForm) -> None:
+    # A topic belongs to a Telegram chat, so support has nowhere to reply to anyone else.
+    if user.tg_id is None:
+        raise HTTPException(status.HTTP_409_CONFLICT, "Support needs a Telegram account")
     form.body = form.body.strip()
     if not form.body:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Message cannot be empty")
