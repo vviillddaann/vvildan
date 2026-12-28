@@ -3,5 +3,5 @@
 PYSEC-2026-1325 ecdsa Never used: only python-jose needs it, as a fallback for the cryptography package, which is installed. Tokens use HS256 and RS256, not ECDSA.
 PYSEC-2026-4298 python-jose Needs decoding without a list of algorithms: every jwt.decode in src/auth passes exactly one, and jose rejects any other before it reads the key.
 GHSA-3g3m-2fjr-6pw4 glob Needs an AbortSignal: only @lingui/cli uses this glob, through globSync, and never passes a signal.
-GHSA-g3hv-75wg-m249 minimatch Needs a hostile pattern: only glob, for @lingui/cli, uses this minimatch, and the one pattern comes from frontend/lingui.config.js.
+GHSA-g3hv-75wg-m249 minimatch Needs a hostile pattern: only glob, for @lingui/cli, uses this minimatch, and its patterns come from frontend/lingui.config.js.
 GHSA-c859-jr93-m5j4 minimatch Needs a call to escape(): only glob, for @lingui/cli, uses this minimatch, and neither calls it.
