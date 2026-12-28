@@ -38,7 +38,7 @@ def find_geoname_ids(cities_by_country: dict[str, list]) -> dict[str, str]:
     result = {}
     for code, cities in sorted(cities_by_country.items()):
         print(f"Matching cities in {code}", file=sys.stderr)
-        geonames_cities, _ = load_country_features(code)
+        geonames_cities = load_country_features(code)
         for city in cities:
             candidates = []
             for name in candidate_names(city.name):
@@ -49,7 +49,7 @@ def find_geoname_ids(cities_by_country: dict[str, list]) -> dict[str, str]:
 
 
 def fetch_population_statements(qids: set[str]) -> dict[str, int]:
-    from scripts.populate_wikidata_airport_names import SPARQL_URL, batches, fetch_json
+    from scripts.wikidata_api import SPARQL_URL, batches, fetch_json
 
     statements = defaultdict(list)
     ordered_qids = sorted(qids, key=lambda value: int(value[1:]))
@@ -105,7 +105,7 @@ def save_cache(payload: dict) -> None:
 
 
 async def populate(dry_run: bool, refresh: bool) -> None:
-    from scripts.populate_wikidata_airport_names import sparql_entities
+    from scripts.wikidata_api import sparql_entities
     from src.database import City, Country, async_session_maker, engine
 
     async with async_session_maker() as session:

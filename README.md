@@ -71,8 +71,9 @@ docker compose up -d db
 
 ## Scripts
 
-Run these from the repository root. `scripts/security_accepted.txt` is not a script: it lists the
-findings that the weekly security check leaves out.
+Run these from the repository root. Two files in `scripts/` are not run by themselves:
+`security_accepted.txt` lists the findings that the weekly security check leaves out, and
+`wikidata_api.py` holds the Wikidata queries of the scripts below.
 
 Compose does not publish the database to your computer, so the scripts that use it run in the `api`
 image. Start the API, which also applies the migrations, then define this shortcut in your shell:
@@ -95,10 +96,26 @@ app's list of languages. The image holds the scripts as of the last build.
 ### Location data
 
 A new database gets its countries and cities from `backups/cities.dump`: [restore](#database-restore)
-it before the API starts for the first time. The scripts below add translated names (Wikidata) and
-populations ([GeoNames](https://www.geonames.org/), CC BY 4.0, and Wikidata). Downloads are cached
-in `data/geonames/` (ignored by git) and `data/wikidata/` (committed). `--dry-run` rolls back the
-database changes, but still writes the downloads and caches.
+it before the API starts for the first time. The scripts below add cities, translated names
+(GeoNames and Wikidata) and populations ([GeoNames](https://www.geonames.org/), CC BY 4.0, and
+Wikidata). GeoNames downloads are cached in `data/geonames/` (ignored by git) and Wikidata ones in
+`data/wikidata/` (committed). `--dry-run` rolls back the database changes, but still writes the
+downloads and caches.
+
+**`import_cities.py`** adds the countries and cities of the large and international airports listed
+by [OurAirports](https://ourairports.com/data/), and gives countries their OurAirports names and ISO
+codes. Options: `--dry-run`.
+
+```sh
+run_script scripts/import_cities.py
+```
+
+**`populate_location_names.py`** adds GeoNames names of countries and cities. Options:
+`--country TR`, `--language ru`, `--dry-run`.
+
+```sh
+run_script scripts/populate_location_names.py
+```
 
 **`populate_wikidata_country_names.py`** and **`populate_wikidata_city_names.py`** add names where
 one is still missing, and never replace a name. Options: `--dry-run`, `--refresh` (download again
@@ -124,41 +141,12 @@ Wikidata has them. Options: `--dry-run`, `--refresh`.
 run_script scripts/populate_wikidata_city_populations.py
 ```
 
-### Airport scripts, which no longer run
-
-The app no longer has airport tables, so these fail on import until they are updated or removed.
-
-**`import_airports.py`** imports airports from [OurAirports](https://ourairports.com/data/) with
-their countries and cities. Only `--download-only` still works: it saves the airports to
-`data/international_and_large_airports.csv` (`--output <path>` changes where).
-
-```sh
-run_script scripts/import_airports.py --download-only
-```
-
-**`populate_location_names.py`** adds GeoNames names of countries, cities and airports.
-
-```sh
-run_script scripts/populate_location_names.py
-```
-
-**`populate_wikidata_airport_names.py`** adds missing airport names from Wikidata.
-
-```sh
-run_script scripts/populate_wikidata_airport_names.py
-```
-
 **`import_location_names.py`** imports your own names from a CSV file with the columns
-`entity_type`, `entity_key`, `language_code` and `name`.
+`entity_type`, `entity_key`, `language_code` and `name`. The key is an ISO country code for a
+`country` (`TR`) and `ISO|English name` for a `city` (`TR|Istanbul`).
 
 ```sh
 run_script scripts/import_location_names.py data/names.csv
-```
-
-**`report_airport_localization.py`** lists the airports with no name in a language.
-
-```sh
-run_script scripts/report_airport_localization.py --language ru
 ```
 
 ### Administration
@@ -257,6 +245,67 @@ Run migrations:
 ```sh
 alembic upgrade head
 ```
+
+### Changing models
+
+The models are in `src/database.py`. To change them:
+
+1. Before renaming or removing something, find what uses it, the scripts included:
+   `grep -rnw <name> src bot scripts tests`.
+2. Edit the models, then build `api` with them and let it create the migration:
+
+   ```sh
+   docker compose up -d --build api
+   ```
+
+   ```sh
+   docker compose run --rm --user "$(id -u):$(id -g)" -v ./alembic:/app/alembic \
+     api alembic revision --autogenerate -m "describe the change"
+   ```
+
+3. Read the new file in `alembic/versions/` before applying it:
+   - A renamed table or column appears as a drop and an add, which loses its data. Use
+     `op.rename_table` or `op.alter_column(..., new_column_name=...)` instead.
+   - New values of an enum are not detected, and data is not moved for you. Write both by hand.
+   - Older differences between the models and the database are listed too. Delete what your change
+     does not need.
+4. Apply it with `docker compose up -d --build api`.
+5. Update `tests/factories.py` and the scripts, and run the tests. They fail if a script imports a
+   model that is gone.
+
+### Restoring airports
+
+Airports were removed in commit `efef31c`. Their data is still in `backups/airports.dump`, and
+commit `a99bbe0` has the last scripts that used them. The airports point to cities by ID, so this
+works on a database that got its cities from `backups/cities.dump` or `backups/airports.dump`.
+
+1. Copy the `Airport` and `AirportName` classes and `City.airports` from
+   `git show efef31c^:src/database.py` into `src/database.py`, and import `Boolean` and `Float`
+   from `sqlalchemy`.
+2. Create and apply the migration, as in [Changing models](#changing-models).
+3. Load the airports, then their names. One `pg_restore` of both tables loads the names first and
+   fails. Don't restore the whole dump over a database in use: that replaces its users too.
+
+   ```sh
+   for table in airports airport_names; do
+     docker compose exec -T db sh -c 'pg_restore --data-only --single-transaction --exit-on-error \
+       -U "$POSTGRES_USER" -d "$POSTGRES_DB" -t "$0" -t "$0_id_seq"' "$table" <backups/airports.dump
+   done
+   ```
+
+4. Bring back the airport scripts, which run as they were:
+
+   ```sh
+   for name in import_airports populate_wikidata_airport_names report_airport_localization; do
+     git show "a99bbe0:scripts/$name.py" >"scripts/$name.py"
+   done
+   git show a99bbe0:data/wikidata/airport_labels.json >data/wikidata/airport_labels.json
+   ```
+
+   `populate_location_names.py` and `import_location_names.py` also handled airports. Copy those
+   parts back by hand from the same commit: other scripts need the current versions.
+
+This brings back the data, not airports in the API or the web app.
 
 ## Admin
 

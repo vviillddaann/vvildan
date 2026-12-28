@@ -42,11 +42,8 @@ def save_cache(payload: dict) -> None:
 
 
 async def populate(dry_run: bool, refresh: bool) -> None:
-    from scripts.populate_wikidata_airport_names import (
-        entity_labels,
-        sparql_entities,
-        supported_languages,
-    )
+    from scripts.populate_location_names import supported_languages
+    from scripts.wikidata_api import entity_labels, sparql_entities
     from src.database import Country, CountryName, async_session_maker, engine
 
     languages = supported_languages()

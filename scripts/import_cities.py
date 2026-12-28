@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Download selected OurAirports data and import it into the application database."""
+"""Import countries and cities from OurAirports into the application database.
+
+The cities are those with a large or international airport.
+"""
 
 import argparse
 import asyncio
@@ -16,7 +19,6 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 AIRPORTS_URL = "https://davidmegginson.github.io/ourairports-data/airports.csv"
 COUNTRIES_URL = "https://davidmegginson.github.io/ourairports-data/countries.csv"
-DEFAULT_OUTPUT = PROJECT_ROOT / "data" / "international_and_large_airports.csv"
 
 # OurAirports uses district-level municipalities for these airports, but the
 # application searches and groups locations at city level.
@@ -45,20 +47,6 @@ CITY_BY_AIRPORT_IDENT = {
     "ZPCW": "Lincang",
 }
 
-OUTPUT_FIELDS = [
-    "ident",
-    "name",
-    "type",
-    "municipality",
-    "iso_country",
-    "country_name",
-    "iata_code",
-    "gps_code",
-    "latitude_deg",
-    "longitude_deg",
-    "scheduled_service",
-]
-
 
 def download_csv(url: str) -> list[dict[str, str]]:
     with urlopen(url, timeout=60) as response:
@@ -82,31 +70,19 @@ def select_airports(
         if not airport["municipality"] or airport["iso_country"] not in countries:
             continue
 
-        selected.append(
-            {
-                field: countries[airport["iso_country"]]
-                if field == "country_name"
-                else airport[field]
-                for field in OUTPUT_FIELDS
-            }
-        )
+        selected.append({**airport, "country_name": countries[airport["iso_country"]]})
     return selected
-
-
-def save_csv(rows: list[dict[str, str]], output: Path) -> None:
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with output.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=OUTPUT_FIELDS)
-        writer.writeheader()
-        writer.writerows(rows)
 
 
 def city_name_for_airport(row: dict[str, str]) -> str:
     return CITY_BY_AIRPORT_IDENT.get(row["ident"], row["municipality"])
 
 
-async def import_rows(rows: list[dict[str, str]]) -> tuple[int, int, int]:
-    from src.database import Airport, City, Country, async_session_maker
+async def import_rows(
+    rows: list[dict[str, str]],
+    dry_run: bool,
+) -> tuple[int, int]:
+    from src.database import City, Country, async_session_maker
 
     async with async_session_maker() as session:
         countries = (await session.scalars(select(Country))).all()
@@ -138,42 +114,18 @@ async def import_rows(rows: list[dict[str, str]]) -> tuple[int, int, int]:
                 cities_by_key[key] = city
 
         await session.flush()
-
-        airports = (await session.scalars(select(Airport))).all()
-        airports_by_ident = {airport.ident: airport for airport in airports}
-        for row in rows:
-            country = countries_by_code[row["iso_country"]]
-            city = cities_by_key[(country.id, city_name_for_airport(row))]
-            values = {
-                "name": row["name"],
-                "airport_type": row["type"],
-                "iata_code": row["iata_code"] or None,
-                "icao_code": row["gps_code"] or None,
-                "latitude": float(row["latitude_deg"]),
-                "longitude": float(row["longitude_deg"]),
-                "scheduled_service": row["scheduled_service"] == "yes",
-                "city": city,
-            }
-            airport = airports_by_ident.get(row["ident"])
-            if airport is None:
-                airport = Airport(ident=row["ident"], **values)
-                session.add(airport)
-                airports_by_ident[airport.ident] = airport
-            else:
-                for field, value in values.items():
-                    setattr(airport, field, value)
-
-        await session.commit()
         country_count = await session.scalar(select(func.count()).select_from(Country))
         city_count = await session.scalar(select(func.count()).select_from(City))
-        airport_count = await session.scalar(select(func.count()).select_from(Airport))
-        return country_count or 0, city_count or 0, airport_count or 0
+        if dry_run:
+            await session.rollback()
+        else:
+            await session.commit()
+        return country_count or 0, city_count or 0
 
 
 async def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--download-only", action="store_true")
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
     airport_rows, country_rows = await asyncio.gather(
@@ -182,15 +134,10 @@ async def main() -> None:
     )
     countries = {row["code"]: row["name"] for row in country_rows}
     selected = select_airports(airport_rows, countries)
-    save_csv(selected, args.output)
-    print(f"Downloaded {len(selected)} airports to {args.output}")
-
-    if not args.download_only:
-        country_count, city_count, airport_count = await import_rows(selected)
-        print(
-            f"Database totals: {country_count} countries, {city_count} cities, "
-            f"{airport_count} airports"
-        )
+    country_count, city_count = await import_rows(selected, args.dry_run)
+    print(f"Database totals: {country_count} countries, {city_count} cities")
+    if args.dry_run:
+        print("Dry run: database changes were rolled back")
 
 
 if __name__ == "__main__":
