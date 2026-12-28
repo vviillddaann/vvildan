@@ -313,6 +313,21 @@ def test_a_cut_section_says_so(read_logs, lines, cut):
     assert output[-1] == f"api-1  | ERROR number {last}."
 
 
+def test_no_match_is_said_so(read_logs):
+    output = read_logs("api-1  | INFO ok\n")
+
+    assert output.strip() == "No matching lines since 24h."
+
+
+@pytest.mark.parametrize("regex", ["[", "("])
+def test_a_failed_search_does_not_look_like_a_clean_log(read_logs, regex):
+    with pytest.raises(subprocess.CalledProcessError) as error:
+        read_logs("api-1  | ERROR failed\n", "1h", regex)
+
+    assert "No matching lines" not in error.value.stdout
+    assert "the log was not searched" in error.value.stderr
+
+
 @pytest.mark.asyncio
 async def test_database_errors_leave_out_parameters(factory: FactoryNamespace):
     await factory.User(tg_id=1)

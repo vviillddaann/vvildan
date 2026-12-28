@@ -111,11 +111,16 @@ shorten() {
 show() {
     echo "=== $1"
     # Masked before filtering, which could drop the line that a later one is masked by.
-    printf '%s\n' "$3" |
+    status=0
+    found=$(printf '%s\n' "$3" |
         mask |
-        { grep -iE --no-group-separator -A"$2" -e "error|exception|traceback|warning|critical|fatal|panic|\[(warn|crit|alert|emerg)\]|\" 5[0-9][0-9] $extra" ||
-            echo "No matching lines since $since."; } |
-        shorten
+        grep -iE --no-group-separator -A"$2" -e "error|exception|traceback|warning|critical|fatal|panic|\[(warn|crit|alert|emerg)\]|\" 5[0-9][0-9] $extra") || status=$?
+    # grep exits with 1 when nothing matches, and with more when it fails.
+    case $status in
+        0) printf '%s\n' "$found" | shorten ;;
+        1) echo "No matching lines since $since." ;;
+        *) echo "grep failed, so the log was not searched." >&2; exit "$status" ;;
+    esac
 }
 
 # Nginx on the VPS. Its logs are readable only with sudo, and are shared with other sites.
