@@ -10,7 +10,7 @@ from sqlalchemy.orm import selectinload
 from bot.notifications import (
     describe_request,
     get_candidate_notification,
-    normalize_language,
+    notification_language,
 )
 from src.config import Settings, get_settings
 from src.database import (
@@ -334,7 +334,7 @@ async def notify_request_candidates(
             return
         candidates = (await session.scalars(statement)).all()
         localized_requests = {}
-        for language in {normalize_language(item.user.language_code) for item in candidates}:
+        for language in {notification_language(item.user.language_code) for item in candidates}:
             localized_requests[language] = await _localized_requests(
                 session, [request, *candidates], language
             )
@@ -350,7 +350,7 @@ async def notify_request_candidates(
     try:
         for tg_id, matching_requests in requests_by_user.items():
             recipient = matching_requests[0].user
-            localized = localized_requests[normalize_language(recipient.language_code)]
+            localized = localized_requests[notification_language(recipient.language_code)]
             localized_request = localized[request.id]
             departure, arrival = _route(localized_request)
             notification, button_text = get_candidate_notification(
