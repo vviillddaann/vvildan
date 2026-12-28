@@ -57,7 +57,8 @@ class UserView(ModelView, model=User):
 
 
 class RequestView(ModelView, model=Request):
-    pass
+    # Picking a match here would move it to this request.
+    form_excluded_columns = [Request.sender_matches, Request.courier_matches]
 
 
 class MatchView(ModelView, model=Match):

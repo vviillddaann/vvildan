@@ -303,6 +303,59 @@ async def test_notify_request_candidates_lists_each_own_request_in_recipient_lan
 
 
 @pytest.mark.asyncio
+async def test_notify_request_candidates_writes_in_indonesian(
+    factory: FactoryNamespace,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    sender = await factory.User(tg_id=3101, language_code="id")
+    departure = await factory.City(name="Moscow")
+    arrival = await factory.City(name="Istanbul")
+    async with async_session_maker() as session:
+        session.add(CityName(city_id=departure.id, language_code="id", name="Moskwa"))
+        await session.commit()
+    await factory.Request(
+        user=sender,
+        date_from=date(2026, 9, 12),
+        date_to=None,
+        departure_cities=[departure],
+        arrival_cities=[arrival],
+    )
+    courier_request = await factory.Request(
+        user=await factory.User(tg_id=3102, name="Courier"),
+        role=RequestRole.courier,
+        date_from=date(2026, 9, 13),
+        date_to=date(2026, 9, 13),
+        departure_cities=[departure],
+        arrival_cities=[arrival],
+        comment="Documents",
+    )
+    fake_bot = SimpleNamespace(
+        send_message=AsyncMock(),
+        session=SimpleNamespace(close=AsyncMock()),
+    )
+    monkeypatch.setattr("src.matches.service.Bot", lambda token: fake_bot)
+    settings = SimpleNamespace(
+        BOT_TOKEN=SecretStr("123:test"),
+        WEBAPP_URL="https://example.com/custom-app/",
+    )
+
+    await notify_request_candidates(courier_request.id, settings)
+
+    notification = fake_bot.send_message.await_args.kwargs
+    assert notification["text"] == (
+        "Kandidat baru cocok dengan permintaan Anda:\n"
+        "Moskwa → Istanbul, 2026-09-12 – tanpa tanggal akhir\n\n"
+        "Kandidat: Courier\n"
+        "Moskwa → Istanbul\n"
+        "Tanggal: 2026-09-13\n"
+        "Komentar: Documents\n\n"
+        "Klik Buka kecocokan untuk melihat kandidat di aplikasi web."
+    )
+    keyboard = notification["reply_markup"].inline_keyboard
+    assert keyboard[0][0].text == "Buka kecocokan"
+
+
+@pytest.mark.asyncio
 async def test_comment_reaches_notification_and_web_app_as_typed(
     auth_ac: AuthenticatedClient,
     factory: FactoryNamespace,
