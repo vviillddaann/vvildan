@@ -4,8 +4,13 @@ set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 PROJECT_DIR=$(dirname -- "$SCRIPT_DIR")
-DEFAULT_BACKUP="$PROJECT_DIR/backups/vvildan_20260822_184104.dump"
-BACKUP_PATH=${1:-$DEFAULT_BACKUP}
+BACKUP_PATH=${1:-}
+
+if [ -z "$BACKUP_PATH" ]; then
+    echo "Usage: $0 <dump file>" >&2
+    echo "Give a custom-format dump, such as a daily backup in backups/daily/." >&2
+    exit 2
+fi
 
 if [ ! -f "$BACKUP_PATH" ]; then
     echo "Backup not found: $BACKUP_PATH" >&2
