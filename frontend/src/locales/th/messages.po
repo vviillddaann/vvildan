@@ -11,15 +11,15 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Accepted"
 msgstr "ยอมรับแล้ว"
 
-#: src/i18n.js:72
+#: src/i18n.js:71
 msgid "Active"
 msgstr "ใช้งานอยู่"
 
-#: src/i18n.js:71
+#: src/i18n.js:70
 msgid "All statuses"
 msgstr "สถานะทั้งหมด"
 
@@ -27,91 +27,91 @@ msgstr "สถานะทั้งหมด"
 msgid "Arrival"
 msgstr "ขาเข้า"
 
-#: src/i18n.js:53
+#: src/i18n.js:52
 msgid "Arrival city"
 msgstr "เมืองที่มาถึง"
 
-#: src/i18n.js:52
+#: src/i18n.js:51
 msgid "Arrival country"
 msgstr "ประเทศที่มาถึง"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Attach photos or videos"
 msgstr "แนบรูปภาพหรือวิดีโอ"
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "Back"
 msgstr "ย้อนกลับ"
 
-#: src/i18n.js:60
+#: src/i18n.js:59
 msgid "Baggage comments"
 msgstr "ความคิดเห็นเกี่ยวกับสัมภาระ"
 
-#: src/i18n.js:80
+#: src/i18n.js:79
 msgid "Cancel request"
 msgstr "ยกเลิกคำขอ"
 
-#: src/i18n.js:73
+#: src/i18n.js:72
 msgid "Cancelled"
 msgstr "ยกเลิกแล้ว"
 
-#: src/i18n.js:58
+#: src/i18n.js:57
 msgid "Choose a city first"
 msgstr "เลือกเมืองก่อน"
 
-#: src/i18n.js:55
+#: src/i18n.js:54
 msgid "Choose a country first"
 msgstr "เลือกประเทศก่อน"
 
-#: src/i18n.js:84
+#: src/i18n.js:83
 msgid "Close"
 msgstr "ปิด"
 
-#: src/i18n.js:85
+#: src/i18n.js:84
 msgid "Comment"
 msgstr "ความคิดเห็น"
 
-#: src/i18n.js:74
+#: src/i18n.js:73
 msgid "Completed"
 msgstr "เสร็จสิ้น"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Contacted"
 msgstr "ติดต่อแล้ว"
 
-#: src/i18n.js:96
+#: src/i18n.js:95
 msgid "Could not load your matches."
 msgstr "ไม่สามารถโหลดรายการที่ตรงกันของคุณได้"
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "Could not load your messages."
 msgstr "ไม่สามารถโหลดข้อความของคุณได้"
 
-#: src/i18n.js:79
+#: src/i18n.js:78
 msgid "Could not load your requests."
 msgstr "ไม่สามารถโหลดคำขอของคุณได้"
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not send your message."
 msgstr "ไม่สามารถส่งข้อความของคุณได้"
 
-#: src/i18n.js:83
+#: src/i18n.js:82
 msgid "Could not update this request."
 msgstr "ไม่สามารถอัปเดตคำขอนี้ได้"
 
 #: src/i18n.js:46
-msgid "Country or city"
-msgstr "ประเทศหรือเมือง"
+#~ msgid "Country or city"
+#~ msgstr "ประเทศหรือเมือง"
 
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "จัดส่ง"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. สงวนลิขสิทธิ์"
 
-#: src/i18n.js:86
+#: src/i18n.js:85
 msgid "Created"
 msgstr "สร้างแล้ว"
 
@@ -123,35 +123,35 @@ msgstr "วันที่"
 msgid "Departure"
 msgstr "ขาออก"
 
-#: src/i18n.js:51
+#: src/i18n.js:50
 msgid "Departure city"
 msgstr "เมืองต้นทาง"
 
-#: src/i18n.js:50
+#: src/i18n.js:49
 msgid "Departure country"
 msgstr "ประเทศต้นทาง"
 
-#: src/i18n.js:57
+#: src/i18n.js:56
 msgid "Enter a city"
 msgstr "ป้อนเมือง"
 
-#: src/i18n.js:54
+#: src/i18n.js:53
 msgid "Enter a country"
 msgstr "ป้อนประเทศ"
 
-#: src/i18n.js:56
+#: src/i18n.js:55
 msgid "Enter or choose a city"
 msgstr "ป้อนหรือเลือกเมือง"
 
-#: src/i18n.js:75
+#: src/i18n.js:74
 msgid "Expired"
 msgstr "หมดอายุแล้ว"
 
-#: src/i18n.js:61
+#: src/i18n.js:60
 msgid "For example: Clothes 5 kg, documents, electronics"
 msgstr "เช่น เสื้อผ้า 5 กก. เอกสาร เครื่องใช้ไฟฟ้า"
 
-#: src/i18n.js:67
+#: src/i18n.js:66
 msgid "Form submitted!"
 msgstr "ส่งแบบฟอร์มแล้ว!"
 
@@ -159,31 +159,31 @@ msgstr "ส่งแบบฟอร์มแล้ว!"
 msgid "From date"
 msgstr "จากวันที่"
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Help"
 msgstr "ช่วยเหลือ"
 
-#: src/i18n.js:77
+#: src/i18n.js:76
 msgid "I will take luggage"
 msgstr "ฉันจะรับสัมภาระ"
 
-#: src/i18n.js:59
+#: src/i18n.js:58
 msgid "Loading..."
 msgstr "กำลังโหลด..."
 
-#: src/i18n.js:76
+#: src/i18n.js:75
 msgid "Looking for courier"
 msgstr "กำลังมองหาผู้จัดส่ง"
 
-#: src/i18n.js:93
+#: src/i18n.js:92
 msgid "Matches"
 msgstr "รายการที่ตรงกัน"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Message to"
 msgstr "ข้อความถึง"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Messages"
 msgstr "ข้อความ"
 
@@ -195,19 +195,19 @@ msgstr "dd/mm/yyyy"
 msgid "MM/dd/yyyy"
 msgstr "dd/MM/yyyy"
 
-#: src/i18n.js:70
+#: src/i18n.js:69
 msgid "My Requests"
 msgstr "คำขอของฉัน"
 
-#: src/i18n.js:92
+#: src/i18n.js:91
 msgid "New"
 msgstr "ใหม่"
 
-#: src/i18n.js:94
+#: src/i18n.js:93
 msgid "New matches"
 msgstr "รายการที่ตรงกันใหม่"
 
-#: src/i18n.js:90
+#: src/i18n.js:89
 msgid "Next"
 msgstr "ถัดไป"
 
@@ -215,75 +215,75 @@ msgstr "ถัดไป"
 msgid "No end date"
 msgstr "ไม่มีวันที่สิ้นสุด"
 
-#: src/i18n.js:95
+#: src/i18n.js:94
 msgid "No matches yet."
 msgstr "ยังไม่มีรายการที่ตรงกัน"
 
-#: src/i18n.js:47
+#: src/i18n.js:46
 msgid "no matching cities found, try to write in english"
 msgstr "ไม่พบเมืองที่ตรงกัน ลองเขียนเป็นภาษาอังกฤษ"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "No messages yet."
 msgstr "ยังไม่มีข้อความ"
 
-#: src/i18n.js:78
+#: src/i18n.js:77
 msgid "No requests with this status."
 msgstr "ไม่มีการร้องขอที่มีสถานะนี้"
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Only photos and videos can be attached"
 msgstr "แนบได้เฉพาะรูปภาพและวิดีโอ"
 
-#: src/i18n.js:91
+#: src/i18n.js:90
 msgid "Page"
 msgstr "หน้า"
 
-#: src/i18n.js:66
+#: src/i18n.js:65
 msgid "Please select a date"
 msgstr "โปรดเลือกวันที่"
 
-#: src/i18n.js:63
+#: src/i18n.js:62
 msgid "Please select a start date"
 msgstr "โปรดเลือกวันที่เริ่มต้น"
 
-#: src/i18n.js:64
+#: src/i18n.js:63
 msgid "Please select an end date"
 msgstr "โปรดเลือกวันที่สิ้นสุด"
 
-#: src/i18n.js:48
+#: src/i18n.js:47
 msgid "Please select departure and arrival cities from the list"
 msgstr "โปรดเลือกเมืองต้นทางและปลายทางจากรายการ"
 
-#: src/i18n.js:89
+#: src/i18n.js:88
 msgid "Previous"
 msgstr "ก่อนหน้า"
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Proposed"
 msgstr "เสนอแล้ว"
 
-#: src/i18n.js:81
+#: src/i18n.js:80
 msgid "Reactivate request"
 msgstr "เปิดใช้งานคำขออีกครั้ง"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Rejected"
 msgstr "ปฏิเสธแล้ว"
 
-#: src/i18n.js:49
+#: src/i18n.js:48
 msgid "Remove"
 msgstr "ลบ"
 
-#: src/i18n.js:88
+#: src/i18n.js:87
 msgid "Request pagination"
 msgstr "ขอแบ่งหน้า"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Role"
 msgstr "บทบาท"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Send"
 msgstr "ส่ง"
 
@@ -291,23 +291,23 @@ msgstr "ส่ง"
 msgid "Sender"
 msgstr "ผู้ส่ง"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Sending..."
 msgstr "กำลังส่ง..."
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "ส่งแล้ว ฝ่ายสนับสนุนจะตอบกลับในบอท Telegram"
 
-#: src/i18n.js:87
+#: src/i18n.js:86
 msgid "Status"
 msgstr "สถานะ"
 
-#: src/i18n.js:62
+#: src/i18n.js:61
 msgid "Submit request"
 msgstr "ส่งคำขอ"
 
-#: src/i18n.js:65
+#: src/i18n.js:64
 msgid "The start date cannot be after the end date"
 msgstr "วันที่เริ่มต้นต้องไม่อยู่หลังวันที่สิ้นสุด"
 
@@ -319,38 +319,38 @@ msgstr "จนถึงปัจจุบัน"
 msgid "To date (optional)"
 msgstr "ถึงวันที่ (ไม่บังคับ)"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Unread messages"
 msgstr "ข้อความที่ยังไม่ได้อ่าน"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Up to 5 files, 50 MB in total"
 msgstr "สูงสุด 5 ไฟล์ รวมไม่เกิน 50 MB"
 
-#: src/i18n.js:82
+#: src/i18n.js:81
 msgid "Updating..."
 msgstr "กำลังอัปเดต..."
 
-#: src/i18n.js:68
+#: src/i18n.js:67
 msgid "User Not Found"
 msgstr "ไม่พบผู้ใช้"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Write message"
 msgstr "เขียนข้อความ"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Write your message..."
 msgstr "เขียนข้อความของคุณ..."
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "You"
 msgstr "คุณ"
 
-#: src/i18n.js:69
+#: src/i18n.js:68
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "คุณไม่ได้ลงทะเบียนในระบบ กรุณาลงทะเบียนผ่านบอท Telegram ก่อน"
 
-#: src/i18n.js:97
+#: src/i18n.js:96
 msgid "Your request"
 msgstr "คำขอของคุณ"

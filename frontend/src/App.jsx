@@ -892,8 +892,8 @@ function App() {
           </div>
         )}
 
-        <CitySearch id="departure" label={t.departure} placeholder={t.searchCityCountry} selected={departureCities} maxSelections={role === 'sender' ? 5 : 1} onSelect={(city) => selectCity('departure', city)} onRemove={(cityId) => removeCity('departure', cityId)} t={t} />
-        <CitySearch id="arrival" label={t.arrival} placeholder={t.searchCityCountry} selected={arrivalCities} maxSelections={role === 'sender' ? 5 : 1} onSelect={(city) => selectCity('arrival', city)} onRemove={(cityId) => removeCity('arrival', cityId)} t={t} />
+        <CitySearch id="departure" label={t.cityFrom} placeholder={t.enterCity} selected={departureCities} maxSelections={role === 'sender' ? 5 : 1} onSelect={(city) => selectCity('departure', city)} onRemove={(cityId) => removeCity('departure', cityId)} t={t} />
+        <CitySearch id="arrival" label={t.cityTo} placeholder={t.enterCity} selected={arrivalCities} maxSelections={role === 'sender' ? 5 : 1} onSelect={(city) => selectCity('arrival', city)} onRemove={(cityId) => removeCity('arrival', cityId)} t={t} />
 
         <div className="form-group">
           <label htmlFor="baggageComments">{t.baggageComments}</label>

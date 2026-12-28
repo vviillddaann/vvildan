@@ -11,15 +11,15 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Accepted"
 msgstr "منل شوی"
 
-#: src/i18n.js:72
+#: src/i18n.js:71
 msgid "Active"
 msgstr "فعاله"
 
-#: src/i18n.js:71
+#: src/i18n.js:70
 msgid "All statuses"
 msgstr "ټول حالتونه"
 
@@ -27,91 +27,91 @@ msgstr "ټول حالتونه"
 msgid "Arrival"
 msgstr "رسېدل"
 
-#: src/i18n.js:53
+#: src/i18n.js:52
 msgid "Arrival city"
 msgstr "ښار ته رسیدل"
 
-#: src/i18n.js:52
+#: src/i18n.js:51
 msgid "Arrival country"
 msgstr "هیواد ته رسیدل"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Attach photos or videos"
 msgstr "عکسونه یا ویډیوګانې ونښلوئ"
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "Back"
 msgstr "شاته"
 
-#: src/i18n.js:60
+#: src/i18n.js:59
 msgid "Baggage comments"
 msgstr "د سامان تبصرې"
 
-#: src/i18n.js:80
+#: src/i18n.js:79
 msgid "Cancel request"
 msgstr "غوښتنه لغوه کړئ"
 
-#: src/i18n.js:73
+#: src/i18n.js:72
 msgid "Cancelled"
 msgstr "لغوه شو"
 
-#: src/i18n.js:58
+#: src/i18n.js:57
 msgid "Choose a city first"
 msgstr "لومړی ښار غوره کړئ"
 
-#: src/i18n.js:55
+#: src/i18n.js:54
 msgid "Choose a country first"
 msgstr "لومړی یو هیواد غوره کړئ"
 
-#: src/i18n.js:84
+#: src/i18n.js:83
 msgid "Close"
 msgstr "تړل"
 
-#: src/i18n.js:85
+#: src/i18n.js:84
 msgid "Comment"
 msgstr "تبصره"
 
-#: src/i18n.js:74
+#: src/i18n.js:73
 msgid "Completed"
 msgstr "بشپړ شو"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Contacted"
 msgstr "اړیکه نیول شوې"
 
-#: src/i18n.js:96
+#: src/i18n.js:95
 msgid "Could not load your matches."
 msgstr "ستاسو سمونونه پورته نه شول."
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "Could not load your messages."
 msgstr "ستاسو پیغامونه پورته نه شول."
 
-#: src/i18n.js:79
+#: src/i18n.js:78
 msgid "Could not load your requests."
 msgstr "ستاسو غوښتنې نشي پورته کولی."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not send your message."
 msgstr "ستاسو پیغام ونه لېږل شو."
 
-#: src/i18n.js:83
+#: src/i18n.js:82
 msgid "Could not update this request."
 msgstr "دا غوښتنه تازه نه شوه."
 
 #: src/i18n.js:46
-msgid "Country or city"
-msgstr "هېواد یا ښار"
+#~ msgid "Country or city"
+#~ msgstr "هېواد یا ښار"
 
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "کوریر"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. ټول حقونه خوندي دي."
 
-#: src/i18n.js:86
+#: src/i18n.js:85
 msgid "Created"
 msgstr "جوړ کړی"
 
@@ -123,35 +123,35 @@ msgstr "نیټه"
 msgid "Departure"
 msgstr "روانېدل"
 
-#: src/i18n.js:51
+#: src/i18n.js:50
 msgid "Departure city"
 msgstr "د وتلو ښار"
 
-#: src/i18n.js:50
+#: src/i18n.js:49
 msgid "Departure country"
 msgstr "د وتلو هیواد"
 
-#: src/i18n.js:57
+#: src/i18n.js:56
 msgid "Enter a city"
 msgstr "ښار ته ننوځئ"
 
-#: src/i18n.js:54
+#: src/i18n.js:53
 msgid "Enter a country"
 msgstr "یو هیواد دننه کړئ"
 
-#: src/i18n.js:56
+#: src/i18n.js:55
 msgid "Enter or choose a city"
 msgstr "ښار ته ننوځئ او یا غوره کړئ"
 
-#: src/i18n.js:75
+#: src/i18n.js:74
 msgid "Expired"
 msgstr "تېر شو"
 
-#: src/i18n.js:61
+#: src/i18n.js:60
 msgid "For example: Clothes 5 kg, documents, electronics"
 msgstr "د مثال په توګه: جامې 5 کیلوګرامه، اسناد، بریښنایی توکي"
 
-#: src/i18n.js:67
+#: src/i18n.js:66
 msgid "Form submitted!"
 msgstr "فورمه وسپارل شوه!"
 
@@ -159,31 +159,31 @@ msgstr "فورمه وسپارل شوه!"
 msgid "From date"
 msgstr "له نیټې څخه"
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Help"
 msgstr "مرسته"
 
-#: src/i18n.js:77
+#: src/i18n.js:76
 msgid "I will take luggage"
 msgstr "زه به سامان یوسم"
 
-#: src/i18n.js:59
+#: src/i18n.js:58
 msgid "Loading..."
 msgstr "بار کول..."
 
-#: src/i18n.js:76
+#: src/i18n.js:75
 msgid "Looking for courier"
 msgstr "د کوریر په لټه کې"
 
-#: src/i18n.js:93
+#: src/i18n.js:92
 msgid "Matches"
 msgstr "سمونونه"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Message to"
 msgstr "پیغام ورته"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Messages"
 msgstr "پیغامونه"
 
@@ -195,19 +195,19 @@ msgstr "dd/mm/yyyy"
 msgid "MM/dd/yyyy"
 msgstr "dd/MM/yyyy"
 
-#: src/i18n.js:70
+#: src/i18n.js:69
 msgid "My Requests"
 msgstr "زما غوښتنې"
 
-#: src/i18n.js:92
+#: src/i18n.js:91
 msgid "New"
 msgstr "نوی"
 
-#: src/i18n.js:94
+#: src/i18n.js:93
 msgid "New matches"
 msgstr "نوي سمونونه"
 
-#: src/i18n.js:90
+#: src/i18n.js:89
 msgid "Next"
 msgstr "بل"
 
@@ -215,75 +215,75 @@ msgstr "بل"
 msgid "No end date"
 msgstr "د پای نېټه نشته"
 
-#: src/i18n.js:95
+#: src/i18n.js:94
 msgid "No matches yet."
 msgstr "تر اوسه سمون نشته."
 
-#: src/i18n.js:47
+#: src/i18n.js:46
 msgid "no matching cities found, try to write in english"
 msgstr "هیڅ سمون لرونکی ښار ونه موندل شو، په انګلیسي لیکلو هڅه وکړئ"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "No messages yet."
 msgstr "تر اوسه کوم پیغام نشته."
 
-#: src/i18n.js:78
+#: src/i18n.js:77
 msgid "No requests with this status."
 msgstr "د دې حالت سره هیڅ غوښتنه نشته."
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Only photos and videos can be attached"
 msgstr "یوازې عکسونه او ویډیوګانې نښلول کېدای شي"
 
-#: src/i18n.js:91
+#: src/i18n.js:90
 msgid "Page"
 msgstr "پاڼه"
 
-#: src/i18n.js:66
+#: src/i18n.js:65
 msgid "Please select a date"
 msgstr "مهرباني وکړئ نیټه وټاکئ"
 
-#: src/i18n.js:63
+#: src/i18n.js:62
 msgid "Please select a start date"
 msgstr "مهرباني وکړئ د پیل نیټه وټاکئ"
 
-#: src/i18n.js:64
+#: src/i18n.js:63
 msgid "Please select an end date"
 msgstr "مهرباني وکړئ د پای نیټه وټاکئ"
 
-#: src/i18n.js:48
+#: src/i18n.js:47
 msgid "Please select departure and arrival cities from the list"
 msgstr "مهرباني وکړئ د تګ او رسېدو ښارونه له لېست څخه وټاکئ"
 
-#: src/i18n.js:89
+#: src/i18n.js:88
 msgid "Previous"
 msgstr "مخکینی"
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Proposed"
 msgstr "وړاندیز شوی"
 
-#: src/i18n.js:81
+#: src/i18n.js:80
 msgid "Reactivate request"
 msgstr "غوښتنه بیا فعاله کړئ"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Rejected"
 msgstr "رد شوی"
 
-#: src/i18n.js:49
+#: src/i18n.js:48
 msgid "Remove"
 msgstr "لرې کول"
 
-#: src/i18n.js:88
+#: src/i18n.js:87
 msgid "Request pagination"
 msgstr "د صفحې غوښتنه وکړئ"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Role"
 msgstr "رول"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Send"
 msgstr "لېږل"
 
@@ -291,23 +291,23 @@ msgstr "لېږل"
 msgid "Sender"
 msgstr "لیږونکی"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Sending..."
 msgstr "لېږل کېږي..."
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "ولېږل شو. ملاتړ ټیم به په Telegram بوټ کې ځواب درکړي."
 
-#: src/i18n.js:87
+#: src/i18n.js:86
 msgid "Status"
 msgstr "حالت"
 
-#: src/i18n.js:62
+#: src/i18n.js:61
 msgid "Submit request"
 msgstr "غوښتنه وسپاري"
 
-#: src/i18n.js:65
+#: src/i18n.js:64
 msgid "The start date cannot be after the end date"
 msgstr "د پیل نیټه نشي کولی د پای نیټې څخه وروسته وي"
 
@@ -319,38 +319,38 @@ msgstr "تر اوسه"
 msgid "To date (optional)"
 msgstr "تر نېټې (اختیاري)"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Unread messages"
 msgstr "نالوستل شوي پیغامونه"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Up to 5 files, 50 MB in total"
 msgstr "تر ۵ فایلونو پورې، ټول ۵۰ MB"
 
-#: src/i18n.js:82
+#: src/i18n.js:81
 msgid "Updating..."
 msgstr "د تازه کولو په حال کې..."
 
-#: src/i18n.js:68
+#: src/i18n.js:67
 msgid "User Not Found"
 msgstr "کارن ونه موندل شو"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Write message"
 msgstr "پیغام ولیکئ"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Write your message..."
 msgstr "خپل پیغام ولیکئ..."
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "You"
 msgstr "تاسو"
 
-#: src/i18n.js:69
+#: src/i18n.js:68
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "تاسو په سیسټم کې راجستر نه یاست. مهرباني وکړئ لومړی د ټیلیګرام بوټ له لارې راجسټر شئ."
 
-#: src/i18n.js:97
+#: src/i18n.js:96
 msgid "Your request"
 msgstr "ستاسو غوښتنه"

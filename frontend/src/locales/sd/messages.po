@@ -11,15 +11,15 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/i18n.js:100
+#: src/i18n.js:99
 msgid "Accepted"
 msgstr "قبول ٿيل"
 
-#: src/i18n.js:72
+#: src/i18n.js:71
 msgid "Active"
 msgstr "چالو"
 
-#: src/i18n.js:71
+#: src/i18n.js:70
 msgid "All statuses"
 msgstr "سڀ حالتون"
 
@@ -27,91 +27,91 @@ msgstr "سڀ حالتون"
 msgid "Arrival"
 msgstr "آمد"
 
-#: src/i18n.js:53
+#: src/i18n.js:52
 msgid "Arrival city"
 msgstr "آمد شهر"
 
-#: src/i18n.js:52
+#: src/i18n.js:51
 msgid "Arrival country"
 msgstr "آمد ملڪ"
 
-#: src/i18n.js:116
+#: src/i18n.js:115
 msgid "Attach photos or videos"
 msgstr "فوٽو يا وڊيو ڳنڍيو"
 
-#: src/i18n.js:110
+#: src/i18n.js:109
 msgid "Back"
 msgstr "پوئتي"
 
-#: src/i18n.js:60
+#: src/i18n.js:59
 msgid "Baggage comments"
 msgstr "سامان جا رايا"
 
-#: src/i18n.js:80
+#: src/i18n.js:79
 msgid "Cancel request"
 msgstr "درخواست رد ڪريو"
 
-#: src/i18n.js:73
+#: src/i18n.js:72
 msgid "Cancelled"
 msgstr "منسوخ ٿيل"
 
-#: src/i18n.js:58
+#: src/i18n.js:57
 msgid "Choose a city first"
 msgstr "پهريون شهر چونڊيو"
 
-#: src/i18n.js:55
+#: src/i18n.js:54
 msgid "Choose a country first"
 msgstr "پهرين ملڪ چونڊيو"
 
-#: src/i18n.js:84
+#: src/i18n.js:83
 msgid "Close"
 msgstr "بند"
 
-#: src/i18n.js:85
+#: src/i18n.js:84
 msgid "Comment"
 msgstr "تبصرو"
 
-#: src/i18n.js:74
+#: src/i18n.js:73
 msgid "Completed"
 msgstr "مڪمل ٿيو"
 
-#: src/i18n.js:99
+#: src/i18n.js:98
 msgid "Contacted"
 msgstr "رابطو ڪيو ويو"
 
-#: src/i18n.js:96
+#: src/i18n.js:95
 msgid "Could not load your matches."
 msgstr "توهان جا ميچ لوڊ نه ٿي سگهيا."
 
-#: src/i18n.js:113
+#: src/i18n.js:112
 msgid "Could not load your messages."
 msgstr "توهان جا پيغام لوڊ نه ٿي سگهيا."
 
-#: src/i18n.js:79
+#: src/i18n.js:78
 msgid "Could not load your requests."
 msgstr "توھان جون درخواستون لوڊ نه ٿي سگھيون."
 
-#: src/i18n.js:114
+#: src/i18n.js:113
 msgid "Could not send your message."
 msgstr "توهان جو پيغام موڪلي نه سگهيو."
 
-#: src/i18n.js:83
+#: src/i18n.js:82
 msgid "Could not update this request."
 msgstr "هن درخواست کي اپڊيٽ نه ڪري سگهيو."
 
 #: src/i18n.js:46
-msgid "Country or city"
-msgstr "ملڪ يا شهر"
+#~ msgid "Country or city"
+#~ msgstr "ملڪ يا شهر"
 
 #: src/i18n.js:36
 msgid "Courier"
 msgstr "ڪوريئر"
 
-#: src/i18n.js:119
+#: src/i18n.js:118
 msgid "Courier Bot. All rights reserved."
 msgstr "Courier Bot. سڀ حق ۽ واسطا محفوظ آهن."
 
-#: src/i18n.js:86
+#: src/i18n.js:85
 msgid "Created"
 msgstr "ٺاهيل"
 
@@ -123,35 +123,35 @@ msgstr "تاريخ"
 msgid "Departure"
 msgstr "روانگي"
 
-#: src/i18n.js:51
+#: src/i18n.js:50
 msgid "Departure city"
 msgstr "روانگي شهر"
 
-#: src/i18n.js:50
+#: src/i18n.js:49
 msgid "Departure country"
 msgstr "روانگي ملڪ"
 
-#: src/i18n.js:57
+#: src/i18n.js:56
 msgid "Enter a city"
 msgstr "شهر ۾ داخل ٿيو"
 
-#: src/i18n.js:54
+#: src/i18n.js:53
 msgid "Enter a country"
 msgstr "ملڪ داخل ڪريو"
 
-#: src/i18n.js:56
+#: src/i18n.js:55
 msgid "Enter or choose a city"
 msgstr "شهر داخل ڪريو يا چونڊيو"
 
-#: src/i18n.js:75
+#: src/i18n.js:74
 msgid "Expired"
 msgstr "ختم ٿيل"
 
-#: src/i18n.js:61
+#: src/i18n.js:60
 msgid "For example: Clothes 5 kg, documents, electronics"
 msgstr "مثال طور: ڪپڙا 5 ڪلو، دستاويز، اليڪٽرانڪس"
 
-#: src/i18n.js:67
+#: src/i18n.js:66
 msgid "Form submitted!"
 msgstr "فارم جمع ڪرايو!"
 
@@ -159,31 +159,31 @@ msgstr "فارم جمع ڪرايو!"
 msgid "From date"
 msgstr "تاريخ کان"
 
-#: src/i18n.js:115
+#: src/i18n.js:114
 msgid "Help"
 msgstr "مدد"
 
-#: src/i18n.js:77
+#: src/i18n.js:76
 msgid "I will take luggage"
 msgstr "مان سامان کڻي ويندس"
 
-#: src/i18n.js:59
+#: src/i18n.js:58
 msgid "Loading..."
 msgstr "لوڊ ٿي رهيو آهي..."
 
-#: src/i18n.js:76
+#: src/i18n.js:75
 msgid "Looking for courier"
 msgstr "ڪوريئر جي ڳولا"
 
-#: src/i18n.js:93
+#: src/i18n.js:92
 msgid "Matches"
 msgstr "ميچ"
 
-#: src/i18n.js:105
+#: src/i18n.js:104
 msgid "Message to"
 msgstr "ڏانهن پيغام"
 
-#: src/i18n.js:103
+#: src/i18n.js:102
 msgid "Messages"
 msgstr "پيغام"
 
@@ -195,19 +195,19 @@ msgstr "dd/mm/yyyy"
 msgid "MM/dd/yyyy"
 msgstr "dd/MM/yyyy"
 
-#: src/i18n.js:70
+#: src/i18n.js:69
 msgid "My Requests"
 msgstr "منهنجون درخواستون"
 
-#: src/i18n.js:92
+#: src/i18n.js:91
 msgid "New"
 msgstr "نئون"
 
-#: src/i18n.js:94
+#: src/i18n.js:93
 msgid "New matches"
 msgstr "نوان ميچ"
 
-#: src/i18n.js:90
+#: src/i18n.js:89
 msgid "Next"
 msgstr "اڳيان"
 
@@ -215,75 +215,75 @@ msgstr "اڳيان"
 msgid "No end date"
 msgstr "ختم ٿيڻ جي تاريخ ناهي"
 
-#: src/i18n.js:95
+#: src/i18n.js:94
 msgid "No matches yet."
 msgstr "اڃا تائين ڪو ميچ ناهي."
 
-#: src/i18n.js:47
+#: src/i18n.js:46
 msgid "no matching cities found, try to write in english"
 msgstr "ڪو به ملندڙ شهر نه مليو، انگريزي ۾ لکڻ جي ڪوشش ڪريو"
 
-#: src/i18n.js:112
+#: src/i18n.js:111
 msgid "No messages yet."
 msgstr "اڃا تائين ڪوبه پيغام ناهي."
 
-#: src/i18n.js:78
+#: src/i18n.js:77
 msgid "No requests with this status."
 msgstr "هن اسٽيٽس سان ڪا به درخواست ناهي."
 
-#: src/i18n.js:120
+#: src/i18n.js:119
 msgid "Only photos and videos can be attached"
 msgstr "صرف فوٽو ۽ وڊيو ڳنڍي سگهجن ٿا"
 
-#: src/i18n.js:91
+#: src/i18n.js:90
 msgid "Page"
 msgstr "صفحو"
 
-#: src/i18n.js:66
+#: src/i18n.js:65
 msgid "Please select a date"
 msgstr "مھرباني ڪري ھڪڙي تاريخ چونڊيو"
 
-#: src/i18n.js:63
+#: src/i18n.js:62
 msgid "Please select a start date"
 msgstr "مھرباني ڪري شروعاتي تاريخ چونڊيو"
 
-#: src/i18n.js:64
+#: src/i18n.js:63
 msgid "Please select an end date"
 msgstr "مھرباني ڪري ختم ٿيڻ جي تاريخ چونڊيو"
 
-#: src/i18n.js:48
+#: src/i18n.js:47
 msgid "Please select departure and arrival cities from the list"
 msgstr "مهرباني ڪري فهرست مان روانگي ۽ پهچڻ جا شهر چونڊيو"
 
-#: src/i18n.js:89
+#: src/i18n.js:88
 msgid "Previous"
 msgstr "پويون"
 
-#: src/i18n.js:98
+#: src/i18n.js:97
 msgid "Proposed"
 msgstr "تجويز ڪيل"
 
-#: src/i18n.js:81
+#: src/i18n.js:80
 msgid "Reactivate request"
 msgstr "درخواست ٻيهر فعال ڪريو"
 
-#: src/i18n.js:101
+#: src/i18n.js:100
 msgid "Rejected"
 msgstr "رد ٿيل"
 
-#: src/i18n.js:49
+#: src/i18n.js:48
 msgid "Remove"
 msgstr "هٽايو"
 
-#: src/i18n.js:88
+#: src/i18n.js:87
 msgid "Request pagination"
 msgstr "صفحو جي درخواست ڪريو"
 
-#: src/i18n.js:102
+#: src/i18n.js:101
 msgid "Role"
 msgstr "ڪردار"
 
-#: src/i18n.js:107
+#: src/i18n.js:106
 msgid "Send"
 msgstr "موڪليو"
 
@@ -291,23 +291,23 @@ msgstr "موڪليو"
 msgid "Sender"
 msgstr "موڪليندڙ"
 
-#: src/i18n.js:108
+#: src/i18n.js:107
 msgid "Sending..."
 msgstr "موڪلي رهيو آهي..."
 
-#: src/i18n.js:118
+#: src/i18n.js:117
 msgid "Sent. Support will reply in the Telegram bot."
 msgstr "موڪليو ويو. سپورٽ ٽيم Telegram بوٽ ۾ جواب ڏيندي."
 
-#: src/i18n.js:87
+#: src/i18n.js:86
 msgid "Status"
 msgstr "حيثيت"
 
-#: src/i18n.js:62
+#: src/i18n.js:61
 msgid "Submit request"
 msgstr "درخواست داخل ڪريو"
 
-#: src/i18n.js:65
+#: src/i18n.js:64
 msgid "The start date cannot be after the end date"
 msgstr "شروعاتي تاريخ آخري تاريخ کان پوءِ نه ٿي سگھي"
 
@@ -319,38 +319,38 @@ msgstr "تاريخ تائين"
 msgid "To date (optional)"
 msgstr "آخري تاريخ (اختياري)"
 
-#: src/i18n.js:111
+#: src/i18n.js:110
 msgid "Unread messages"
 msgstr "اڻ پڙهيل پيغام"
 
-#: src/i18n.js:117
+#: src/i18n.js:116
 msgid "Up to 5 files, 50 MB in total"
 msgstr "وڌ ۾ وڌ 5 فائلون، ڪل 50 MB"
 
-#: src/i18n.js:82
+#: src/i18n.js:81
 msgid "Updating..."
 msgstr "اپڊيٽ ٿي رهيو آهي..."
 
-#: src/i18n.js:68
+#: src/i18n.js:67
 msgid "User Not Found"
 msgstr "استعمال ڪندڙ نه مليو"
 
-#: src/i18n.js:104
+#: src/i18n.js:103
 msgid "Write message"
 msgstr "پيغام لکو"
 
-#: src/i18n.js:106
+#: src/i18n.js:105
 msgid "Write your message..."
 msgstr "پنهنجو پيغام لکو..."
 
-#: src/i18n.js:109
+#: src/i18n.js:108
 msgid "You"
 msgstr "توهان"
 
-#: src/i18n.js:69
+#: src/i18n.js:68
 msgid "You are not registered in the system. Please register through the Telegram bot first."
 msgstr "توهان سسٽم ۾ رجسٽر ٿيل نه آهيو. مھرباني ڪري رجسٽر ٿيو ٽيليگرام بوٽ ذريعي."
 
-#: src/i18n.js:97
+#: src/i18n.js:96
 msgid "Your request"
 msgstr "توهان جي درخواست"
