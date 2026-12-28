@@ -35,7 +35,10 @@ sh .claude/skills/fix/logs.sh 24h
 It takes the period and the regex as arguments and prints the errors and warnings of the VPS Nginx
 and of every service. Read logs only through it: it masks users' data and secrets.
 
-- A section shows its last 150 lines. If it is that long, lines may be missing: use a shorter period.
+- A section shows its last 150 lines. When it leaves earlier ones out, its first line says so: use a
+  shorter period.
+- A long line has its middle cut out, marked `<N bytes cut>`.
+- Nothing marks a gap between matches: lines that follow each other may be from far apart in time.
 - If the script fails, report that the logs could not be read, which is not the same as no errors.
 
 ## Logs from before the last deploy
