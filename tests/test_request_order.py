@@ -40,11 +40,11 @@ async def test_open_ended_then_not_closed_then_closed(auth_ac):
     await add_requests(
         auth_ac,
         {
-            "closed long ago": (-30, -1),
+            "closed, opened first": (-30, -1),
             "closes later": (0, 20),
             "open-ended since long ago": (-10, None),
             "closes today": (-5, 0),
-            "closed recently": (-20, -10),
+            "closed, opened later": (-20, -10),
             "open-ended since later": (3, None),
         },
     )
@@ -54,8 +54,8 @@ async def test_open_ended_then_not_closed_then_closed(auth_ac):
         "open-ended since long ago",
         "closes today",
         "closes later",
-        "closed recently",
-        "closed long ago",
+        "closed, opened later",
+        "closed, opened first",
     ]
 
 
