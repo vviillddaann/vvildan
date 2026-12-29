@@ -9,7 +9,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from jose import jwk, jwt
 
-from src.auth import telegram_login
+from src.auth import browser_session, telegram_login
 from src.config import get_settings
 
 # Kept before the fixture below replaces it.
@@ -181,17 +181,28 @@ async def test_browser_login_survives_a_second_tab_and_a_failed_attempt(
 
 
 @pytest.mark.asyncio
-async def test_browser_login_nonce_is_replaced_once_used_or_expired(
-    client, factory, signing_key, monkeypatch
-):
+async def test_browser_login_works_on_a_page_left_open(client, factory, signing_key, monkeypatch):
+    user = await factory.User()
+    open_page = partial(login_nonce, client)
+    nonce, clock = await open_page(), time.time
+    monkeypatch.setattr(time, "time", lambda: clock() + 3600)
+    assert await sign_in(client, signing_key, user.tg_id, nonce) == 200
+
+
+def test_browser_login_session_stays_readable_after_a_rollback():
+    session = {}
+    browser_session.issue_login_nonce(session)
+    # The version before the nonce stopped expiring reads this.
+    assert session[browser_session.PENDING_LOGIN_KEY]["created_at"] <= time.time()
+
+
+@pytest.mark.asyncio
+async def test_browser_login_nonce_is_replaced_once_used(client, factory, signing_key):
     user = await factory.User()
     open_page = partial(login_nonce, client)
     used = await open_page()
     assert await sign_in(client, signing_key, user.tg_id, used) == 200
-    unused = await open_page()
-    assert unused != used
-    monkeypatch.setattr(get_settings(), "TELEGRAM_AUTH_MAX_AGE_SECONDS", -1)
-    assert await open_page() != unused
+    assert await open_page() != used
 
 
 @pytest.mark.asyncio
