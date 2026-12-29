@@ -17,19 +17,22 @@ LAST_MONTH = TODAY - timedelta(days=30)
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
-    ("initial", "date_from", "date_to", "expected"),
+    ("initial", "date_from", "closes_in_days", "expected"),
     [
-        (RequestStatus.active, LAST_MONTH, YESTERDAY, RequestStatus.expired),
-        (RequestStatus.active, None, YESTERDAY, RequestStatus.expired),
-        (RequestStatus.active, LAST_MONTH, TODAY, RequestStatus.active),
+        (RequestStatus.active, LAST_MONTH, -1, RequestStatus.expired),
+        (RequestStatus.active, None, -1, RequestStatus.expired),
+        (RequestStatus.active, LAST_MONTH, 0, RequestStatus.active),
         (RequestStatus.active, LAST_MONTH, None, RequestStatus.active),
-        (RequestStatus.cancelled, LAST_MONTH, YESTERDAY, RequestStatus.cancelled),
-        (RequestStatus.completed, LAST_MONTH, YESTERDAY, RequestStatus.completed),
+        (RequestStatus.cancelled, LAST_MONTH, -1, RequestStatus.cancelled),
+        (RequestStatus.completed, LAST_MONTH, -1, RequestStatus.completed),
     ],
 )
 async def test_only_active_requests_past_their_closing_date_expire(
-    factory, initial, date_from, date_to, expected
+    factory, initial, date_from, closes_in_days, expected
 ):
+    # Read now, not at import: a run that crosses midnight UTC would take today for yesterday.
+    today = datetime.now(timezone.utc).date()
+    date_to = None if closes_in_days is None else today + timedelta(days=closes_in_days)
     request = await factory.Request(status=initial, date_from=date_from, date_to=date_to)
 
     await service.expire_past_requests()
