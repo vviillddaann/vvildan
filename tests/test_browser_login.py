@@ -181,17 +181,21 @@ async def test_browser_login_survives_a_second_tab_and_a_failed_attempt(
 
 
 @pytest.mark.asyncio
-async def test_browser_login_nonce_is_replaced_once_used_or_expired(
-    client, factory, signing_key, monkeypatch
-):
+async def test_browser_login_works_on_a_page_left_open(client, factory, signing_key, monkeypatch):
+    user = await factory.User()
+    open_page = partial(login_nonce, client)
+    nonce, clock = await open_page(), time.time
+    monkeypatch.setattr(time, "time", lambda: clock() + 3600)
+    assert await sign_in(client, signing_key, user.tg_id, nonce) == 200
+
+
+@pytest.mark.asyncio
+async def test_browser_login_nonce_is_replaced_once_used(client, factory, signing_key):
     user = await factory.User()
     open_page = partial(login_nonce, client)
     used = await open_page()
     assert await sign_in(client, signing_key, user.tg_id, used) == 200
-    unused = await open_page()
-    assert unused != used
-    monkeypatch.setattr(get_settings(), "TELEGRAM_AUTH_MAX_AGE_SECONDS", -1)
-    assert await open_page() != unused
+    assert await open_page() != used
 
 
 @pytest.mark.asyncio
