@@ -1,11 +1,10 @@
 import asyncio
-import secrets
-import time
 from typing import Annotated
 
 from aiogram import Bot
 from fastapi import APIRouter, Cookie, Depends, HTTPException, Request, Response, status
 
+from src.auth.browser_session import authenticate_browser_login, issue_login_nonce
 from src.auth.deps import oauth2_scheme
 from src.auth.schemas import TelegramBrowserLoginSchema, TelegramLoginSchema
 from src.auth.services import (
@@ -14,7 +13,6 @@ from src.auth.services import (
     logout_user,
     rotate_refresh_token,
 )
-from src.auth.telegram_login import authenticate_telegram_id_token, reject_telegram_login
 from src.config import Settings, get_settings
 
 cfg: Settings = get_settings()
@@ -100,8 +98,7 @@ async def telegram_login_config(request: Request, response: Response):
     if cfg.TELEGRAM_LOGIN_CLIENT_ID is None:
         raise HTTPException(503, "Telegram browser login is not configured")
     bot_username = await _get_bot_username()
-    nonce = secrets.token_urlsafe(32)
-    request.session["telegram_login"] = {"nonce": nonce, "created_at": time.time()}
+    nonce = issue_login_nonce(request.session)
     response.headers["Cache-Control"] = "no-store"
     return {
         "bot_username": bot_username,
@@ -114,12 +111,7 @@ async def telegram_login_config(request: Request, response: Response):
 async def telegram_browser_login(
     payload: TelegramBrowserLoginSchema, request: Request, response: Response
 ):
-    pending = request.session.pop("telegram_login", None)
-    if not pending:
-        reject_telegram_login("missing_browser_session")
-    if not 0 <= time.time() - pending["created_at"] <= cfg.TELEGRAM_AUTH_MAX_AGE_SECONDS:
-        reject_telegram_login("expired_browser_session")
-    token_pair = await authenticate_telegram_id_token(payload.id_token, pending["nonce"])
+    token_pair = await authenticate_browser_login(request.session, payload.id_token)
     response.headers["Cache-Control"] = "no-store"
     response.set_cookie(
         key=cfg.REFRESH_COOKIE_NAME,

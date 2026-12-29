@@ -42,6 +42,7 @@ async def get_telegram_jwks() -> dict[str, Any]:
             if not isinstance(keys, dict) or not isinstance(keys.get("keys"), list):
                 raise ValueError("Invalid Telegram keys")
         except (URLError, TimeoutError, ValueError) as exc:
+            logger.warning("Could not download Telegram keys: %s: %s", type(exc).__name__, exc)
             raise HTTPException(503, "Telegram login is temporarily unavailable") from exc
         _jwks_cache = keys
         _jwks_expires = time.monotonic() + 300

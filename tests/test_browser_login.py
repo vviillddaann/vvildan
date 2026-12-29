@@ -1,4 +1,5 @@
 import time
+from functools import partial
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
@@ -10,6 +11,9 @@ from jose import jwk, jwt
 
 from src.auth import telegram_login
 from src.config import get_settings
+
+# Kept before the fixture below replaces it.
+download_telegram_keys = telegram_login.get_telegram_jwks
 
 
 @pytest.fixture
@@ -59,6 +63,16 @@ async def login_nonce(client):
     assert response.headers["cache-control"] == "no-store"
     assert response.json()["client_id"] == 123456
     return response.json()["nonce"]
+
+
+async def sign_in(client, signing_key, user_id, nonce, **overrides):
+    signed = signed_token(signing_key, user_id, nonce, **overrides)
+    response = await client.post("/api/auth/telegram", json={"id_token": signed})
+    return response.status_code
+
+
+def time_out():
+    raise TimeoutError("timed out")
 
 
 @pytest.mark.asyncio
@@ -153,3 +167,38 @@ async def test_browser_login_requires_configuration(client, monkeypatch):
     monkeypatch.setattr(get_settings(), "TELEGRAM_LOGIN_CLIENT_ID", None)
     response = await client.get("/api/auth/telegram/config")
     assert response.status_code == 503
+
+
+@pytest.mark.asyncio
+async def test_browser_login_survives_a_second_tab_and_a_failed_attempt(
+    client, factory, signing_key
+):
+    user = await factory.User()
+    open_page = partial(login_nonce, client)
+    first_tab, second_tab = await open_page(), await open_page()
+    assert await sign_in(client, signing_key, user.tg_id, second_tab, exp=1) == 401
+    assert await sign_in(client, signing_key, user.tg_id, first_tab) == 200
+
+
+@pytest.mark.asyncio
+async def test_browser_login_nonce_is_replaced_once_used_or_expired(
+    client, factory, signing_key, monkeypatch
+):
+    user = await factory.User()
+    open_page = partial(login_nonce, client)
+    used = await open_page()
+    assert await sign_in(client, signing_key, user.tg_id, used) == 200
+    unused = await open_page()
+    assert unused != used
+    monkeypatch.setattr(get_settings(), "TELEGRAM_AUTH_MAX_AGE_SECONDS", -1)
+    assert await open_page() != unused
+
+
+@pytest.mark.asyncio
+async def test_failed_telegram_keys_download_is_logged(client, signing_key, monkeypatch, caplog):
+    monkeypatch.setattr(telegram_login, "get_telegram_jwks", download_telegram_keys)
+    monkeypatch.setattr(telegram_login, "_download_jwks", time_out)
+    monkeypatch.setattr(telegram_login, "_jwks_expires", 0)
+    nonce = await login_nonce(client)
+    assert await sign_in(client, signing_key, 999999, nonce) == 503
+    assert "Could not download Telegram keys: TimeoutError" in caplog.text
