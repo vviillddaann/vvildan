@@ -9,7 +9,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from jose import jwk, jwt
 
-from src.auth import telegram_login
+from src.auth import browser_session, telegram_login
 from src.config import get_settings
 
 # Kept before the fixture below replaces it.
@@ -187,6 +187,13 @@ async def test_browser_login_works_on_a_page_left_open(client, factory, signing_
     nonce, clock = await open_page(), time.time
     monkeypatch.setattr(time, "time", lambda: clock() + 3600)
     assert await sign_in(client, signing_key, user.tg_id, nonce) == 200
+
+
+def test_browser_login_session_stays_readable_after_a_rollback():
+    session = {}
+    browser_session.issue_login_nonce(session)
+    # The version before the nonce stopped expiring reads this.
+    assert session[browser_session.PENDING_LOGIN_KEY]["created_at"] <= time.time()
 
 
 @pytest.mark.asyncio

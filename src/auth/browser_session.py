@@ -1,6 +1,7 @@
 """The nonce of a browser sign-in, kept in the session until Telegram has answered."""
 
 import secrets
+import time
 from typing import Any
 
 from src.auth.telegram_login import authenticate_telegram_id_token, reject_telegram_login
@@ -16,10 +17,12 @@ def issue_login_nonce(session: dict[str, Any]) -> str:
     one was given. The nonce has no age limit of its own, since a page may be left open for long
     before the sign-in: the ID token's age is limited instead.
     """
-    pending = session.get(PENDING_LOGIN_KEY) or {"nonce": secrets.token_urlsafe(NONCE_BYTES)}
-    # Written even when unchanged, to renew the session cookie.
-    session[PENDING_LOGIN_KEY] = pending
-    return pending["nonce"]
+    pending = session.get(PENDING_LOGIN_KEY)
+    nonce = pending["nonce"] if pending else secrets.token_urlsafe(NONCE_BYTES)
+    # `created_at` is for the previous version, which fails without it after a rollback.
+    # Its new value on each load also renews the session cookie.
+    session[PENDING_LOGIN_KEY] = {"nonce": nonce, "created_at": time.time()}
+    return nonce
 
 
 async def authenticate_browser_login(session: dict[str, Any], id_token: str) -> dict[str, Any]:
